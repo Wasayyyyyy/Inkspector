@@ -47,3 +47,12 @@ CIs and parameter names. The landing's result line was reworded to plain words f
 - `charts.js`: `lineChart` takes an optional `reference: { y, label }` (dotted ink line with a label on a
   white chip). This is backlog item F8's no-skill line; the app's Experiments tab does not use it yet (5e).
 Captures: `docs/design/shots/05c-pages/`.
+
+## Pakistani receipts (team request, 2026-12-08)
+`src/sim/document.js`: vendor and item names are now Pakistani (Anarkali Mart, Shifa Pharmacy, Dera Tikka
+House, Urdu Bazar Books…; Atta 5kg, Chini, Ande 12, Kinnow, Biryani, Register…) and the tax line reads
+"GST 8%". Every new name has exactly the length of the one it replaced, so word widths and the random
+stream are unchanged. Verified: `node --test tests/*.js` 42/42, and a full re-run of E1–E6 (10 reps ×
+200 docs) reproduced `results/E1.csv`–`E6.csv` **byte for byte** (only the timestamp in summary.json
+differed; reverted). Amounts and the 8 % rate are unchanged for the same reason. The landing fan uses
+the same names.

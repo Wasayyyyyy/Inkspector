@@ -13,15 +13,17 @@ export const TYPO_FEATURES = Object.freeze(['charHeight', 'strokeWidth', 'inkDar
 const AMOUNT_SET = new Set(AMOUNT_KINDS);
 const VALUE_SET = new Set(VALUE_KINDS);
 
+// Pakistani shop and item names. Each has exactly the length of the name it replaced, so word
+// widths, the RNG stream and every result stay identical (checked against results/E*.csv).
 const VENDORS = [
-  'GREEN LEAF GROCERS', 'CITY MART', 'SUNRISE CAFE', 'METRO PHARMACY', 'BLUE OCEAN DINER',
-  'NORTH STAR BOOKS', 'FRESH BAKES', 'QUICK STOP', 'TECH CORNER', 'HILLTOP HARDWARE',
-  'PARKSIDE DELI', 'GOLDEN SPOON',
+  'AL-NOOR SUPERSTORE', 'RIZQ MART', 'KARACHI CAFE', 'SHIFA PHARMACY', 'DERA TIKKA HOUSE',
+  'URDU BAZAR BOOKS', 'KHAN BAKERS', 'MADNI MART', 'HAFEEZ TECH', 'GULBERG HARDWARE',
+  'ANARKALI MART', 'TANDOOR GHAR',
 ];
 const ITEMS = [
-  'COFFEE', 'TEA', 'BAGEL', 'SANDWICH', 'MILK 1L', 'BREAD', 'EGGS 12', 'APPLES', 'RICE 2KG',
-  'PASTA', 'SOAP', 'BATTERIES', 'NOTEBOOK', 'PEN SET', 'JUICE', 'CHEESE', 'YOGURT', 'COOKIES',
-  'CHICKEN', 'SHAMPOO',
+  'SAMOSA', 'DAL', 'NIMKO', 'BISCUITS', 'MILK 1L', 'CHINI', 'ANDE 12', 'KINNOW', 'ATTA 5KG',
+  'MAIDA', 'SOAP', 'DETERGENT', 'REGISTER', 'PEN SET', 'LASSI', 'PANEER', 'MASALA', 'NAMKEEN',
+  'BIRYANI', 'SHAMPOO',
 ];
 const CASH_UNITS = [500, 1000, 2000];
 
@@ -145,7 +147,7 @@ export function generateDocument(rng, params, id) {
   const tax = Math.round(subtotal * TAX_RATE);
   const total = subtotal + tax;
   const cash = cashFor(rng, total);
-  const totals = [['SUBTOTAL', 'subtotal', subtotal], ['TAX 8%', 'tax', tax], ['TOTAL', 'total', total],
+  const totals = [['SUBTOTAL', 'subtotal', subtotal], ['GST 8%', 'tax', tax], ['TOTAL', 'total', total],
     ['CASH', 'cash', cash], ['CHANGE', 'change', cash - total]];
   for (const [label, kind, value] of totals) {
     words.push(makeWord(wid++, 'label', line, 1, label, label));
