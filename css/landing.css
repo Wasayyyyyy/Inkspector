@@ -20,7 +20,7 @@
 .k-word { display: inline-block; white-space: nowrap; }
 .k-char { display: inline-grid; place-items: center; vertical-align: baseline; }
 .k-char > * { grid-area: 1 / 1; }
-.k-icon { width: 0.62em; height: 0.62em; align-self: center; opacity: 0; transform: scale(0.3) rotate(-20deg); }
+.k-icon { width: 0.62em; height: 0.62em; margin-inline: -0.31em; justify-self: center; align-self: center; opacity: 0; transform: scale(0.3) rotate(-20deg); }
 .k-glyph { opacity: 0; transform: translateY(0.18em) scale(0.7); }
 
 .k-icons .k-icon {
