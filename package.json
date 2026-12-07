@@ -1,0 +1,13 @@
+{
+  "name": "inkspection-abm",
+  "version": "1.0.0",
+  "description": "Agent-based simulation of multimodal document fraud detection (web version)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/",
+    "experiments": "node scripts/run-experiments.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,11 @@
+[
+ {"eval": "document.getElementById('btn-bench').click()", "wait": 1000, "waitFor": "document.getElementById('bench-wrap').hidden"},
+ {"wait": 800, "eval": "window.scrollTo(0, document.querySelector('.params').offsetTop - 20)"},
+ {"wait": 400, "shot": "params"},
+ {"eval": "window.scrollTo(0, document.querySelector('.plots').offsetTop - 10)"},
+ {"wait": 400, "shot": "plots"},
+ {"eval": "window.scrollTo(0,0); document.getElementById('tab-exp').click()", "wait": 500},
+ {"eval": "document.getElementById('exp-reps').value = 2; document.getElementById('exp-docs').value = 60; document.getElementById('exp-run').click()", "wait": 1000},
+ {"waitFor": "!document.getElementById('exp-csv').disabled", "wait": 800},
+ {"shot": "exp"}
+]

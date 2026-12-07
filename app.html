@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App · Inkspection-ABM</title>
+  <meta name="description" content="Run the Inkspection-ABM model live: vision, OCR, logic and adjudicator agents cross-check evidence on the same word of a receipt, then compare five detectors in experiments.">
+  <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="src/ui/main.js"></script>
+</head>
+<body class="app">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Inkspection<span class="wordmark-tag">ABM</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Overview</a>
+      <a href="explain.html">How it works</a>
+      <a href="app.html" aria-current="page">App</a>
+    </nav>
+  </header>
+
+  <div id="boot-error" class="boot-error" role="alert" hidden></div>
+
+  <main id="main">
+    <div class="app-tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live model</button>
+      <button role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1">Experiments</button>
+    </div>
+
+    <!-- ───────────── LIVE MODEL ───────────── -->
+    <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" class="panel">
+      <div class="toolbar" role="toolbar" aria-label="Simulation controls">
+        <div class="btn-group">
+          <button id="btn-demo" class="btn demo" title="Set up a receipt that is guaranteed to carry a forged amount"><svg class="delta btn-icon" width="18" height="16" viewBox="0 0 28 25" aria-hidden="true"><polygon points="14,1 27,24 1,24"/></svg>Demo: forged amount</button>
+        </div>
+        <div class="btn-group">
+          <button id="btn-go" class="btn primary go" aria-pressed="false" title="Run ticks continuously (Space)">Go</button>
+          <button id="btn-step" class="btn" title="Advance one tick (.)">Step</button>
+          <button id="btn-stepdoc" class="btn" title="Finish the current document at once">Step document</button>
+          <button id="btn-setup" class="btn" title="Build a new model from the current parameters (S)">Setup</button>
+        </div>
+        <div class="speed">
+          <label for="speed">Speed</label>
+          <input id="speed" type="range" min="0" max="9" step="1" value="3" aria-describedby="speed-out">
+          <output id="speed-out" for="speed">2 ticks/s</output>
+        </div>
+        <label class="switch" for="pause-doc">
+          <input id="pause-doc" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Pause after each document</span>
+        </label>
+        <div class="bench-progress" id="bench-wrap" hidden>
+          <progress id="bench-progress" max="1" value="0" aria-label="Benchmark progress"></progress>
+          <span id="bench-status" aria-live="polite"></span>
+        </div>
+        <div class="btn-group right">
+          <button id="btn-bench" class="btn" title="Calibrate thresholds, then process nDocuments documents">Run benchmark</button>
+          <button id="btn-csv" class="btn" title="Download per-document history as CSV">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="live-grid">
+        <!-- The stage: a carbon panel holding the receipt on its drawing well. -->
+        <section class="stage on-fixed" aria-labelledby="world-title">
+          <div class="stage-head">
+            <h2 id="world-title" class="sr-only">Receipt</h2>
+            <p class="label stage-meta" id="stage-meta">Receipt · not printed</p>
+            <div class="stage-tools">
+              <div class="ctl-inline" id="layer-slot"></div>
+              <label class="switch" for="show-truth">
+                <input id="show-truth" type="checkbox">
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Show ground truth</span>
+              </label>
+            </div>
+          </div>
+          <p id="narration" class="narration" aria-live="polite">Press Setup, then Go.</p>
+          <div class="well">
+          <div class="canvas-wrap">
+            <canvas id="world" role="img" aria-label="Receipt view: words, moving agents and evidence links. Details are in the audit report."></canvas>
+            <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+          </div>
+          <ul class="world-legend" aria-label="Receipt legend">
+            <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" style="fill:var(--mod-vision)"/><text x="9" y="12.5" font-size="9.5" text-anchor="middle" style="fill:var(--on-fixed)" font-weight="700">E</text></svg>Vision agent: E ELA, N noise, G grid, C copy-move, W whiteout</li>
+            <li><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" style="fill:var(--mod-typography)"/></svg>OCR agent (filled = line read)</li>
+            <li class="lg-evidence"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" style="fill:var(--mod-vision)"/></svg>Pixel <svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" style="fill:var(--mod-typography)"/></svg>Type <svg width="14" height="14" aria-hidden="true"><polygon points="7,1.5 13,12.5 1,12.5" style="fill:var(--mod-semantic)"/></svg>Rule evidence</li>
+            <li><svg width="16" height="16" aria-hidden="true"><polygon points="8,2 14,13 2,13" stroke-width="1.8" style="fill:var(--paper);stroke:var(--mod-semantic)"/></svg>Hollow = likely OCR misread</li>
+            <li><svg width="30" height="16" aria-hidden="true"><polygon points="7,1 13.5,12.5 0.5,12.5" style="fill:var(--fault)"/><rect x="15.5" y="3" width="13" height="10" fill="none" stroke-width="1.6" style="stroke:var(--fault)"/></svg>Flagged</li>
+            <li><svg width="22" height="16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" fill="none" stroke-width="1.8" stroke-dasharray="4 2" style="stroke:var(--fault)"/></svg>Forged (ground truth)</li>
+          </ul>
+          </div>
+        </section>
+
+        <div class="side">
+          <section class="sheet-row pipeline-row" aria-labelledby="pipe-title">
+            <div class="row-head">
+              <h2 id="pipe-title">Agent pipeline</h2>
+              <p class="label meta" id="m-meta">No receipt yet</p>
+            </div>
+            <ol class="pipeline" id="phase-track" aria-label="Pipeline phases">
+              <li data-phase="1"><span class="step-n" aria-hidden="true"><span class="step-num">1</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Orchestrator</span><span class="step-note" id="ph-note-1">prints the receipt, dispatches agents</span></li>
+              <li data-phase="2"><span class="step-n" aria-hidden="true"><span class="step-num">2</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Vision + OCR</span><span class="step-note" id="ph-note-2">scan pixels, read text and type</span></li>
+              <li data-phase="3"><span class="step-n" aria-hidden="true"><span class="step-num">3</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Logic</span><span class="step-note" id="ph-note-3">check rules R1–R5 on OCR values</span></li>
+              <li data-phase="4"><span class="step-n" aria-hidden="true"><span class="step-num">4</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Adjudicator</span><span class="step-note" id="ph-note-4">fuse evidence word by word</span></li>
+            </ol>
+            <!-- Title block: the adjudicator's verdict, a measured box in the sheet's corner. -->
+            <dl class="title-block" aria-live="polite">
+              <div class="tb-cell tb-score">
+                <dt class="label">Document score</dt>
+                <dd class="v-score" id="m-score">–</dd>
+              </div>
+              <div class="tb-cell tb-tier">
+                <dt class="label">Tier</dt>
+                <dd class="v-tier" id="m-tier"></dd>
+              </div>
+              <div class="tb-cell tb-thresh">
+                <dt class="label">Thresholds</dt>
+                <dd class="v-threshold" id="m-treview"></dd>
+              </div>
+            </dl>
+          </section>
+          <section class="sheet-row report-row" aria-labelledby="report-title">
+            <div class="row-head">
+              <h2 id="report-title">Audit report</h2>
+              <p class="hint">Select a finding to find its word</p>
+            </div>
+            <div id="report" class="report" aria-live="polite">
+              <p class="muted">The adjudicator writes the report in phase 4. Every claim cites evidence ids.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="sheet-row params" aria-labelledby="params-title">
+        <div class="row-head">
+          <h2 id="params-title">Parameters</h2>
+          <p class="hint params-hint">Thresholds and weights apply at once. Seed and generation settings take effect on Setup.</p>
+          <button id="btn-reset" class="btn small" title="Restore every parameter to its default">Defaults</button>
+        </div>
+        <div id="param-panel" class="param-panel"></div>
+      </section>
+
+      <section class="sheet-row plots" aria-labelledby="plots-title">
+        <div class="row-head">
+          <h2 id="plots-title">Results so far</h2>
+          <ul class="sys-legend" id="live-legend" aria-label="System legend"></ul>
+        </div>
+        <div class="plot-grid">
+          <figure class="plot">
+            <figcaption>Running F1 per system</figcaption>
+            <canvas id="plot-f1" role="img" aria-label="Line chart: running F1 per system over processed documents"></canvas>
+          </figure>
+          <figure class="plot">
+            <figcaption>Review workload per system</figcaption>
+            <canvas id="plot-workload" role="img" aria-label="Bar chart: share of documents routed to review, per system"></canvas>
+          </figure>
+          <figure class="plot">
+            <figcaption>Inkspection scores: <span class="key-forged">forged (filled)</span> vs <span class="key-clean">clean (dashed outline)</span></figcaption>
+            <canvas id="plot-hist" role="img" aria-label="Histogram of Inkspection document scores for forged and clean documents"></canvas>
+          </figure>
+          <figure class="plot table-plot">
+            <figcaption>Catch rate by forgery type</figcaption>
+            <div id="catch" class="catch-wrap"></div>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <!-- ───────────── EXPERIMENTS ───────────── -->
+    <section id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" class="panel" hidden>
+      <div class="exp-layout">
+        <form class="sheet-row exp-form" id="exp-form" onsubmit="return false">
+          <div class="row-head"><h2>Experiment</h2></div>
+          <fieldset class="seg" id="exp-source">
+            <legend class="sr-only">Results source</legend>
+            <label><input type="radio" name="exp-source" value="saved" checked><span>Saved results</span></label>
+            <label><input type="radio" name="exp-source" value="live"><span>Run live</span></label>
+          </fieldset>
+          <div class="ctl">
+            <label for="exp-select">Experiment</label>
+            <select id="exp-select"></select>
+          </div>
+          <p id="exp-saved-note" class="hint">The committed headless runs in <code>results/</code>: 10 repetitions × 200 documents per value, the numbers in RESULTS.md.</p>
+          <div id="exp-live-only" class="exp-live" hidden>
+            <div class="ctl-row">
+              <div class="ctl">
+                <label for="exp-reps">Repetitions</label>
+                <input id="exp-reps" type="number" min="1" max="50" step="1" value="5">
+              </div>
+              <div class="ctl">
+                <label for="exp-docs">Docs per run</label>
+                <input id="exp-docs" type="number" min="20" max="1000" step="10" value="100">
+              </div>
+            </div>
+            <p id="exp-desc" class="hint"></p>
+            <p class="hint">Uses the current Live-model parameters as the base. Rep <i>r</i> uses seed + <i>r</i>.</p>
+          </div>
+          <div class="btn-group">
+            <button id="exp-run" class="btn primary" type="button" hidden>Run</button>
+            <button id="exp-csv" class="btn" type="button" disabled>Download CSV</button>
+          </div>
+          <progress id="exp-progress" max="1" value="0" hidden aria-label="Experiment progress"></progress>
+          <p id="exp-status" class="status" aria-live="polite"></p>
+        </form>
+
+        <section class="sheet-row exp-result" aria-labelledby="exp-plot-title">
+          <div class="row-head">
+            <h2 id="exp-plot-title">No experiment shown yet</h2>
+            <div class="ctl-inline">
+              <label for="exp-metric">Metric</label>
+              <select id="exp-metric">
+                <option value="f1">F1</option>
+                <option value="prAuc">PR-AUC</option>
+                <option value="recall">Recall</option>
+                <option value="precision">Precision</option>
+                <option value="workload">Review workload</option>
+              </select>
+            </div>
+          </div>
+          <ul class="sys-legend" id="exp-legend" aria-label="System legend"></ul>
+          <figure class="plot exp-figure">
+            <canvas id="exp-plot" role="img" aria-label="Metric versus swept parameter per system, with 95 percent confidence bands. The data table below has the same numbers."></canvas>
+          </figure>
+          <details class="data-details">
+            <summary>Data table</summary>
+            <div id="exp-table" class="table-scroll"></div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Synthetic signals: results show how the architecture behaves under the model's assumptions, not real-world accuracy.</p>
+    <p class="keys">Keys: <kbd>Space</kbd> Go/Pause · <kbd>.</kbd> Step · <kbd>S</kbd> Setup</p>
+  </footer>
+</body>
+</html>

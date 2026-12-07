@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T18:32:29.350Z",
+  "title": "Design System: Inkspection-ABM",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Docket Cream",
+        "canonical": "oklch(96.8% 0.011 84.6)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#282622",
+          "#47453f",
+          "#69665f",
+          "#8c8982",
+          "#b0aea8",
+          "#d3d1cb",
+          "#f4f1ed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "oklch(92.8% 0.023 82.1)",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a261e",
+          "#4a4439",
+          "#6d6558",
+          "#90887b",
+          "#b4ada1",
+          "#d6d0c6",
+          "#f6f1e8"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Drawing Well",
+        "canonical": "oklch(93.3% 0.018 81.3)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#292620",
+          "#49443c",
+          "#6b655b",
+          "#8e887e",
+          "#b2ada4",
+          "#d5d0c9",
+          "#f5f1eb"
+        ]
+      },
+      "fixed": {
+        "role": "primary",
+        "displayName": "Carbon",
+        "canonical": "oklch(26.9% 0.050 287.7)",
+        "tonalRamp": [
+          "#0b0916",
+          "#252436",
+          "#44425a",
+          "#646280",
+          "#8785a4",
+          "#acabc6",
+          "#cfcee6",
+          "#f0efff"
+        ]
+      },
+      "fixed-deep": {
+        "role": "primary",
+        "displayName": "Deep Carbon",
+        "canonical": "oklch(21.1% 0.043 286.3)",
+        "tonalRamp": [
+          "#0a0a15",
+          "#252434",
+          "#434257",
+          "#64637d",
+          "#8786a0",
+          "#acabc3",
+          "#cfcfe3",
+          "#f0f0ff"
+        ]
+      },
+      "on-fixed": {
+        "role": "primary",
+        "displayName": "On Carbon",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "on-fixed-muted": {
+        "role": "primary",
+        "displayName": "On Carbon Muted",
+        "canonical": "oklch(83.2% 0.027 295.5)",
+        "tonalRamp": [
+          "#0c0a11",
+          "#27252f",
+          "#464350",
+          "#676373",
+          "#8a8697",
+          "#afacba",
+          "#d1cfdc",
+          "#f2f0fb"
+        ]
+      },
+      "fault": {
+        "role": "secondary",
+        "displayName": "Tangerine",
+        "canonical": "oklch(68.5% 0.190 45.8)",
+        "tonalRamp": [
+          "#290000",
+          "#540000",
+          "#821600",
+          "#b33300",
+          "#da5f0e",
+          "#f98d58",
+          "#ffb68a",
+          "#ffdcb7"
+        ]
+      },
+      "fault-ink": {
+        "role": "secondary",
+        "displayName": "Tangerine Ink",
+        "canonical": "oklch(50.7% 0.145 42.2)",
+        "tonalRamp": [
+          "#230000",
+          "#4b0c00",
+          "#762800",
+          "#a54418",
+          "#ca6b44",
+          "#ea9574",
+          "#ffbda0",
+          "#ffe1c8"
+        ]
+      },
+      "fault-soft": {
+        "role": "secondary",
+        "displayName": "Tangerine Wash",
+        "canonical": "oklch(94.0% 0.038 61.0)",
+        "tonalRamp": [
+          "#120903",
+          "#302419",
+          "#524134",
+          "#766251",
+          "#998574",
+          "#bdaa9b",
+          "#decec1",
+          "#fdefe4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22.8% 0.044 286.3)",
+        "tonalRamp": [
+          "#0a0915",
+          "#252435",
+          "#434258",
+          "#64637d",
+          "#8786a1",
+          "#acabc3",
+          "#cfcfe4",
+          "#f0f0ff"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "oklch(33.0% 0.052 287.7)",
+        "tonalRamp": [
+          "#0b0917",
+          "#252437",
+          "#43425b",
+          "#646282",
+          "#8785a5",
+          "#acaac7",
+          "#cfcee7",
+          "#f0efff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(47.1% 0.031 294.8)",
+        "tonalRamp": [
+          "#0c0a12",
+          "#272430",
+          "#464351",
+          "#676376",
+          "#8a8699",
+          "#afabbc",
+          "#d1cfdd",
+          "#f2f0fc"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(86.0% 0.021 81.8)",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a261e",
+          "#4a443b",
+          "#6c6559",
+          "#8f887c",
+          "#b3ada3",
+          "#d6d0c7",
+          "#f6f1e9"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "canonical": "oklch(92.1% 0.018 81.3)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a2620",
+          "#49443c",
+          "#6b655b",
+          "#8e887e",
+          "#b2ada4",
+          "#d5d0c9",
+          "#f5f1eb"
+        ]
+      },
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Butter",
+        "canonical": "oklch(95.4% 0.073 94.9)",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2604",
+          "#4f451b",
+          "#736634",
+          "#96895a",
+          "#b9ae85",
+          "#dbd1ae",
+          "#faf2d4"
+        ]
+      },
+      "amber-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(45.1% 0.103 62.4)",
+        "tonalRamp": [
+          "#1b0400",
+          "#3e1c00",
+          "#653907",
+          "#8e5821",
+          "#b27c4a",
+          "#d3a379",
+          "#f2c8a3",
+          "#ffeacb"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Mint",
+        "canonical": "oklch(93.2% 0.021 161.5)",
+        "tonalRamp": [
+          "#070d0a",
+          "#202924",
+          "#3d4842",
+          "#5c6a62",
+          "#808d85",
+          "#a5b1ab",
+          "#cad4ce",
+          "#ebf4ef"
+        ]
+      },
+      "green-ink": {
+        "role": "tertiary",
+        "displayName": "Green Ink",
+        "canonical": "oklch(47.0% 0.100 156.5)",
+        "tonalRamp": [
+          "#001103",
+          "#003018",
+          "#145232",
+          "#2f764f",
+          "#589a72",
+          "#85bd9a",
+          "#afdfc0",
+          "#d5fee3"
+        ]
+      },
+      "thermal-paper": {
+        "role": "neutral",
+        "displayName": "Thermal Paper",
+        "canonical": "oklch(99.4% 0.007 88.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#f3f2ef"
+        ]
+      },
+      "thermal-ink": {
+        "role": "neutral",
+        "displayName": "Thermal Ink",
+        "canonical": "oklch(28.4% 0.020 293.4)",
+        "tonalRamp": [
+          "#0b0a10",
+          "#27252d",
+          "#45434d",
+          "#666470",
+          "#898794",
+          "#aeacb7",
+          "#d1cfd9",
+          "#f2f0f9"
+        ]
+      },
+      "chart-axis": {
+        "role": "data",
+        "displayName": "Chart Axis",
+        "canonical": "oklch(62.6% 0.024 83.2)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a261d",
+          "#4a4439",
+          "#6c6557",
+          "#90887b",
+          "#b4ada1",
+          "#d6d0c6",
+          "#f6f1e8"
+        ]
+      },
+      "system-classic-ela": {
+        "role": "data",
+        "displayName": "System Classic Ela",
+        "canonical": "oklch(63.2% 0.020 86.2)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#29261f",
+          "#49453b",
+          "#6b665a",
+          "#8e897d",
+          "#b2ada3",
+          "#d5d1c7",
+          "#f5f1ea"
+        ]
+      },
+      "system-classic-ela-text": {
+        "role": "data",
+        "displayName": "System Classic Ela Text",
+        "canonical": "oklch(51.2% 0.017 84.6)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#292620",
+          "#48453d",
+          "#6a665c",
+          "#8d897f",
+          "#b2ada5",
+          "#d4d0c9",
+          "#f5f1eb"
+        ]
+      },
+      "system-vision-only": {
+        "role": "data",
+        "displayName": "System Vision Only",
+        "canonical": "oklch(50.4% 0.151 255.5)",
+        "tonalRamp": [
+          "#00062d",
+          "#002458",
+          "#074385",
+          "#2265b6",
+          "#4c8adb",
+          "#7ab1f8",
+          "#a5d4ff",
+          "#cdf5ff"
+        ]
+      },
+      "system-vision-only-text": {
+        "role": "data",
+        "displayName": "System Vision Only Text",
+        "canonical": "oklch(47.1% 0.138 255.6)",
+        "tonalRamp": [
+          "#00082a",
+          "#002553",
+          "#124480",
+          "#2b66af",
+          "#528bd4",
+          "#80b1f1",
+          "#aad4ff",
+          "#d1f5ff"
+        ]
+      },
+      "system-rules-only": {
+        "role": "data",
+        "displayName": "System Rules Only",
+        "canonical": "oklch(48.6% 0.093 172.9)",
+        "tonalRamp": [
+          "#001109",
+          "#003023",
+          "#005241",
+          "#1b7661",
+          "#4b9a84",
+          "#7cbda9",
+          "#a8dfcd",
+          "#d0feee"
+        ]
+      },
+      "system-rules-only-text": {
+        "role": "data",
+        "displayName": "System Rules Only Text",
+        "canonical": "oklch(45.4% 0.090 170.4)",
+        "tonalRamp": [
+          "#001108",
+          "#003022",
+          "#08513f",
+          "#25765f",
+          "#519982",
+          "#80bda7",
+          "#abdecb",
+          "#d2fded"
+        ]
+      },
+      "system-naive-fusion": {
+        "role": "data",
+        "displayName": "System Naive Fusion",
+        "canonical": "oklch(68.9% 0.104 303.1)",
+        "tonalRamp": [
+          "#10041f",
+          "#2e1c43",
+          "#4e386a",
+          "#725795",
+          "#957bb8",
+          "#b8a2d9",
+          "#dac7f7",
+          "#f9e9ff"
+        ]
+      },
+      "system-naive-fusion-text": {
+        "role": "data",
+        "displayName": "System Naive Fusion Text",
+        "canonical": "oklch(52.2% 0.125 300.6)",
+        "tonalRamp": [
+          "#110223",
+          "#2e1949",
+          "#4f3573",
+          "#7254a0",
+          "#9578c4",
+          "#b8a0e3",
+          "#d9c5ff",
+          "#f9e8ff"
+        ]
+      },
+      "system-inkspection": {
+        "role": "data",
+        "displayName": "System Inkspection",
+        "canonical": "oklch(26.9% 0.050 287.7)",
+        "tonalRamp": [
+          "#0b0916",
+          "#252436",
+          "#44425a",
+          "#646280",
+          "#8785a4",
+          "#acabc6",
+          "#cfcee6",
+          "#f0efff"
+        ]
+      },
+      "modality-vision": {
+        "role": "data",
+        "displayName": "Modality Vision",
+        "canonical": "oklch(50.4% 0.151 255.5)",
+        "tonalRamp": [
+          "#00062d",
+          "#002458",
+          "#074385",
+          "#2265b6",
+          "#4c8adb",
+          "#7ab1f8",
+          "#a5d4ff",
+          "#cdf5ff"
+        ]
+      },
+      "modality-typography": {
+        "role": "data",
+        "displayName": "Modality Typography",
+        "canonical": "oklch(59.3% 0.180 342.8)",
+        "tonalRamp": [
+          "#220016",
+          "#4a0036",
+          "#76155a",
+          "#a43180",
+          "#ca5ba3",
+          "#ea88c5",
+          "#ffb2e6",
+          "#ffd8ff"
+        ]
+      },
+      "modality-semantic": {
+        "role": "data",
+        "displayName": "Modality Semantic",
+        "canonical": "oklch(48.6% 0.093 172.9)",
+        "tonalRamp": [
+          "#001109",
+          "#003023",
+          "#005241",
+          "#1b7661",
+          "#4b9a84",
+          "#7cbda9",
+          "#a8dfcd",
+          "#d0feee"
+        ]
+      },
+      "histogram-clean": {
+        "role": "data",
+        "displayName": "Histogram Clean",
+        "canonical": "oklch(52.4% 0.041 293.8)",
+        "tonalRamp": [
+          "#0c0914",
+          "#272433",
+          "#464256",
+          "#67627b",
+          "#8a859e",
+          "#aeabc1",
+          "#d1cee1",
+          "#f2efff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing and explanation headlines."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Inkspection\" beside the mono ABM tag."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The document score in the title block; the stamp word."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Sheet-row titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Narration on the stage; the flagged word chip."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls, report, step names."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Toolbar buttons (one row at 1366px)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Supporting text; the audience floor."
+      },
+      "label": {
+        "displayName": "Sheet note",
+        "purpose": "Mono capitals: keys, corner meta, table heads (12px floor)."
+      },
+      "mono": {
+        "displayName": "Data mono",
+        "purpose": "Values the model produced: receipt words, ev ids, scores, thresholds, ticks."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "dur-fast",
+        "value": "150ms cubic-bezier(0.22, 0.8, 0.24, 1)",
+        "purpose": "Colour changes on every control; press to 97%."
+      },
+      {
+        "name": "dur-base",
+        "value": "240ms cubic-bezier(0.22, 0.8, 0.24, 1)",
+        "purpose": "Switch knob, pipeline disc state."
+      },
+      {
+        "name": "ease-arrive",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals; no overshoot."
+      },
+      {
+        "name": "agent-tween (canvas)",
+        "value": "tick-length tween, ease-out cubic",
+        "purpose": "Vision agents gliding between lines."
+      },
+      {
+        "name": "evidence-arrive (canvas)",
+        "value": "450ms, exponential ease-out",
+        "purpose": "Leader grows, marks grow in."
+      },
+      {
+        "name": "stamp (canvas)",
+        "value": "420ms, scale 1.25 to 1, exponential",
+        "purpose": "The tier stamp presses on once, untilted."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion",
+        "purpose": "Nothing travels or grows; colour feedback stays."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "820px"
+      },
+      {
+        "name": "narrow",
+        "value": "1180px"
+      },
+      {
+        "name": "plots-4up",
+        "value": "1680px"
+      },
+      {
+        "name": "root-16.5px",
+        "value": "1700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Go / Run: one ink pill per region.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Go</button>",
+      "css": ".ds-btn { font: 600 1rem \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; color: #1b1930; background: transparent; border: 1px solid #1b1930; border-radius: 999px; padding: 8px 18px; min-height: 38px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.22,0.8,0.24,1), transform 150ms cubic-bezier(0.22,0.8,0.24,1); } .ds-btn:hover { background: #fff; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #25223d; outline-offset: 3px; } .ds-btn-primary { background: #1b1930; color: #fff; } .ds-btn-primary:hover { background: #34314f; } .ds-btn:disabled { border-style: dashed; color: #5c586b; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Step, Setup, Run benchmark, Export CSV: ink outline pill.",
+      "html": "<button class=\"ds-btn\">Step</button>",
+      "css": ".ds-btn { font: 600 1rem \"Mona Sans\", ui-sans-serif, system-ui, sans-serif; color: #1b1930; background: transparent; border: 1px solid #1b1930; border-radius: 999px; padding: 8px 18px; min-height: 38px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.22,0.8,0.24,1), transform 150ms cubic-bezier(0.22,0.8,0.24,1); } .ds-btn:hover { background: #fff; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #25223d; outline-offset: 3px; } .ds-btn-primary { background: #1b1930; color: #fff; } .ds-btn-primary:hover { background: #34314f; } .ds-btn:disabled { border-style: dashed; color: #5c586b; cursor: not-allowed; }"
+    },
+    {
+      "name": "Revision Delta",
+      "kind": "badge",
+      "refersTo": "revision-delta",
+      "description": "Tangerine triangle carrying a finding number; leads the word's margin row and its report row.",
+      "html": "<svg class=\"ds-delta\" width=\"24\" height=\"21\" viewBox=\"0 0 28 25\"><polygon points=\"14,1 27,24 1,24\"/><text x=\"14\" y=\"21.5\">1</text></svg>",
+      "css": ".ds-delta polygon { fill: #f46a0c; } .ds-delta text { font: 700 11px \"JetBrains Mono\", monospace; fill: #1b1930; text-anchor: middle; }"
+    },
+    {
+      "name": "Tier Word",
+      "kind": "badge",
+      "refersTo": "tier-review",
+      "description": "Status word: wash pill + icon + word. HIGH RISK tangerine/ink, REVIEW butter/amber ink, CLEAR mint/green ink.",
+      "html": "<span class=\"ds-tier\">REVIEW</span>",
+      "css": ".ds-tier { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px; background: #fff0b8; color: #7d4600; font: 750 1.125rem \"Mona Sans\", sans-serif; font-stretch: 112%; letter-spacing: 0.03em; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block",
+      "description": "The adjudicator's verdict: square ink box, mono keys over wide figures.",
+      "html": "<dl class=\"ds-tb\"><div><dt>DOCUMENT SCORE</dt><dd class=\"ds-fig\">0.60</dd></div><div><dt>TIER</dt><dd>REVIEW</dd></div></dl>",
+      "css": ".ds-tb { display: grid; grid-template-columns: auto auto; border: 1px solid #1b1930; margin: 0; } .ds-tb > div { padding: 8px 12px; } .ds-tb > div + div { border-left: 1px solid #1b1930; } .ds-tb dt { font: 500 12px \"JetBrains Mono\", monospace; letter-spacing: 0.06em; color: #5c586b; } .ds-tb dd { margin: 4px 0 0; } .ds-fig { font: 800 2.3rem \"Mona Sans\", sans-serif; font-stretch: 120%; line-height: 1; }"
+    },
+    {
+      "name": "Sheet Row",
+      "kind": "card",
+      "refersTo": "sheet-row",
+      "description": "Sections open with a 1px ink rule; no box, no fill.",
+      "html": "<section class=\"ds-row\"><h2>Audit report</h2><p>Every claim cites evidence ids.</p></section>",
+      "css": ".ds-row { border-top: 1px solid #1b1930; padding-top: 8px; } .ds-row h2 { font: 750 1.3rem \"Mona Sans\", sans-serif; font-stretch: 118%; letter-spacing: -0.02em; margin: 0 0 12px; }"
+    },
+    {
+      "name": "Stage Panel",
+      "kind": "card",
+      "refersTo": "stage-panel",
+      "description": "The one carbon region: corner meta, narration, the drawing well with the receipt.",
+      "html": "<section class=\"ds-stage\"><p class=\"ds-meta\">RECEIPT #0 · 10 LINES</p><div class=\"ds-well\"></div></section>",
+      "css": ".ds-stage { background: #25223d; color: #fff; border-radius: 16px; padding: 12px 16px; } .ds-meta { font: 500 12px \"JetBrains Mono\", monospace; letter-spacing: 0.06em; color: #c9c5d8; margin: 0 0 8px; } .ds-well { background: #efe8dc; border-radius: 10px; height: 120px; }"
+    },
+    {
+      "name": "Modality Chip",
+      "kind": "chip",
+      "refersTo": "modality-chip",
+      "description": "Pill with the modality shape; dashed and hollow when every item is a likely misread.",
+      "html": "<span class=\"ds-chip\" style=\"--mod:#00705a\">Rule</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font: 650 0.9rem \"Mona Sans\", sans-serif; color: #1b1930; background: color-mix(in srgb, var(--mod) 12%, #fff); border: 1px solid var(--mod); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Selects and number inputs.",
+      "html": "<select class=\"ds-field\"><option>suspicion</option></select>",
+      "css": ".ds-field { font: 500 1rem \"Mona Sans\", sans-serif; color: #1b1930; background: #fff; border: 1px solid #1b1930; border-radius: 10px; padding: 5px 10px; min-height: 34px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Inspection Sheet",
+    "overview": "Every receipt is a sheet under inspection, marked up like a drawing sheet under revision: hairline measured boxes on words with evidence, a tangerine fault box and numbered revision delta on each flagged word, the audit report as the revision schedule, the verdict in a title block. Derived from the team's ReDez Revision Sheet and adapted to Inkspection. 60-30-10: docket cream paper, carbon-violet stage, tangerine fault marks. Flat, light only.",
+    "keyCharacteristics": [
+      "Mona Sans (wide for titles and figures) + JetBrains Mono for values and sheet notes, self-hosted.",
+      "The receipt stage is the one carbon panel; sections are ink-ruled rows.",
+      "Measuring things square, colour blocks rounded, pressed things pills.",
+      "Tangerine marks the fault only.",
+      "Inkspection drawn in carbon as the fixed reference line.",
+      "Flat: no shadows, no rotation."
+    ],
+    "rules": [
+      "The 60-30-10 Rule",
+      "The Tangerine Is The Fault Rule",
+      "The Ink Selects Rule",
+      "The Fixed Reference Rule",
+      "The One Source Rule",
+      "The Redundant Encoding Rule",
+      "The One Grotesk Rule",
+      "The Mono Means Measured Rule",
+      "The Tabular Numerals Rule",
+      "The Flat Sheet Rule"
+    ],
+    "dos": [
+      "Keep tangerine for the fault.",
+      "Box measured things square; number flagged words.",
+      "Open sections with an ink rule.",
+      "Draw all data from theme.js.",
+      "Keep Inkspection the solid carbon heaviest line.",
+      "Pair every status with a word and an icon."
+    ],
+    "donts": [
+      "No small tangerine text; no tangerine focus or selection.",
+      "No shadows or rotation.",
+      "No white rounded section cards.",
+      "No serif, ledger blue or Okabe–Ito orange.",
+      "No ReDez wordmark, characters or copy.",
+      "No animation without a reduced-motion path."
+    ]
+  }
+}

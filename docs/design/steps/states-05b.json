@@ -1,0 +1,19 @@
+[
+ {"wait": 1200, "shot": "s00-load"},
+ {"eval": "document.getElementById('btn-demo').click()", "wait": 900, "shot": "s01-demo-printed"},
+ {"eval": "document.getElementById('btn-go').click()", "waitFor": "window.inkspection.model && window.inkspection.model.phase === 2 && /tick ([4-9])/.test(document.getElementById('m-meta').textContent)", "wait": 200},
+ {"shot": "s02-sweep"},
+ {"waitFor": "window.inkspection.model.phase === 3", "wait": 600, "shot": "s03-logic"},
+ {"waitFor": "document.querySelectorAll('#report .finding').length > 0", "wait": 1500, "shot": "s04-verdict"},
+ {"eval": "document.querySelector('#report .finding').click()", "wait": 500, "shot": "s05-trace"},
+ {"eval": "document.getElementById('show-truth').click()", "wait": 500, "shot": "s06-truth"},
+ {"eval": "document.querySelector('.params').scrollIntoView()", "wait": 400, "shot": "s07-params-scrolled"},
+ {"eval": "window.scrollTo(0,0); document.getElementById('btn-bench').click()", "wait": 1200, "shot": "s08-bench-running"},
+ {"waitFor": "document.getElementById('bench-wrap').hidden", "wait": 800},
+ {"eval": "window.scrollTo(0, document.querySelector('.plots').offsetTop - 10)", "wait": 400, "shot": "s09-bench-plots"},
+ {"eval": "window.scrollTo(0,0)", "wait": 200, "shot": "s10-full", "full": true},
+ {"eval": "document.getElementById('tab-exp').click()", "wait": 600, "shot": "e00-empty"},
+ {"eval": "document.getElementById('exp-reps').value = 2; document.getElementById('exp-docs').value = 60; document.getElementById('exp-run').click()", "wait": 700, "shot": "e01-running"},
+ {"waitFor": "!document.getElementById('exp-csv').disabled", "wait": 800, "shot": "e02-done"},
+ {"eval": "var s=document.getElementById('exp-metric'); if(s){ s.selectedIndex = Math.min(1, s.options.length-1); s.dispatchEvent(new Event('change')); } document.querySelector('.data-details').open = true", "wait": 600, "shot": "e03-metric-table", "full": true}
+]

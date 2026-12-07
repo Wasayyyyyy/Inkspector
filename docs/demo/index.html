@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkspection-ABM · recorded demo runs</title>
+<style>
+  :root { --ink: #1d2430; --ink-3: #5a6372; --line: #dcd9d0; --bg: #f3f2ee; --accent: #1f4e8c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font: 600 1.35rem "Palatino Linotype", Georgia, serif; }
+  header p { margin: 0; color: var(--ink-3); }
+  main { padding: 14px 20px 24px; display: grid; gap: 12px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .runs { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select { font: 600 0.9rem "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; border: 1px solid #c4c0b5; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #e0a800; outline-offset: 2px; }
+  .player { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; }
+  .run-title { margin: 0; font-weight: 650; }
+  .frame { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #ebe9e3; }
+  .caption { margin: 0; min-height: 2.9em; color: var(--ink); }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .controls input[type=range] { flex: 1; accent-color: var(--accent); }
+  .count { font-variant-numeric: tabular-nums; color: var(--ink-3); min-width: 5.5em; text-align: right; }
+  .empty { color: var(--ink-3); }
+  kbd { font: 0.8em Consolas, monospace; padding: 1px 5px; border: 1px solid #c4c0b5; border-bottom-width: 2px; border-radius: 4px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inkspection-ABM · recorded demo runs</h1>
+  <p>Frames captured from the running app in headless Chrome. <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step</p>
+</header>
+<main>
+  <div class="bar">
+    <div class="runs" id="runs" role="group" aria-label="Demo run"></div>
+    <label>Screen <select id="size"></select></label>
+  </div>
+  <section class="player" aria-live="polite">
+    <p class="run-title" id="title"></p>
+    <img class="frame" id="frame" alt="">
+    <p class="caption" id="caption"></p>
+    <div class="controls">
+      <button id="play" type="button">Play</button>
+      <button id="prev" type="button" aria-label="Previous frame">◀</button>
+      <button id="next" type="button" aria-label="Next frame">▶</button>
+      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Frame">
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+</main>
+<script src="manifest.js"></script>
+<script>
+  const M = window.DEMO_MANIFEST;
+  const $ = (id) => document.getElementById(id);
+  if (!M) { document.querySelector('main').innerHTML = '<p class="empty">No recordings yet. Run <code>npm start</code>, then <code>node scripts/record-demo.mjs</code>.</p>'; }
+  else {
+    const keys = [...new Set(M.runs.map((r) => r.key))];
+    let key = keys[0], size = M.sizes[0], i = 0, timer = null;
+    for (const s of M.sizes) $('size').append(new Option(s.replace('x', ' × '), s));
+    for (const k of keys) {
+      const r = M.runs.find((x) => x.key === k);
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = `${k} · ${r.title.split(':')[0]}`; b.dataset.key = k;
+      b.addEventListener('click', () => { key = k; i = 0; stop(); render(); });
+      $('runs').append(b);
+    }
+    const run = () => M.runs.find((r) => r.key === key && r.size === size);
+    function render() {
+      const r = run(); if (!r) return;
+      for (const b of $('runs').children) b.setAttribute('aria-pressed', String(b.dataset.key === key));
+      i = Math.max(0, Math.min(i, r.frames.length - 1));
+      const f = r.frames[i];
+      $('title').textContent = r.title;
+      $('frame').src = f.src; $('frame').alt = `${r.title}, frame ${i + 1}: ${f.caption}`;
+      $('caption').textContent = f.caption || '';
+      $('scrub').max = r.frames.length - 1; $('scrub').value = i;
+      $('count').textContent = `${i + 1} / ${r.frames.length}`;
+      // Preload the next frame so playback does not flicker.
+      if (r.frames[i + 1]) new Image().src = r.frames[i + 1].src;
+    }
+    function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+    function play() {
+      if (timer) return stop();
+      const r = run(); if (i >= r.frames.length - 1) i = 0;
+      $('play').textContent = 'Pause';
+      timer = setInterval(() => { const r = run(); if (i >= r.frames.length - 1) return stop(); i++; render(); }, 1100);
+    }
+    $('play').addEventListener('click', play);
+    $('prev').addEventListener('click', () => { stop(); i--; render(); });
+    $('next').addEventListener('click', () => { stop(); i++; render(); });
+    $('scrub').addEventListener('input', (e) => { stop(); i = Number(e.target.value); render(); });
+    $('size').addEventListener('change', (e) => { size = e.target.value; render(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('select, input')) return;
+      if (e.key === ' ') { e.preventDefault(); play(); }
+      if (e.key === 'ArrowRight') { stop(); i++; render(); }
+      if (e.key === 'ArrowLeft') { stop(); i--; render(); }
+    });
+    render();
+  }
+</script>
+</body>
+</html>

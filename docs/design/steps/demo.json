@@ -1,0 +1,8 @@
+[
+ {"eval": "document.getElementById('btn-demo').click()", "wait": 800},
+ {"eval": "document.getElementById('btn-go').click()", "waitFor": "/tick ([5-9]|1[0-9])/.test(document.getElementById('m-meta').textContent)"},
+ {"wait": 300, "shot": "mid"},
+ {"waitFor": "document.querySelectorAll('#report .finding').length > 0", "wait": 1500},
+ {"eval": "document.querySelector('#report .finding').click()", "wait": 400},
+ {"shot": "done"}
+]

@@ -1,0 +1,4 @@
+[
+ {"wait": 1200, "shot": "load"},
+ {"eval": "document.getElementById('tab-exp').click()", "wait": 600, "shot": "exp-empty"}
+]
