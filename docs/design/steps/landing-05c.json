@@ -1,0 +1,1 @@
+[{"eval":"location.reload()","wait":350,"shot":"a-icons"},{"wait":900,"shot":"b-resolve"},{"wait":3500,"shot":"c-final"},{"eval":"window.dispatchEvent(new PointerEvent('pointermove',{clientX:100,clientY:120}))","wait":300,"shot":"d-look"}]

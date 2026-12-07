@@ -381,6 +381,12 @@ Mono capital heads over an ink rule, rows divided by rule lines, numbers right-a
 ### Experiments source toggle
 A two-way pill toggle on a white track with an ink outline (Saved results / Run live); the selected option is a filled ink pill. The plot title always names the source and sample size.
 
+### Inky, the inspector (signature character)
+A small carbon-violet robot in an inspector's cap with googly eyes, pink cheeks, a docket tag on its chest and a magnifier (`src/ui/inspector.js`, `css/inky.css`). In the app it sits in the drawing well's top-right corner and acts out the phase: blinks and breathes when idle, sweeps the magnifier while the vision agents scan, looks up and pulses its antenna during the logic checks, then reacts to the tier (hop for Clear, head tilt and raised brow for Review, shake and tangerine antenna flash for High risk). Its antenna light carries the phase or tier colour; tangerine appears only on High risk (and on the landing's "hello"). It is a caption: it reads the model and never changes it, and it is `aria-hidden` because the narration line says the same thing. Reduced motion keeps every pose and drops the loops.
+
+### Landing hero (index.html)
+Kinetic headline: each letter of "Spot the forged word." starts as a receipt-mark icon (pixel dot, type square, rule triangle, numbered delta, magnifier, receipt, stamp, fault box), the icons pop in left to right, then each turns into its letter; "forged" is then boxed in tangerine. The hero line arrives word by word with the three modalities as tilted sticker pills. Below, five thermal receipts are dealt into a fan (it opens wider on hover), the middle one carrying the boxed 36.5 and a REVIEW stamp, and Inky perches on the fan, follows the pointer with its eyes and says hello. Results quoted here match RESULTS.md §9 and are labelled synthetic.
+
 ## Do's and Don'ts
 
 ### Do:

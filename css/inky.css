@@ -1,0 +1,113 @@
+/* ── Inky, the inspector (src/ui/inspector.js) ─────────────────────────────────────────────
+   A caption in character: sits in the well's top-right corner, above the margin marks, and acts
+   out the phase. Flat like the rest of the sheet: fills and hairlines, no shadows. Tangerine only
+   on HIGH RISK, as everywhere else. */
+.inky {
+  position: absolute; top: 8px; right: 16px; z-index: 2;
+  width: clamp(92px, 13%, 160px);
+  pointer-events: none;
+  --inky-bulb: var(--cream);
+}
+.inky-svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 95%; }
+.inky-say {
+  position: absolute; right: calc(100% - 6px); top: 14%;
+  margin: 0; padding: 5px 10px; width: max-content; max-width: 17ch;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); border-radius: 12px 12px 2px 12px;
+  font-size: var(--fs-small); font-weight: 600; line-height: 1.25; text-align: left;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.inky[data-state="idle"] .inky-say { opacity: 0.85; }
+.inky-floor { fill: var(--rule); }
+.inky-head, .inky-torso, .inky-cap { fill: var(--fixed); }
+.inky-brim { fill: var(--fixed-deep); }
+.inky-band { fill: var(--cream); }
+.inky-screen { fill: var(--cream); }
+.inky-sclera { fill: #fff; stroke: var(--ink); stroke-width: 2.2; }
+.inky-pupil circle:first-child { fill: var(--ink); }
+.inky-pupil { transform-box: view-box; transition: transform var(--dur-base) var(--ease-out); }
+.inky-glint { fill: #fff; }
+.inky-cheek { fill: var(--mod-typography, #c2489a); opacity: 0.3; }
+.inky-mouth { stroke: var(--ink); display: none; }
+.inky-m-o { fill: var(--ink); stroke: none; }
+.inky-brows path { stroke: var(--ink); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.inky-tag { fill: var(--cream); }
+.inky-tag-lines { stroke: var(--muted); }
+.inky-arm-l, .inky-arm-r { stroke: var(--fixed); }
+.inky-handle { stroke: var(--fixed-deep); }
+.inky-lens { fill: color-mix(in oklab, var(--mod-vision, #1a63b8) 14%, transparent); stroke: var(--ink); stroke-width: 4.5; }
+.inky-lens-glint { stroke: #fff; }
+.inky-antenna path { stroke: var(--fixed); }
+.inky-bulb { fill: var(--inky-bulb); stroke: var(--fixed); stroke-width: 2.5; transition: fill var(--dur-base) var(--ease-out); }
+
+/* groups that move: rotate/scale around their own box */
+.inky-body, .inky-eyes, .inky-eye-l, .inky-eye-r, .inky-brows path, .inky-arm-l { transform-box: fill-box; transform-origin: center; }
+.inky-glass { transform-box: view-box; transform-origin: 88px 112px; transition: transform var(--dur-slow) var(--ease-out); }
+
+/* loops: breathe and blink (always), sweep the glass while scanning */
+.inky-body { animation: inky-bob 2.6s ease-in-out infinite alternate; }
+.inky-eye-l, .inky-eye-r { animation: inky-blink 4.6s infinite; }
+@keyframes inky-bob { to { transform: translateY(-4px); } }
+@keyframes inky-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.12); } }
+@keyframes inky-sweep { from { transform: rotate(-22deg); } to { transform: rotate(14deg); } }
+@keyframes inky-look { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes inky-pulse { 50% { opacity: 0.35; } }
+@keyframes inky-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-12px) rotate(-3deg); } 70% { transform: translateY(0) scaleY(0.94); } 100% { transform: none; } }
+@keyframes inky-tilt { to { transform: rotate(-7deg); } }
+@keyframes inky-shake { 0%, 100% { transform: none; } 15%, 45%, 75% { transform: translateX(-4px) rotate(-2deg); } 30%, 60%, 90% { transform: translateX(4px) rotate(2deg); } }
+@keyframes inky-alarm { 0%, 100% { fill: var(--fault); } 50% { fill: var(--sheet); } }
+@keyframes inky-wave { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(18deg); } 50% { transform: rotate(-6deg); } }
+@keyframes inky-pop { from { opacity: 0; transform: translateY(4px) scale(0.92); } to { opacity: 1; transform: none; } }
+.inky-react .inky-say { animation: inky-pop var(--dur-base) var(--ease-out); }
+
+/* poses */
+.inky[data-state="idle"] .inky-m-smile,
+.inky[data-state="print"] .inky-m-smile,
+.inky[data-state="clear"] .inky-m-smile { display: block; }
+.inky[data-state="scan"] .inky-m-flat,
+.inky[data-state="busy"] .inky-m-flat { display: block; }
+.inky[data-state="think"] .inky-m-hmm,
+.inky[data-state="review"] .inky-m-hmm { display: block; }
+.inky[data-state="high"] .inky-m-o { display: block; }
+
+.inky[data-state="print"] .inky-pupil { transform: translateY(3.5px); }
+.inky[data-state="print"] .inky-glass { transform: rotate(10deg); }
+
+.inky[data-state="scan"] { --inky-bulb: var(--mod-vision, #1a63b8); }
+.inky[data-state="scan"] .inky-glass { animation: inky-sweep 1.3s ease-in-out infinite alternate; }
+.inky[data-state="scan"] .inky-pupil { animation: inky-look 1.3s ease-in-out infinite alternate; }
+
+.inky[data-state="busy"] { --inky-bulb: var(--mod-vision, #1a63b8); }
+.inky[data-state="busy"] .inky-glass { animation: inky-sweep 0.45s ease-in-out infinite alternate; }
+.inky[data-state="busy"] .inky-body { animation-duration: 0.5s; }
+
+.inky[data-state="think"] { --inky-bulb: var(--mod-semantic, #00705a); }
+.inky[data-state="think"] .inky-pupil { transform: translate(3px, -3.5px); }
+.inky[data-state="think"] .inky-bulb { animation: inky-pulse 0.9s ease-in-out infinite; }
+.inky[data-state="think"] .inky-glass { transform: rotate(-12deg); }
+
+.inky[data-state="clear"] { --inky-bulb: var(--green-ink); }
+.inky[data-state="clear"].inky-react .inky-svg { animation: inky-hop 560ms var(--ease-out); }
+.inky[data-state="clear"].inky-react .inky-arm-l { transform-origin: 100% 0; animation: inky-wave 900ms ease-in-out 120ms; }
+
+.inky[data-state="review"] { --inky-bulb: var(--butter); }
+.inky[data-state="review"] .inky-brow-r { opacity: 1; transform: translateY(-3px) rotate(-12deg); }
+.inky[data-state="review"] .inky-brow-l { opacity: 1; }
+.inky[data-state="review"] .inky-pupil { transform: translate(-3px, 1px); }
+.inky[data-state="clear"] .inky-pupil { transform: translateY(-1px); }
+.inky[data-state="review"].inky-react .inky-svg { animation: inky-tilt 420ms var(--ease-out) forwards; }
+.inky[data-state="review"] .inky-say { background: var(--butter); }
+
+.inky[data-state="high"] { --inky-bulb: var(--fault); }
+.inky[data-state="high"] .inky-eye-l, .inky[data-state="high"] .inky-eye-r { animation: none; transform: scale(1.15); }
+.inky[data-state="high"] .inky-pupil { transform: translate(5px, -1px) scale(0.92); }
+.inky[data-state="high"] .inky-brow-l { opacity: 1; transform: translateY(-2px) rotate(14deg); }
+.inky[data-state="high"] .inky-brow-r { opacity: 1; transform: translateY(-2px) rotate(-14deg); }
+.inky[data-state="high"] .inky-glass { transform: rotate(-38deg); }
+.inky[data-state="high"].inky-react .inky-svg { animation: inky-shake 620ms ease-in-out; }
+.inky[data-state="high"].inky-react .inky-bulb { animation: inky-alarm 380ms steps(1) 4; }
+.inky[data-state="high"] .inky-say { background: var(--fault); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .inky *, .inky-svg { animation: none !important; transition: none !important; }
+}
+@media (max-width: 820px) { .inky-say { display: none; } }
