@@ -342,6 +342,7 @@ Three families, never mixed. **Measuring things are square (0 radius):** word bo
 Ink pills. Primary (Go, Run, the placeholder's Open the app): ink fill, white text, hover ink-hover. Secondary: transparent with ink outline; hover fills white. Pressed Go (running, relabelled Pause): sand fill, ink outline. Press gives way to 97%. Disabled: dashed outline, graphite text. Demo carries a small tangerine delta: the receipt it prints is forged. Small: 30px, 0.9rem.
 
 ### Site header and tabs
+The wordmark is Inky's head (cap, tangerine antenna bulb, googly eyes, smile) followed by "Inkspection". The old square ABM tag was removed (2026-12-08).
 Wordmark + ABM tag; nav pill track on white with a rule border, the current page a filled ink pill. View tabs: graphite text, ink on hover with a rule underline, the selected tab ink 700 with a 3px ink underline (`tablist`, roving tabindex).
 
 ### Fields and switches
@@ -385,7 +386,7 @@ A two-way pill toggle on a white track with an ink outline (Saved results / Run 
 A small carbon-violet robot in an inspector's cap with googly eyes, pink cheeks, a docket tag on its chest and a magnifier (`src/ui/inspector.js`, `css/inky.css`). In the app it sits in the drawing well's top-right corner and acts out the phase: blinks and breathes when idle, sweeps the magnifier while the vision agents scan, looks up and pulses its antenna during the logic checks, then reacts to the tier (hop for Clear, head tilt and raised brow for Review, shake and tangerine antenna flash for High risk). Its antenna light carries the phase or tier colour; tangerine appears only on High risk (and on the landing's "hello"). It is a caption: it reads the model and never changes it, and it is `aria-hidden` because the narration line says the same thing. Reduced motion keeps every pose and drops the loops.
 
 ### Landing hero (index.html)
-Kinetic headline: each letter of "Spot the forged word." starts as a receipt-mark icon (pixel dot, type square, rule triangle, numbered delta, magnifier, receipt, stamp, fault box), the icons pop in left to right, then each turns into its letter; "forged" is then boxed in tangerine. The hero line arrives word by word with the three modalities as tilted sticker pills. Below, five thermal receipts are dealt into a fan (it opens wider on hover), the middle one carrying the boxed 36.5 and a REVIEW stamp, and Inky perches on the fan, follows the pointer with its eyes and says hello. Results quoted here match RESULTS.md §9 and are labelled synthetic.
+Kinetic headline: each letter of "Spot the forged word." starts as a receipt-mark icon (pixel dot, type square, rule triangle, numbered delta, magnifier, receipt, stamp, fault box), the icons pop in left to right, then each turns into its letter; "forged" is then boxed in tangerine. The hero line arrives word by word with the three modalities as tilted sticker pills. Below, five thermal receipts are dealt into a fan (it opens wider on hover), the middle one carrying the boxed 36.5 and a REVIEW stamp, and Inky stands on the headline's last word (mirrored, glass turned towards the boxed "forged"), follows the pointer with its eyes and says hello. Results quoted here match RESULTS.md §9 and are labelled synthetic.
 
 ## Do's and Don'ts
 

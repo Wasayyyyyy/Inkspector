@@ -41,12 +41,12 @@
 .k-done .k-icon { display: none; }
 .k-done .k-glyph { opacity: 1; transform: none; }
 /* the final word gets the fault box once it has assembled */
-.kinetic .k-word:nth-last-child(2) { position: relative; }
-.kinetic .k-word:nth-last-child(2)::after {
+.kinetic .k-word { position: relative; }
+.kinetic .k-fault::after {
   content: ""; position: absolute; inset: 0.02em -0.12em -0.2em; z-index: -1; border: 0.05em solid var(--fault); background: var(--fault-soft);
   clip-path: inset(0 100% 0 0); transition: clip-path 520ms var(--ease-out) 120ms;
 }
-.k-done .k-word:nth-last-child(2)::after { clip-path: inset(0 0 0 0); }
+.k-done .k-fault::after { clip-path: inset(0 0 0 0); }
 
 .hero-line {
   margin: 0; max-width: 52ch; font-size: clamp(1.1rem, min(1.8vw, 2.9vh), 1.55rem); font-weight: 600; line-height: 1.55; color: var(--ink);
@@ -136,21 +136,23 @@
   from { transform: translate(calc(var(--dx) * 0.2), 380px) rotate(calc(var(--rot) * -1.6)); }
 }
 
-/* Inky perches on the centre receipt */
+/* Inky stands on the headline: feet on the cap line of "word.", glass turned towards "forged".
+   Sized in em so he scales with the headline. */
 .inky-perch {
-  position: absolute; right: max(4vw, calc(50% - 640px)); top: 46%; z-index: 20;
-  width: clamp(120px, 10vw, 170px); cursor: pointer;
+  position: absolute; right: -0.34em; bottom: calc(100% - 0.17em); z-index: 2;
+  width: 1.04em; cursor: pointer; letter-spacing: normal; font-stretch: normal;
 }
 .inky.inky-landing { position: relative; top: auto; right: auto; width: 100%; pointer-events: auto; }
-.inky-landing .inky-say { right: 62%; left: auto; top: -20px; border-radius: 12px 12px 2px 12px; font-size: var(--fs-body); max-width: 16ch; }
+.inky-landing .inky-say { right: auto; left: 78%; top: -0.12em; border-radius: 12px 12px 12px 2px; font: 600 var(--fs-body)/1.25 var(--font); letter-spacing: normal; max-width: 16ch; }
+.inky-landing .inky-svg { scale: -1 1; }
 .inky-landing .inky-floor { display: none; }
 .inky-landing .inky-pupil { transition: transform 120ms linear; }
 .inky[data-state="hello"] .inky-m-smile { display: block; }
 .inky[data-state="hello"] { --inky-bulb: var(--fault); }
 .inky[data-state="hello"].inky-react .inky-svg { animation: inky-hop 560ms var(--ease-out); }
 .inky[data-state="hello"].inky-react .inky-arm-l { transform-origin: 100% 0; animation: inky-wave 900ms ease-in-out 120ms 2; }
-.js-ready .inky-perch { animation: peek 700ms cubic-bezier(0.34, 1.5, 0.64, 1) 1300ms both; }
-@keyframes peek { from { opacity: 0; translate: 0 60px; } }
+.js-ready .inky-perch { animation: peek 700ms cubic-bezier(0.34, 1.5, 0.64, 1) 1900ms both; }
+@keyframes peek { from { opacity: 0; translate: 0 0.3em; } }
 
 .landing-foot {
   display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap;

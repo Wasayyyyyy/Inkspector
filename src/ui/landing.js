@@ -24,7 +24,7 @@ function kinetic(h1) {
   let n = 0;
   for (const word of text.split(' ')) {
     const w = document.createElement('span');
-    w.className = 'k-word';
+    w.className = word === 'forged' ? 'k-word k-fault' : 'k-word';
     w.setAttribute('aria-hidden', 'true');
     for (const ch of word) {
       const c = document.createElement('span');
@@ -64,11 +64,11 @@ function inky(perch) {
     // googly eyes follow the pointer (clamped to the white of the eye)
     window.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect();
-      const ex = r.left + r.width * (66 / 140), ey = r.top + r.height * (68 / 150);
+      const ex = r.right - r.width * (66 / 140), ey = r.top + r.height * (68 / 150);
       const dx = e.clientX - ex, dy = e.clientY - ey;
       const d = Math.hypot(dx, dy) || 1;
       const m = Math.min(4.2, d / 40);
-      for (const p of pupils) p.style.transform = `translate(${(dx / d) * m}px, ${(dy / d) * m}px)`;
+      for (const p of pupils) p.style.transform = `translate(${(-dx / d) * m}px, ${(dy / d) * m}px)`; // svg is mirrored
     }, { passive: true });
   }
   // a tap makes it hop and say the next line
@@ -83,7 +83,11 @@ function inky(perch) {
   else bot.el.classList.add('inky-still');
 }
 
-kinetic(document.querySelector('.kinetic'));
+const h1 = document.querySelector('.kinetic');
+kinetic(h1);
 heroLine(document.querySelector('.hero-line'));
-inky(document.querySelector('.inky-perch'));
+// Inky stands on the headline, on top of "word.", with his glass turned towards "forged".
+const perch = document.querySelector('.inky-perch');
+(h1.querySelector('.k-word:last-of-type') || h1).appendChild(perch);
+inky(perch);
 document.body.classList.add('js-ready');

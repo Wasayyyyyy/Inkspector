@@ -2,9 +2,10 @@
 .marks-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--ink); }
 .mark-tile { display: grid; place-items: center; min-height: 180px; background: var(--cream); }
 .mark-tile.dark { background: var(--fixed); border-left: 1px solid var(--ink); }
-.mark-tile.dark .wordmark, .mark-tile.dark .wordmark-tag { color: #fff; border-color: #fff; }
+.mark-tile.dark .wordmark { color: #fff; }
+.mark-tile.dark .brand-inky rect[fill="var(--fixed)"], .mark-tile.dark .brand-inky path[fill="var(--fixed)"] { stroke: #fff; stroke-width: 2; }
 .wordmark.big { font-size: clamp(2rem, 4vw, 3.2rem); gap: 12px; }
-.wordmark.big .wordmark-tag { font-size: 0.32em; padding: 0.3em 0.4em 0.22em; }
+.wordmark.big { gap: 16px; }
 
 .ratio { display: flex; height: 64px; border: 1px solid var(--ink); margin-bottom: var(--s4); }
 .ratio span { display: flex; align-items: flex-end; padding: 8px 10px; font: 700 var(--fs-label)/1 var(--mono); letter-spacing: 0.06em; }
