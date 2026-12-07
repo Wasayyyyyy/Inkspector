@@ -13,6 +13,15 @@ could not download it (no network), so this stage runs locally.
 - **Check the licence first** and write it into `data/README.md`. If it forbids redistribution,
   commit only the derived JSON (or nothing) and put the raw files in `.gitignore`.
 - Put raw files under `data/findit2/` (images are not needed; only transcriptions and annotations).
+  The team downloads and unzips it themselves: `data/findit2.zip` → `data/findit2/` (git-ignored).
+- Layout: `train/`, `val/`, `test/` with `receiptN.png` + `receiptN.txt` (transcription); top-level
+  `train.txt`, `val.txt`, `test.txt` list files with labels (forged or not, digital/handwritten annotation).
+- Forgery annotations are VIA-style JSON: `filename`, `size`, `regions[]` with `shape_attributes`
+  (rect x, y, width, height) and `region_attributes` (`Modified area`, `Entity type`, `Original area`),
+  plus `file_attributes` (`Software used`, `Comment`). **Skip regions with `Original area: yes`**:
+  they mark copied original content, not modifications.
+- Use the dataset's own train/val/test split: templates from train+val feed calibration, test feeds the
+  test receipts.
 
 ## 2. Convert (new script, not part of the sim)
 `scripts/import-findit.mjs` → `data/receipts.json`, one entry per receipt:
