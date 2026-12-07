@@ -25,6 +25,7 @@ function modalityChip(mod, doubtful = false) {
 import { buildParamPanel, createControl } from './controls.js';
 import { renderLivePlots, renderLegend } from './live-plots.js';
 import { initExperimentsTab } from './experiments-tab.js';
+import { Inspector } from './inspector.js';
 
 const SPEEDS = [0.5, 1, 2, 4, 6, 10, 15, 25, 40, Infinity];
 const speedLabel = (s) => (s === Infinity ? 'max speed' : `${s} tick${s === 1 ? '' : 's'}/s`);
@@ -92,6 +93,7 @@ class App {
     this.lastPlotAt = 0;
     this.lastReportKey = '';
     this.view = new ReceiptView($('#world'));
+    this.inky = new Inspector($('.canvas-wrap'));
     this.view.layer = this.params.showLayer ?? 'suspicion';
   }
 
@@ -233,6 +235,12 @@ class App {
     this.updateMonitors();
     this.updateNarration();
     this.updateReport();
+    this.updateInky();
+  }
+
+  updateInky() {
+    const adj = currentAdjudication(this.model);
+    this.inky.update({ model: this.model, busy: this.busy, tier: adj?.tier });
   }
 
   play() {
@@ -319,13 +327,14 @@ class App {
           done++;
         }
         prog.value = done / n;
-        status.textContent = `Processed ${done} of ${n} documents`;
+        status.textContent = `${done} / ${n} docs`;
         this.view.onTick();
         this.afterChange(true);
         this.drawPlots();
         await nextFrame();
       }
-      status.textContent = `Benchmark done: ${n} documents at calibrated thresholds (target recall ${this.params.targetRecall}).`;
+      status.textContent = `Done · ${n} docs · calibrated`;
+      status.title = `Benchmark done: ${n} documents at calibrated thresholds (target recall ${this.params.targetRecall}).`;
       this.narrate(`Benchmark finished. Plots below compare all ${this.systems.length} systems on the same ${n} receipts.`);
     } catch (err) {
       console.error(err);
@@ -338,6 +347,7 @@ class App {
   }
 
   setBusyUi(on) {
+    this.updateInky();
     for (const id of ['btn-setup', 'btn-step', 'btn-go', 'btn-stepdoc', 'btn-bench', 'btn-demo', 'btn-csv', 'btn-reset']) {
       const b = document.getElementById(id);
       if (b) b.disabled = on;

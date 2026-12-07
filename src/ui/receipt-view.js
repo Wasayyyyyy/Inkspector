@@ -529,7 +529,7 @@ export class ReceiptView {
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = agent.failed ? INK_MUTED : ON_STRONG;
-      ctx.font = `700 ${Math.max(8, c * 0.72).toFixed(1)}px ${FONT_MONO}`;
+      ctx.font = `700 ${Math.max(10, c * 0.78).toFixed(1)}px ${FONT_MONO}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(info.letter, cx, cy + 0.5);
@@ -566,7 +566,7 @@ export class ReceiptView {
     const gap = c * 0.8;
     const total = agents.length * bw + (agents.length - 1) * gap;
     let x = g.paperX + (g.paperW - total) / 2;
-    ctx.font = `700 ${Math.max(8, c * 0.8).toFixed(1)}px ${FONT_MONO}`;
+    ctx.font = `700 ${Math.max(11, c * 0.85).toFixed(1)}px ${FONT_MONO}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     agents.forEach((a, i) => {
