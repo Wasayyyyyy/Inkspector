@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we built it · Inkspection-ABM</title>
+  <meta name="description" content="Inkspection-ABM was built by a pipeline of AI agents with one job each, the same shape as the detector it simulates.">
+  <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/inky.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module">
+    import { mountGuides, revealRows } from './src/ui/page.js';
+    mountGuides(); revealRows();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Inkspection<span class="wordmark-tag">ABM</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Overview</a>
+      <a href="explain.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="app.html">App</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-head">
+      <div>
+        <p class="label">How we built it</p>
+        <h1 class="page-title">Agents built a model <span class="boxed">of agents.</span></h1>
+        <p class="lead">We designed the model. A pipeline of AI agents, each with one job, wrote the code. <span class="mute">It has the same shape as the detector it simulates: a coordinator, specialists working side by side, and a final check.</span></p>
+      </div>
+      <div class="page-guide" data-inky="clear" data-say="Agents all the way down.|I was added in stage 5!"></div>
+    </div>
+
+    <section class="row" aria-labelledby="p1-h">
+      <div class="row-key"><span class="row-num">01</span><h2 id="p1-h">The pipeline</h2></div>
+      <div class="row-body">
+        <p class="takeaway">One design in, <em>five roles</em>, one tested app out.</p>
+        <ol class="flow" aria-label="Build pipeline">
+          <li class="human"><b>Us</b><span>the design</span></li>
+          <li><b>Orchestrator</b><span>writes the contract</span></li>
+          <li class="pair"><div><b>Core coder</b><span>the simulation</span></div><div><b>UI coder</b><span>the screen</span></div></li>
+          <li class="pair"><div><b>Reviewer</b><span>hunts bugs</span></div><div><b>Design pass</b><span>fixes the look</span></div></li>
+          <li><b>Tester</b><span>runs E1–E6</span></li>
+          <li class="human"><b>Us</b><span>review + conclusions</span></li>
+        </ol>
+        <p class="plain">Side-by-side boxes ran at the same time and never touched each other's files. They only shared a written contract, so the Reviewer could catch anything that didn't fit.</p>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>Agent:</b> Claude in Claude Code, one fixed role per stage. The exact instructions are in <code>pipeline/prompts/</code>; each agent's own report is in <code>pipeline/logs/</code>.</li>
+              <li><b>Contract:</b> <code>docs/SPEC.md</code>, written by the Orchestrator from our <code>docs/ARCHITECTURE.md</code> (originally a NetLogo design; the team chose a web app instead).</li>
+              <li><b>Stack:</b> plain JavaScript modules, no framework, no bundler, no npm dependencies. The simulation core has no DOM, so the same code runs in the browser and headless in Node for tests and experiments.</li>
+              <li><b>Reproducibility:</b> a seeded random generator (<code>Math.random</code> is banned in the core), and a separate random stream for threshold calibration so it can't leak into the test receipts.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="p2-h">
+      <div class="row-key"><span class="row-num">02</span><h2 id="p2-h">Who did what</h2></div>
+      <div class="row-body">
+        <p class="takeaway">Each agent had <em>one job</em> and wrote down what it did.</p>
+        <ol class="phases five">
+          <li><span class="ph-n">1</span><h3>Orchestrator</h3><p>Turned our design into a precise contract both coders could build against.</p></li>
+          <li><span class="ph-n">2</span><h3>Two coders</h3><p>One built the simulation, the other built the screen, at the same time.</p></li>
+          <li><span class="ph-n">3</span><h3>Reviewer</h3><p>Checked the code against the contract and fixed the bugs it found.</p></li>
+          <li><span class="ph-n">4</span><h3>Tester</h3><p>Added checks, ran all six experiments and wrote up the results.</p></li>
+          <li><span class="ph-n">5</span><h3>Design</h3><p>Critiqued the screens, redesigned the look, added Inky and these pages.</p></li>
+        </ol>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>Core coder:</b> <code>src/sim/</code> (random generator, receipt generator, five agent types, baselines, metrics, experiments), the static server, the headless experiment runner and 31 tests.</li>
+              <li><b>UI coder:</b> the app shell, the canvas receipt view, hand-drawn charts, the experiments tab and the parameter panel.</li>
+              <li><b>Tester:</b> started at 35/35 passing tests and added 7 more (reproducibility, a single clean receipt, one failed OCR agent, one failed vision agent…), now 42. Ran E1–E6 at 10 reps × 200 receipts.</li>
+              <li><b>Design stages:</b> 2c design pass; 5a foundations (design system, tokens, surface brief); 5b evaluation (critique 26/40, audit 15/20); 5c the Inspection Sheet redesign, Inky and the site pages. Logs: <code>pipeline/logs/02c-*.md</code>, <code>05a-*.md</code>, <code>05b-*.md</code>, <code>05c-*.md</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="p3-h">
+      <div class="row-key"><span class="row-num">03</span><h2 id="p3-h">What the review caught</h2></div>
+      <div class="row-body">
+        <p class="takeaway">A second pair of eyes found bugs that would have <em>changed the results</em>.</p>
+        <ul class="limits">
+          <li><span>01</span><div><b>The misread guard barely worked.</b> Tiny leftover scores on many words added up, so honest receipts with one OCR slip still looked suspicious. Fixed before any experiment ran.</div></li>
+          <li><span>02</span><div><b>The font check cried wolf.</b> It flagged about 1 in 6 honest numbers instead of about 1 in 20. Fixed by comparing each word with all the others.</div></li>
+          <li><span>03</span><div><b>Switching off the maths didn't switch it off.</b> The "no maths" test still got the agreement bonus from rule failures. Fixed so the E5 test is fair.</div></li>
+        </ul>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>Fusion:</b> a word whose only evidence was below the signal threshold still got p ≈ 0.08–0.10; a guarded R1 failure touches ~8 words, so the noisy-OR added ≈ 0.5 to a clean receipt. Now p = 0 when no modality is above the threshold.</li>
+              <li><b>Typography:</b> ≈ 17.6 % of clean value words got typography evidence (nominal 4.9 %). The reference is now every other word on the receipt (leave-one-out), converted from a Student-t to a normal-equivalent |z|. Clean false positives are now 4.3–4.5 %.</li>
+              <li><b>Ablation:</b> a modality now counts towards corroboration only if its weight is above 0.</li>
+              <li>Also fixed: a server crash on a malformed URL. UI issues were reported to the UI owner. Full table: <code>pipeline/logs/03-reviewer.md</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="p4-h">
+      <div class="row-key"><span class="row-num">04</span><h2 id="p4-h">Our part</h2></div>
+      <div class="row-body">
+        <p class="takeaway">We owned the design, <em>every review</em> and the conclusions.</p>
+        <p class="plain">The model's idea and structure come from our Computer Vision project. We checked each stage before the next one started, and the claims in our presentation are ours to defend. Every agent's report is in the repository, so anyone can see exactly what was generated and why.</p>
+      </div>
+    </section>
+
+    <div class="next">
+      <a class="btn primary big" href="app.html">Open the app <span aria-hidden="true">→</span></a>
+      <a class="btn big" href="results.html">See the results</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>Abdul Wasay · Muhammad Taha · COMSATS Wah</p>
+    <p class="foot-links"><a href="process.html" aria-current="page">How we built it</a><a href="brand.html">Brand</a></p>
+  </footer>
+</body>
+</html>

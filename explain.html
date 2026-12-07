@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works · Inkspection-ABM</title>
+  <meta name="description" content="How Inkspection-ABM works: agents look at a receipt in three different ways and trust a word only when the clues agree.">
+  <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/inky.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module">
+    import { mountGuides, revealRows } from './src/ui/page.js';
+    mountGuides(); revealRows();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Inkspection<span class="wordmark-tag">ABM</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Overview</a>
+      <a href="explain.html" aria-current="page">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="app.html">App</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-head">
+      <div>
+        <p class="label">How it works</p>
+        <h1 class="page-title">Three clues, <span class="boxed">one word.</span></h1>
+        <p class="lead">A forger changes one number on a receipt. Instead of trusting one detector, Inkspection sends small agents to look at the receipt in different ways. <span class="mute">It only gets suspicious when their clues land on the same word.</span></p>
+      </div>
+      <div class="page-guide" data-inky="hello" data-say="I'll walk you through it.|Tap the + buttons for the maths.|Or skip them. You'll still get it."></div>
+    </div>
+
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#question"><span>01</span>The question</a></li>
+      <li><a href="#receipt"><span>02</span>The receipt</a></li>
+      <li><a href="#agents"><span>03</span>The agents</a></li>
+      <li><a href="#agree"><span>04</span>When clues agree</a></li>
+      <li><a href="#rivals"><span>05</span>The competitors</a></li>
+      <li><a href="#limits"><span>06</span>What it isn't</a></li>
+    </ul>
+
+    <section class="row" id="question" aria-labelledby="q-h">
+      <div class="row-key"><span class="row-num">01</span><h2 id="q-h">The question</h2></div>
+      <div class="row-body">
+        <p class="takeaway">When does checking a word <em>three ways</em> beat checking it one way?</p>
+        <p class="plain">A picture check, a font check and a maths check each miss things the others catch. We built a simulation to find out when combining them on the same word actually helps, and when it doesn't.</p>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <p><b>Research question.</b> Under what conditions does cross-modal corroboration (pixel + typography + semantics on the same word) detect forgery better than any single-modality detector?</p>
+            <p><b>Conditions varied.</b> Pixel-trace strength, OCR error rate, the share of harmless artifacts (stamps, folds), whether the forger keeps the arithmetic consistent, which component is switched off, and how often agents fail. These are experiments E1–E6 on the <a href="results.html">Results</a> page.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" id="receipt" aria-labelledby="r-h">
+      <div class="row-key"><span class="row-num">02</span><h2 id="r-h">The receipt</h2></div>
+      <div class="row-body">
+        <p class="takeaway">A receipt is a grid of words, and <em>every word is an agent</em>.</p>
+        <p class="plain">Each word knows what it says, plus hidden clues: how its pixels look, how its font looks, and whether its number fits the maths. On some receipts one word has been secretly changed. On others there's only a harmless stamp or fold.</p>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>What a word carries:</b> kind (vendor, date, item price, subtotal, tax, total, cash, change, label), its true and shown value, a ground-truth <code>tampered</code> flag, pixel signals (noise, error level, compression grid, copy-move, whiteout), typography (character height, stroke width, ink darkness, spacing, baseline) and the OCR result (value read, confidence).</li>
+              <li><b>Forgery types:</b> amount edit, consistent edit (the forger also fixes subtotal, tax, total and change), date edit, vendor edit. About 30 % of receipts are forged.</li>
+              <li><b>Harmless artifacts:</b> stamps and folds raise pixel signals on a word without changing it. They are the main source of false alarms.</li>
+              <li><b>Synthetic signals:</b> nothing is measured from a real image. Each clue is a number the generator sets, with forgery strength controlled by sliders.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" id="agents" aria-labelledby="a-h">
+      <div class="row-key"><span class="row-num">03</span><h2 id="a-h">The agents</h2></div>
+      <div class="row-body">
+        <p class="takeaway">Four phases, like an <em>assembly line</em>.</p>
+        <ol class="phases">
+          <li><span class="ph-n">1</span><h3>Orchestrator</h3><p>Prints a receipt, sometimes secretly changes a word, and sends the agents out.</p><span class="glyphs" aria-hidden="true"><span class="g a">RECEIPT</span></span></li>
+          <li><span class="ph-n">2</span><h3>Vision + OCR</h3><p>Five vision agents scan the pixels. OCR agents read each line and measure the font.</p><span class="glyphs" aria-hidden="true"><span class="g v">E</span><span class="g v">N</span><span class="g v">G</span><span class="g v">C</span><span class="g v">W</span><span class="g o"></span></span></li>
+          <li><span class="ph-n">3</span><h3>Logic</h3><p>Five rule agents check the maths. Do the items add up? Does the change match?</p><span class="glyphs" aria-hidden="true"><span class="g r">R1</span><span class="g r">R2</span><span class="g r">R3</span><span class="g r">R4</span><span class="g r">R5</span></span></li>
+          <li><span class="ph-n">4</span><h3>Adjudicator</h3><p>Weighs the clues word by word, stamps the receipt and writes a short report.</p><span class="glyphs" aria-hidden="true"><span class="g a">REVIEW</span></span></li>
+        </ol>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <h3>Vision agents (phase 2)</h3>
+            <p>One agent per check: <b>E</b> error-level analysis, <b>N</b> noise, <b>G</b> compression grid, <b>C</b> copy-move, <b>W</b> whiteout. They sweep the page line by line. A word whose signal is far from its line's median (z-score above 2.5) becomes an evidence item. Copy-move ignores naturally repeated short digits.</p>
+            <h3>OCR agents (phase 2)</h3>
+            <p>One per line. Each word is read correctly with probability 1 − <code>ocrErrorRate</code>; otherwise a digit is misread and the OCR confidence drops. Typography score: the largest |z| of height, stroke, darkness and baseline against the other words on the line (leave-one-out reference).</p>
+            <h3>Logic agents (phase 3)</h3>
+            <table class="tbl">
+              <thead><tr><th>Rule</th><th>Check</th></tr></thead>
+              <tbody>
+                <tr><td class="num">R1</td><td>Line items sum to the subtotal</td></tr>
+                <tr><td class="num">R2</td><td>Subtotal + tax = total</td></tr>
+                <tr><td class="num">R3</td><td>Cash − total = change</td></tr>
+                <tr><td class="num">R4</td><td>The date is valid</td></tr>
+                <tr><td class="num">R5</td><td>Number formats are consistent</td></tr>
+              </tbody>
+            </table>
+            <p>Rules work on what OCR read, not on the truth. <b>Misread guard:</b> if a word in a failed rule has OCR confidence below 0.6, the failure is labelled "likely misread" and its weight is multiplied by 0.3.</p>
+            <h3>Failures</h3>
+            <p>With probability <code>agentFailureRate</code> an agent is switched off for a receipt. The pipeline carries on with the evidence it has.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" id="agree" aria-labelledby="g-h">
+      <div class="row-key"><span class="row-num">04</span><h2 id="g-h">When clues agree</h2></div>
+      <div class="row-body">
+        <p class="takeaway">One clue could be a coffee stain. <em>Three clues on one word</em> look like a forgery.</p>
+        <div class="duo">
+          <div class="word-card hot">
+            <p class="label">Corroborated</p>
+            <div class="word-line"><span class="w flag">36.5</span><span class="marks" aria-label="pixel, font and maths clues"><i class="m px"></i><i class="m ty"></i><i class="m ru"></i></span></div>
+            <div class="p-meter" style="--p:88%" aria-hidden="true"><i></i></div>
+            <p>The picture, the font and the maths all point here. The agents add a bonus and flag the word.</p>
+          </div>
+          <div class="word-card">
+            <p class="label">Isolated</p>
+            <div class="word-line"><span class="w">6.06</span><span class="marks" aria-label="one pixel clue"><i class="m px"></i></span></div>
+            <div class="p-meter" style="--p:12%" aria-hidden="true"><i></i></div>
+            <p>Only the picture looks odd. That's usually a stamp or a fold, so the agents mark it down.</p>
+          </div>
+        </div>
+        <p class="plain">Then the whole receipt gets one score and a stamp: <b>Clear</b>, <b>Review</b> (a person should check it) or <b>High risk</b>. The report only names words that have clues behind them.</p>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <p>For each word <i>w</i>, the adjudicator takes the strongest clue per modality and counts how many modalities are above the signal threshold (0.5):</p>
+            <pre class="formula">raw(w) = w_pix·s_pix + w_typo·s_typo + w_sem·s_sem
+       <b>+ bonus × (n − 1)</b>     when n ≥ 2 modalities agree   (bonus = 1)
+       <b>− penalty</b>             when only n = 1              (penalty = 0.5)
+
+p(w)   = 1 / (1 + e^−(raw(w) − 2.5))      logistic fusion
+score  = 1 − Π (1 − p(w))                  noisy-OR over the words
+
+p(w)   = 0                                when no modality is above the threshold</pre>
+            <p><b>Tiers.</b> High risk if score ≥ 0.85. Review if score ≥ <i>t</i><sub>review</sub>. Otherwise Clear. <i>t</i><sub>review</sub> is calibrated on a separate batch of 150 validation receipts so that 95 % of forgeries reach review.</p>
+            <p><b>Misread guard.</b> A rule failure on a low-confidence OCR read is weighted 0.3, which keeps it below the signal threshold. A misread alone therefore never counts as a modality.</p>
+            <p><b>Audit report.</b> Template text per flagged word (p ≥ 0.5) with its evidence ids and reasons. No claim without an evidence item.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" id="rivals" aria-labelledby="c-h">
+      <div class="row-key"><span class="row-num">05</span><h2 id="c-h">The competitors</h2></div>
+      <div class="row-body">
+        <p class="takeaway">Four simpler detectors look at <em>the very same receipts</em>.</p>
+        <table class="tbl">
+          <thead><tr><th>Detector</th><th>What it looks at</th></tr></thead>
+          <tbody>
+            <tr><td><span class="swatch"><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#8f897c" stroke-width="2.4" stroke-dasharray="2 3"/></svg>Classic ELA</span></td><td>One pixel check only, the old-school way</td></tr>
+            <tr><td><span class="swatch"><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#1a63b8" stroke-width="2.4" stroke-dasharray="7 4"/></svg>Vision only</span></td><td>All five pixel checks, no reading</td></tr>
+            <tr><td><span class="swatch"><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#00705a" stroke-width="2.4" stroke-dasharray="10 3 2 3"/></svg>Rules only</span></td><td>Only the maths checks</td></tr>
+            <tr><td><span class="swatch"><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#a88bd0" stroke-width="2.4" stroke-dasharray="4 4"/></svg>Naive fusion</span></td><td>Pixels and maths averaged, without matching them to words</td></tr>
+            <tr class="us"><td><span class="swatch"><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#25223d" stroke-width="3.5"/></svg>Inkspection</span></td><td>All three kinds of clue, matched word by word</td></tr>
+          </tbody>
+        </table>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>Classic ELA:</b> the error-level signal alone, thresholded.</li>
+              <li><b>Vision-only:</b> all vision evidence combined with a noisy-OR over words.</li>
+              <li><b>Rules-only:</b> semantic rule failures only (scores 0, 0.6 or 0.8).</li>
+              <li><b>Naive fusion:</b> the average of the vision-only and rules-only document scores. No word alignment and no corroboration.</li>
+              <li>Every system sees identical receipts and the same OCR noise, and each one's threshold is calibrated to reach 95 % recall, so all five are judged at the same operating point.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="row" id="limits" aria-labelledby="l-h">
+      <div class="row-key"><span class="row-num">06</span><h2 id="l-h">What it isn't</h2></div>
+      <div class="row-body">
+        <p class="takeaway">A model of <em>how the decision is made</em>, not a photo scanner.</p>
+        <ul class="limits">
+          <li><span>01</span><div><b>The clues are made up.</b> Every pixel and font signal is a number the simulation invents. No real images are involved.</div></li>
+          <li><span>02</span><div><b>It shows behaviour, not accuracy.</b> Results describe how the design behaves under its assumptions, not how well it works on real receipts.</div></li>
+          <li><span>03</span><div><b>The real system is separate.</b> The actual Inkspection detector, built in Python for our Computer Vision project, is where real-receipt accuracy belongs.</div></li>
+        </ul>
+        <details class="tech">
+          <summary>Show the technical detail</summary>
+          <div class="tech-body">
+            <ul>
+              <li><b>Independent traces.</b> In the generator, a forgery leaves independent traces in each modality and artifacts touch only pixels. That independence is what corroboration exploits; real forgeries and stamps may produce correlated signals, which would shrink the advantage.</li>
+              <li><b>Weak baselines at default settings.</b> With an artifact rate of 0.1 per word, 91 % of clean receipts carry at least one artifact, so Vision-only and Classic ELA sit close to chance.</li>
+              <li><b>Untuned fusion.</b> Weights, bonus, penalty, bias and thresholds are fixed defaults; nothing was tuned for the experiments.</li>
+              <li><b>Calibration noise.</b> The 95 %-recall threshold is set by 2–3 forged validation receipts, so F1 and workload vary a lot between seeds. PR-AUC is far more stable.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="next">
+      <a class="btn primary big" href="results.html">See the results <span aria-hidden="true">→</span></a>
+      <a class="btn big" href="app.html">Watch it in the app</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>Synthetic signals: results show how the architecture behaves under the model's assumptions, not real-world accuracy.</p>
+    <p class="foot-links"><a href="process.html">How we built it</a><a href="brand.html">Brand</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+[{"wait":1800,"eval":"document.querySelectorAll('.row').forEach(r=>r.classList.add('in'))"},{"wait":900,"shot":"top"},{"shot":"full","full":true},{"eval":"document.querySelector('details.tech').open=true; document.querySelector('details.tech').scrollIntoView()","wait":500,"shot":"tech"}]

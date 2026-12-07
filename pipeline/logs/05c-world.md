@@ -21,8 +21,7 @@ Most layout/typeset/colorize backlog items were already addressed by it:
   animate it"): `src/ui/inspector.js`, `css/inky.css`, wired in `main.js` (`updateInky`). See DESIGN.md.
 - **Landing hero** (`index.html`, `css/landing.css`, `src/ui/landing.js`), from the team's motion
   reference (kinetic type assembling from icons, sticker words, a dealt card fan, a googly-eyed
-  character). This takes part of 5d's landing work early; `explain.html` is still to be built (5d),
-  so the "How it works" link is not live yet.
+  character). This takes part of 5d's landing work early.
 
 ## Verification
 `node --check` on all `src/ui/*.js`; `node --test tests/*.js` 42/42 pass. Captures:
@@ -30,3 +29,21 @@ Most layout/typeset/colorize backlog items were already addressed by it:
 `docs/design/shots/05c-landing/` (icons → letters → final, pointer tracking) at 1366×768 and 1920×1080.
 Note: `npm test` (`node --test tests/`) fails on Node 22 because it treats the folder as a file;
 `node --test tests/*.js` works. Not changed here (package.json scripts are outside this stage's files).
+
+## Site pages (team request: "make em"; then "every page: technical detail hidden and optional, simple to scan")
+Nav is now Overview · How it works · Results · App on every page; footer links to How we built it and Brand.
+Every reading page follows one pattern: numbered sheet row → one-line takeaway → a short plain
+paragraph or a picture → a closed **"Show the technical detail"** disclosure holding formulas, tables,
+CIs and parameter names. The landing's result line was reworded to plain words for the same reason.
+- `explain.html` (How it works): question, receipt, agents (4 phases), when clues agree (corroborated vs
+  isolated word), the competitors, what it isn't. Technical detail from ARCHITECTURE §5–7, SPEC §6 changes.
+- `results.html`: the short answer (RESULTS.md §9), E1–E6 each with a takeaway, one PR-AUC chart drawn
+  from `results/E*.csv` with the app's chart code and colours plus a "guessing 0.30" line, and the
+  RESULTS.md tables verbatim in the detail. "How to read this" carries metric definitions and setup.
+- `process.html` (How we built it): the build pipeline, who did what, what the review caught, our part.
+- `brand.html`: wordmark, 60-30-10 colour, type, marks and stamps, chart lines, Inky's six poses, do/don't.
+- Shared: `css/pages.css`, `css/brand.css`, `src/ui/page.js` (theme vars, Inky guides with pointer-following
+  eyes, rows that fade in on scroll; reduced motion shows everything still), `src/ui/results-page.js`.
+- `charts.js`: `lineChart` takes an optional `reference: { y, label }` (dotted ink line with a label on a
+  white chip). This is backlog item F8's no-skill line; the app's Experiments tab does not use it yet (5e).
+Captures: `docs/design/shots/05c-pages/`.

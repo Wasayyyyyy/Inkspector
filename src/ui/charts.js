@@ -180,6 +180,30 @@ export function lineChart(canvas, opts) {
   }
   ctx.restore();
 
+  // No-skill reference (RESULTS.md §1): what "flag everything" scores. Hairline ink dash + mono label.
+  if (opts.reference && Number.isFinite(opts.reference.y)) {
+    const y = Math.round(ys(opts.reference.y)) + 0.5;
+    ctx.save();
+    ctx.strokeStyle = INK;
+    ctx.globalAlpha = 0.7;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    ctx.moveTo(plot.x, y);
+    ctx.lineTo(plot.x + plot.w, y);
+    ctx.stroke();
+    ctx.restore();
+    const label = opts.reference.label || `no skill ${opts.reference.y.toFixed(2)}`;
+    ctx.font = T.value;
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(plot.x + 3, y - T.fs - 5, tw + 8, T.fs + 3);
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(label, plot.x + 7, y - 3);
+  }
+
   // Direct labels at the right end, nudged apart so they never overlap.
   if (opts.directLabels) {
     const labels = series.map((s) => {

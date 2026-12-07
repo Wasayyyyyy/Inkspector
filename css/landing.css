@@ -157,6 +157,8 @@
   font-size: var(--fs-small); color: var(--muted); position: relative; z-index: 30;
 }
 .landing-foot p { margin: 0; }
+.landing-foot .foot-links { display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; }
+.landing-foot .foot-links a { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 820px) {
   .inky-perch { top: -70px; }

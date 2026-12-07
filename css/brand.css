@@ -1,0 +1,52 @@
+/* Brand sheet specimens. Builds on pages.css. */
+.marks-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--ink); }
+.mark-tile { display: grid; place-items: center; min-height: 180px; background: var(--cream); }
+.mark-tile.dark { background: var(--fixed); border-left: 1px solid var(--ink); }
+.mark-tile.dark .wordmark, .mark-tile.dark .wordmark-tag { color: #fff; border-color: #fff; }
+.wordmark.big { font-size: clamp(2rem, 4vw, 3.2rem); gap: 12px; }
+.wordmark.big .wordmark-tag { font-size: 0.32em; padding: 0.3em 0.4em 0.22em; }
+
+.ratio { display: flex; height: 64px; border: 1px solid var(--ink); margin-bottom: var(--s4); }
+.ratio span { display: flex; align-items: flex-end; padding: 8px 10px; font: 700 var(--fs-label)/1 var(--mono); letter-spacing: 0.06em; }
+.ratio span + span { border-left: 1px solid var(--ink); }
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--ink); background: var(--sheet); }
+.swatches li { display: flex; flex-direction: column; gap: 2px; padding: var(--s3); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.swatches i { height: 56px; border: 1px solid var(--ink); margin-bottom: 8px; }
+.swatches b { font-size: 0.95rem; }
+.swatches code { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); }
+.swatches span { font-size: var(--fs-small); color: var(--muted); }
+
+.type-spec { display: grid; grid-template-columns: 1.6fr 1fr; border: 1px solid var(--ink); background: var(--sheet); }
+.type-spec > div { padding: var(--s5); }
+.type-spec > div + div { border-left: 1px solid var(--ink); }
+.type-spec .label { margin: 0 0 var(--s3); color: var(--muted); }
+.spec-display { margin: 0; font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.04em; line-height: 1; }
+.spec-body { margin: var(--s3) 0 0; font-size: 1.1rem; }
+.spec-mono { margin: 0; font: 500 1.6rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+
+.mark-key, .line-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); border: 1px solid var(--ink); background: var(--sheet); }
+.mark-key li, .line-key li { display: grid; grid-template-columns: 64px 1fr; align-items: center; column-gap: 8px; padding: var(--s3) var(--s4); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.mark-key li > :first-child { justify-self: center; grid-row: span 2; }
+.mark-key b { font-size: 0.95rem; }
+.mark-key li > span:last-child { font-size: var(--fs-small); color: var(--muted); grid-column: 2; }
+.line-key li { grid-template-columns: 52px 1fr; font-weight: 600; }
+.fault-box { font: 500 0.85rem/1 var(--mono); padding: 4px 5px; border: 2px solid var(--fault); background: var(--fault-soft); }
+.stamps { display: flex; gap: var(--s4); flex-wrap: wrap; margin-top: var(--s4); }
+.st { font: 800 1.4rem/1 var(--font); font-stretch: 118%; padding: 8px 14px; border: 2px solid currentColor; rotate: -4deg; }
+.st.clear { color: var(--green-ink); background: var(--mint); }
+.st.review { color: var(--amber-ink); background: var(--butter); rotate: 3deg; }
+.st.high { color: var(--ink); background: var(--fault); border-color: var(--ink); rotate: -2deg; }
+
+.poses { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--ink); background: var(--well, #efe8dc); }
+.poses li { display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s4) var(--s2); border-right: 1px solid var(--rule); }
+.poses li:last-child { border-right: 0; }
+.poses li > div { width: 100%; max-width: 120px; cursor: pointer; }
+.poses .inky { position: relative; top: auto; right: auto; width: 100%; }
+.poses b { font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .marks-pair, .type-spec { grid-template-columns: 1fr; }
+  .mark-tile.dark { border-left: 0; border-top: 1px solid var(--ink); }
+  .type-spec > div + div { border-left: 0; border-top: 1px solid var(--ink); }
+  .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
