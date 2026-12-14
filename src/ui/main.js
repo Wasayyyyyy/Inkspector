@@ -405,6 +405,31 @@ class App {
       + 'Press <b>Go</b> and watch the agents. Switch on <b>Show ground truth</b> afterwards to check.');
   }
 
+  // ── Original scan ───────────────────────────────
+  /** Shows the scanned receipt the current document was copied from (when "Show scan" is on). */
+  updateScan() {
+    if ($('#scan-pane').hidden) return;
+    const doc = this.model?.doc;
+    const key = doc ? `${doc.templateSplit}/${doc.templateId}` : '';
+    if (key === this.lastScanKey) return;
+    this.lastScanKey = key;
+    const img = $('#scan-img');
+    const cap = $('#scan-cap');
+    if (!doc?.templateId) {
+      img.removeAttribute('src');
+      img.alt = '';
+      cap.textContent = 'No receipt yet. Press Setup, then Go.';
+      return;
+    }
+    img.alt = `Original scan of receipt ${doc.templateId} (${doc.words[0]?.text ?? ''})`;
+    img.onerror = () => {
+      img.removeAttribute('src');
+      cap.innerHTML = `Scan <code>${doc.templateId}</code> not found. Copy the scans with <code>node scripts/copy-scans.mjs --from &lt;findit2 folder&gt;</code>.`;
+    };
+    img.src = `data/findit2/${doc.templateSplit}/${doc.templateId}.png`;
+    cap.innerHTML = `<b>Original scan</b> · <code>${doc.templateId}</code>, genuine. Simulated edits are not drawn on it.`;
+  }
+
   // ── Monitors, narration, report ─────────────────
   updateMonitors() {
     const m = this.model;
@@ -422,6 +447,7 @@ class App {
       stage.push(m.doc.forged ? `truth: forged (${(m.doc.forgeryTypes || []).join(', ')})` : 'truth: clean');
     }
     $('#stage-meta').textContent = stage.join(' · ');
+    this.updateScan();
     $('#m-meta').textContent = `tick ${m.tick ?? 0} · ${m.history.length} processed`;
 
     // Per-step live notes: which agents produced how much evidence of which modality.
@@ -574,6 +600,12 @@ class App {
       downloadText(`inkspection-history-seed${this.params.seed}.csv`, this.model.exportCsv());
     });
     $('#speed').addEventListener('input', (e) => this.setSpeed(Number(e.target.value)));
+    $('#show-scan').addEventListener('change', (e) => {
+      $('#scan-pane').hidden = !e.target.checked;
+      this.lastScanKey = '';
+      this.updateScan();
+      this.dirty = true; // the canvas shares the row with the scan: redraw at the new width
+    });
     $('#show-truth').addEventListener('change', (e) => {
       this.view.showGroundTruth = e.target.checked;
       this.dirty = true;

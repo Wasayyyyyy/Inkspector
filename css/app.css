@@ -115,7 +115,18 @@ progress { height: 8px; accent-color: var(--ink); }
 .narration b { font-weight: 700; }
 /* The drawing well: the receipt and its key, printed on one light sheet inside the carbon panel. */
 .well { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: var(--r-well); background: var(--well); color: var(--ink); overflow: hidden; }
-.canvas-wrap { position: relative; flex: 1; min-height: 260px; }
+.canvas-wrap { position: relative; flex: 1; min-height: 260px; min-width: 0; }
+/* Receipt and, when "Show scan" is on, the original scanned receipt beside it. */
+.well-row { flex: 1; min-height: 0; display: flex; }
+.scan-pane {
+  flex: 0 0 38%; min-width: 0; margin: 0; display: flex; flex-direction: column;
+  border-left: 1px solid var(--rule); padding: var(--s2) var(--s3);
+}
+.scan-pane[hidden] { display: none; }
+.scan-img { flex: 1; min-height: 0; overflow: auto; background: #fff; border: 1px solid var(--rule); }
+.scan-img img { display: block; width: 100%; height: auto; }
+.scan-cap { margin-top: 6px; font-size: var(--fs-small); line-height: 1.35; color: var(--ink); }
+.scan-cap code { font-family: var(--mono); }
 #world { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
 .world-legend {
