@@ -16,6 +16,7 @@ is a software agent in the simulation, and a receipt is a grid of word agents. T
 Requires Node.js 20 or newer. There are no packages to install.
 
 ```bash
+node scripts/import-findit.mjs  # only if data/receipts.json is missing: data/findit2/ → receipts.json
 npm start            # open http://localhost:8080
 npm test             # unit and verification tests
 npm run experiments  # headless E1–E6 → results/*.csv
@@ -31,7 +32,8 @@ npm run experiments  # headless E1–E6 → results/*.csv
 | `src/sim/` | Simulation core: agents, fusion, baselines, metrics (runs in browser and Node) |
 | `src/ui/` | Browser interface: receipt canvas, controls, plots, audit report |
 | `tests/` | `node:test` verification tests |
-| `scripts/` | Static server, headless experiment runner, plotting |
+| `data/` | Real receipt templates (`receipts.json`) from the Find it again! dataset; how they were built and the licence status in `data/README.md` |
+| `scripts/` | Static server, dataset import, headless experiment runner, plotting |
 | `results/` | Experiment CSVs and figures |
 | `pipeline/` | How the project was built by an agentic AI pipeline: role prompts and each agent's log |
 

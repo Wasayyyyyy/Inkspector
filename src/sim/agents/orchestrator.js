@@ -48,7 +48,7 @@ export class OrchestratorAgent {
   /** ctx.rng is the per-document RNG; sets ctx.doc. Finishes in one tick. */
   step(ctx) {
     const { rng, params } = ctx;
-    const doc = generateDocument(rng.fork('content'), params, ctx.docId ?? 0);
+    const doc = generateDocument(rng.fork('content'), params, ctx.docId ?? 0, ctx.pool ?? 'test');
     if (rng.fork('forged').chance(params.forgeryRate)) injectForgery(rng.fork('forgery'), params, doc);
     generateSignals(rng.fork('signals'), params, doc);
     ctx.doc = doc;

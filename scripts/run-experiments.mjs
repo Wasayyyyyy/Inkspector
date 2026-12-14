@@ -1,5 +1,6 @@
 // Headless experiment runner: node scripts/run-experiments.mjs [E1 E2 ...] [--reps 10] [--docs 200]
 // Writes results/<E>.csv and results/summary.json.
+import './load-receipts.mjs'; // receipt templates for the simulation core
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';

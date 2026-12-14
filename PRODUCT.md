@@ -57,6 +57,8 @@ visual look is not bound to that project and may differ.
 ## Evidence on Hand
 
 - `docs/ARCHITECTURE.md` (design), `docs/SPEC.md` (implementation contract).
+- Receipt contents and the forgery-type mix come from the Find it again! dataset (ICDAR 2023,
+  built on SROIE; `data/README.md`). Only contents and mix are real: the clue signals stay synthetic.
 - Experiment results are produced by the model itself (`results/`); no external benchmarks,
   real-image accuracy numbers or user studies exist and none may be claimed.
 

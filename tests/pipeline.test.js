@@ -1,4 +1,5 @@
 // Verification checks from ARCHITECTURE §13 plus agent-level behaviour.
+import '../scripts/load-receipts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRng } from '../src/sim/rng.js';
@@ -96,7 +97,9 @@ test('pixelTraceStrength 0 with artifactRate 0: no vision evidence beyond clean 
   let tamperedHits = 0;
   let cleanWords = 0;
   let cleanHits = 0;
-  for (let i = 0; i < 300; i++) {
+  // 1000 documents: real receipts are short (mean 2.2 items), so 300 forged documents hold only
+  // ≈ 470 tampered words, too few to pin a 5 % rate below 6 %.
+  for (let i = 0; i < 1000; i++) {
     model.runDocument();
     const vision = model.evidence.byModality('vision');
     assert.ok(vision.every((e) => e.source !== 'vision-copy-move' && e.source !== 'vision-whiteout'));

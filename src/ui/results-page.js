@@ -14,7 +14,7 @@ const X_LABEL = {
   E6: 'Share of agents that fail',
 };
 const E5_NAMES = { full: 'Nothing', 'no-pix': 'Pixels', 'no-typo': 'Font', 'no-sem': 'Maths', 'no-corroboration': 'Agreement bonus' };
-const GUESS = 0.3; // PR-AUC of a detector with no skill at a 30 % forgery rate (RESULTS.md §1)
+const GUESS = 0.165; // PR-AUC of a detector with no skill at the dataset's 16.5 % forgery rate (RESULTS.md §1)
 
 function parse(text) {
   const [head, ...lines] = text.trim().split(/\r?\n/);
@@ -48,7 +48,7 @@ async function load(canvas) {
       series, yMin: 0, yMax: 1, large: true, directLabels: true,
       xLabel: X_LABEL[key], yLabel: 'How well it ranks fakes',
       xCategories: cats ? values.map((v) => E5_NAMES[v] ?? v) : null,
-      reference: { y: GUESS, label: 'guessing 0.30' },
+      reference: { y: GUESS, label: 'guessing 0.17' },
     });
     charts.push(draw);
     draw();

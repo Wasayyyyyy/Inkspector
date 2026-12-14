@@ -31,12 +31,22 @@ const SPEEDS = [0.5, 1, 2, 4, 6, 10, 15, 25, 40, Infinity];
 const speedLabel = (s) => (s === Infinity ? 'max speed' : `${s} tick${s === 1 ? '' : 's'}/s`);
 const DEFAULT_LAYERS = ['none', 'ela', 'noise', 'grid', 'suspicion'];
 
+/** Real receipt templates (Find it again! / SROIE), built by scripts/import-findit.mjs. */
+const RECEIPTS_URL = new URL('../../data/receipts.json', import.meta.url);
+
 async function loadCore() {
-  const [modelMod, paramsMod, expMod] = await Promise.all([
+  const [modelMod, paramsMod, expMod, docMod, receipts] = await Promise.all([
     import('../sim/model.js'),
     import('../sim/params.js'),
     import('../sim/experiments.js'),
+    import('../sim/document.js'),
+    fetch(RECEIPTS_URL).then((r) => {
+      if (!r.ok) throw new Error(`data/receipts.json not found (HTTP ${r.status}): run node scripts/import-findit.mjs`);
+      return r.json();
+    }),
   ]);
+  // The core reads no files: hand it the templates before any model is created.
+  const receiptInfo = docMod.setReceiptData(receipts);
   let systems = SYSTEM_ORDER;
   try {
     const b = await import('../sim/baselines.js');
@@ -48,6 +58,7 @@ async function loadCore() {
     PARAM_META: paramsMod.PARAM_META,
     EXPERIMENTS: expMod.EXPERIMENTS,
     runExperiment: expMod.runExperiment,
+    receiptInfo,
     systems,
   };
 }
@@ -58,7 +69,7 @@ function showBootError(err) {
   const fileProto = location.protocol === 'file:';
   box.innerHTML = fileProto
     ? 'This page was opened from the file system, where browsers block ES modules. Run <code>npm start</code> and open <code>http://localhost:8080</code>.'
-    : `The simulation core could not be loaded (<code>src/sim/</code>). ${err ? `Error: <code>${String(err.message || err).replace(/</g, '&lt;')}</code>` : ''}`;
+    : `The simulation core or its receipt data could not be loaded (<code>src/sim/</code>, <code>data/receipts.json</code>). ${err ? `Error: <code>${String(err.message || err).replace(/</g, '&lt;')}</code>` : ''}`;
   for (const b of document.querySelectorAll('button')) if (!b.matches('[role="tab"]')) b.disabled = true;
 }
 

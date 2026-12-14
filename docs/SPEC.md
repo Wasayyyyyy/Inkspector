@@ -65,9 +65,9 @@ choosers `type:'choice', options:[...]`).
 | seed | 42 | int | RNG seed |
 | nDocuments | 200 | 50–1000 | docs per benchmark run (test batch) |
 | validationDocs | 150 | 50–500 | docs in the calibration batch (separate rng fork `"validation"`) |
-| forgeryRate | 0.3 | 0–0.5 | share of forged docs |
+| forgeryRate | 0.165 | 0–0.5 | share of forged docs (stage 6: Find it again!, 163 of 988; was 0.3) |
 | nEdits | 1 | 1–3 | edit operations per forged doc |
-| consistentEditRate | 0.3 | 0–1 | forger keeps arithmetic valid |
+| consistentEditRate | 0.37 | 0–1 | forger keeps arithmetic valid (stage 6: 27 of 73 amount edits in train+val; was 0.3) |
 | pixelTraceStrength | 0.7 | 0–1 | pixel trace left by an edit |
 | typoTraceStrength | 0.6 | 0–1 | typography mismatch left by an edit |
 | artifactRate | 0.1 | 0–0.3 | per-word chance of a harmless stamp/fold |
@@ -121,25 +121,39 @@ Amounts are integer cents everywhere in the core; format to text only for `text`
 
 ```js
 export const WORLD
-export function generateDocument(rng, params, id)  // clean doc, all invariants hold
+export function setReceiptData(data)               // stage 6: hand over data/receipts.json (parsed)
+export function generateDocument(rng, params, id, pool='test')  // clean doc, all invariants hold
 export function injectForgery(rng, params, doc)    // mutates doc; sets tampered/forgeryType/signals
 export function generateSignals(rng, params, doc)  // fills pix + typo for every word, then patches
 export function formatAmount(cents, format='0.00')
 ```
 
-Receipt template (ARCHITECTURE §4.1): line 0 vendor, line 1 date, lines 2..k items
-(k-1 items, items count = rng.int(3, 8)), then SUBTOTAL, TAX, TOTAL, CASH, CHANGE lines.
-Item line = an `item-label` word (left) and an `item-price` word (right). Totals lines = a
-`label` word + value word. Tax = round(subtotal × 0.08). Cash = total rounded up to the next
-500, 1000 or 2000 cents. Invariants: `sum(items) = subtotal`, `subtotal + tax = total`,
+Receipt template (ARCHITECTURE §4.1): line 0 vendor, line 1 date, lines 2..k items, then
+SUBTOTAL, TAX, TOTAL, CASH, CHANGE lines. Item line = an `item-label` word (left) and an
+`item-price` word (right). Totals lines = a `label` word + value word.
+
+**Stage 6 (real receipts).** Contents come from a real receipt drawn with the seeded rng from
+`data/receipts.json` (genuine receipts of the Find it again! dataset, built on SROIE; see
+`data/README.md`): vendor, date, 1–10 item names and amounts, the receipt's own subtotal, tax
+and total. Calibration documents (`pool = 'calibration'`, used by `Model.calibrate`) come
+from the dataset's train + val templates, test documents (`pool = 'test'`) from its test
+templates. Tax is the receipt's own: 6 % GST (label `GST 6%`, `doc.taxRate = 0.06`) when
+printed separately, else 0 (label `TAX`, `doc.taxRate = 0`). Cash and change are the
+receipt's own when printed; otherwise cash = total rounded up to the next RM 10, 50 or 100
+(1000, 5000 or 10000 cents). A template without a date gets a drawn one. The core reads no
+files: Node loads the data with `scripts/load-receipts.mjs`, the browser with `fetch` in
+`src/ui/main.js`; `generateDocument` throws if `setReceiptData` was not called.
+*(Before stage 6: synthetic vendors/items, 3–8 items, tax = round(subtotal × 0.08), cash rounded
+to 500/1000/2000 cents.)* Invariants: `sum(items) = subtotal`, `subtotal + tax = total`,
 `cash − total = change`, date valid. Lines placed every 2 rows starting at y = height−3
 going down (higher y is visually top in the UI's flipped view — UI must render line 0 at top).
 
 ### 5.1 Forgery injection (doc is forged with probability `forgeryRate`, decided by caller)
-Repeat `nEdits` times, choose type: amount-edit 50 %, date-edit 20 %, vendor-edit 15 %; then with
-probability `consistentEditRate` an amount-edit is upgraded to **consistent-edit**:
+Repeat `nEdits` times, choose type from the dataset's empirical mix (stage 6; train + val forged
+receipts): amount 57.5 %, date-edit 35.4 %, vendor-edit 7.1 % *(was 50/20/15, renormalised)*; then
+with probability `consistentEditRate` an amount-edit is upgraded to **consistent-edit**:
 - **amount-edit:** pick an item-price or total; change by ±(10–60 %); mark tampered. Arithmetic now breaks.
-- **consistent-edit:** change an item price and propagate to subtotal, tax, total, change
+- **consistent-edit:** change an item price and propagate to subtotal, tax (at `doc.taxRate`), total, change
   (cash unchanged unless change would go negative → raise cash). All modified words tampered.
 - **date-edit:** change day/month; with probability 0.4 the new date is invalid (e.g. 31/02).
 - **vendor-edit:** replace vendor string. No semantic signal possible.

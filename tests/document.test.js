@@ -1,9 +1,10 @@
+import '../scripts/load-receipts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRng } from '../src/sim/rng.js';
 import { DEFAULT_PARAMS } from '../src/sim/params.js';
 import {
-  WORLD, TAX_RATE, generateDocument, injectForgery, generateSignals, formatAmount, isValidDate, valueText,
+  WORLD, generateDocument, injectForgery, generateSignals, formatAmount, isValidDate, valueText,
 } from '../src/sim/document.js';
 
 const P = { ...DEFAULT_PARAMS };
@@ -11,19 +12,20 @@ const val = (doc, kind) => doc.words.find((w) => w.kind === kind).shownValue;
 
 function checkInvariants(doc) {
   const items = doc.words.filter((w) => w.kind === 'item-price');
-  assert.ok(items.length >= 3 && items.length <= 8);
+  // Real templates (data/receipts.json) hold 1–10 items; tax is the receipt's own (6 % GST or 0).
+  assert.ok(items.length >= 1 && items.length <= 10);
   assert.equal(items.reduce((s, w) => s + w.shownValue, 0), val(doc, 'subtotal'));
-  assert.equal(val(doc, 'tax'), Math.round(val(doc, 'subtotal') * TAX_RATE));
+  assert.equal(val(doc, 'tax'), Math.round(val(doc, 'subtotal') * doc.taxRate));
   assert.equal(val(doc, 'subtotal') + val(doc, 'tax'), val(doc, 'total'));
   assert.equal(val(doc, 'cash') - val(doc, 'total'), val(doc, 'change'));
   assert.ok(val(doc, 'change') >= 0);
   assert.ok(isValidDate(val(doc, 'date')));
 }
 
-test('receipt invariants hold for 500 generated clean documents', () => {
+test('receipt invariants hold for 500 generated clean documents (both template pools)', () => {
   const rng = createRng(123);
   for (let i = 0; i < 500; i++) {
-    const doc = generateDocument(rng, P, i);
+    const doc = generateDocument(rng, P, i, i % 2 ? 'test' : 'calibration');
     checkInvariants(doc);
     assert.equal(doc.forged, false);
     const ids = new Set();
@@ -96,4 +98,14 @@ test('signals: patches filled, pixelTraceStrength 0 leaves no copy-move/whiteout
     assert.equal(w.pix.whiteout, false);
     assert.ok(Number.isFinite(w.typo.charHeight));
   }
+});
+
+test('calibration and test receipts come from disjoint real templates (train+val vs test split)', () => {
+  const rng = createRng(77);
+  const ids = { calibration: new Set(), test: new Set() };
+  for (let i = 0; i < 400; i++) {
+    for (const pool of ['calibration', 'test']) ids[pool].add(generateDocument(rng, P, i, pool).templateId);
+  }
+  assert.ok(ids.calibration.size > 50 && ids.test.size > 30);
+  for (const id of ids.test) assert.ok(!ids.calibration.has(id), `template ${id} in both pools`);
 });

@@ -1,10 +1,17 @@
 // Receipt generation, forgery injection and synthetic forensic-signal generation (SPEC §4–§5).
 // Amounts are integer cents everywhere; `text` is only for display.
+//
+// Receipt contents come from real receipts: the genuine receipts of the "Find it again!" dataset
+// (ICDAR 2023, built on SROIE), converted by scripts/import-findit.mjs into data/receipts.json and
+// handed to the core with setReceiptData() (the core reads no files and touches no DOM). The
+// forgery-type mix is the dataset's empirical mix. The pixel / typography / OCR clue signals are
+// still synthetic (generateSignals below): they are not measured on the receipt images.
 
 /** World size in patches. */
 export const WORLD = Object.freeze({ width: 40, height: 50 });
 
-export const TAX_RATE = 0.08;
+/** Malaysian GST rate, printed on the receipts that list tax separately. */
+export const TAX_RATE = 0.06;
 export const AMOUNT_KINDS = Object.freeze(['item-price', 'subtotal', 'tax', 'total', 'cash', 'change']);
 /** Words whose *value* can be forged and is checked by typography. */
 export const VALUE_KINDS = Object.freeze([...AMOUNT_KINDS, 'date', 'vendor']);
@@ -13,19 +20,58 @@ export const TYPO_FEATURES = Object.freeze(['charHeight', 'strokeWidth', 'inkDar
 const AMOUNT_SET = new Set(AMOUNT_KINDS);
 const VALUE_SET = new Set(VALUE_KINDS);
 
-// Pakistani shop and item names. Each has exactly the length of the name it replaced, so word
-// widths, the RNG stream and every result stay identical (checked against results/E*.csv).
-const VENDORS = [
-  'AL-NOOR SUPERSTORE', 'RIZQ MART', 'KARACHI CAFE', 'SHIFA PHARMACY', 'DERA TIKKA HOUSE',
-  'URDU BAZAR BOOKS', 'KHAN BAKERS', 'MADNI MART', 'HAFEEZ TECH', 'GULBERG HARDWARE',
-  'ANARKALI MART', 'TANDOOR GHAR',
-];
-const ITEMS = [
-  'SAMOSA', 'DAL', 'NIMKO', 'BISCUITS', 'MILK 1L', 'CHINI', 'ANDE 12', 'KINNOW', 'ATTA 5KG',
-  'MAIDA', 'SOAP', 'DETERGENT', 'REGISTER', 'PEN SET', 'LASSI', 'PANEER', 'MASALA', 'NAMKEEN',
-  'BIRYANI', 'SHAMPOO',
-];
-const CASH_UNITS = [500, 1000, 2000];
+/** Cash tendered is rounded up to RM 10, 50 or 100 when the receipt does not print it. */
+const CASH_UNITS = [1000, 5000, 10000];
+
+// ---------------------------------------------------------------- receipt data
+
+/**
+ * Fallback edit mix (SPEC §5.1 before stage 6: 50/20/15 %, renormalised), used only when the
+ * data file carries no mix. 'amount' covers amount-edit and consistent-edit; the split between
+ * them is params.consistentEditRate.
+ */
+const SPEC_MIX = Object.freeze({ amount: 50 / 85, date: 20 / 85, vendor: 15 / 85 });
+
+let DATA = null;
+
+/**
+ * Hands the core the receipt templates (data/receipts.json, already parsed). Must be called once
+ * before any document is generated: in Node by scripts/load-receipts.mjs, in the browser after
+ * fetching the file. Templates from the dataset's train + val splits form the calibration pool,
+ * the test split forms the test pool, so thresholds are never tuned on test receipts.
+ */
+export function setReceiptData(data) {
+  const templates = (data?.receipts ?? []).filter((r) => !r.forged && r.items?.length);
+  const pools = {
+    calibration: templates.filter((r) => r.split === 'train' || r.split === 'val'),
+    test: templates.filter((r) => r.split === 'test'),
+  };
+  if (!pools.calibration.length || !pools.test.length) throw new Error('setReceiptData: receipts.json has no usable templates');
+  const m = data.forgeryMix;
+  const mix = m
+    ? { amount: m['amount-edit'] + m['consistent-edit'], date: m['date-edit'], vendor: m['vendor-edit'] }
+    : SPEC_MIX;
+  const vendors = [...new Set(templates.map((r) => r.vendor))].sort();
+  DATA = { pools, mix, vendors, source: data.source ?? 'receipts.json' };
+  return receiptDataInfo();
+}
+
+/** Summary of the loaded data (null before setReceiptData). */
+export function receiptDataInfo() {
+  if (!DATA) return null;
+  return {
+    source: DATA.source,
+    calibrationTemplates: DATA.pools.calibration.length,
+    testTemplates: DATA.pools.test.length,
+    vendors: DATA.vendors.length,
+    mix: { ...DATA.mix },
+  };
+}
+
+function requireData() {
+  if (!DATA) throw new Error('Receipt data not loaded: call setReceiptData(receipts.json) first');
+  return DATA;
+}
 
 // Clean typography distributions (SPEC §5.2).
 const TYPO_CLEAN = {
@@ -112,42 +158,54 @@ function refreshText(word) {
 }
 
 /**
- * Generates a clean receipt: all invariants hold (items sum to subtotal, subtotal + tax = total,
- * cash − total = change, date valid). Also decides per word whether it carries a harmless
- * artifact (a physical property of the paper, independent of tampering).
+ * Builds a clean receipt from a real template drawn (with the seeded rng) from the given pool:
+ * its vendor, date, item names and item amounts. Subtotal, tax and total are the receipt's own;
+ * cash and change are its own when printed, otherwise cash is drawn and change follows. A
+ * template without a date gets a drawn one. All invariants hold (items sum to subtotal,
+ * subtotal + tax = total, cash − total = change, date valid). Also decides per word whether it
+ * carries a harmless artifact (a physical property of the paper, independent of tampering).
+ * @param {'calibration'|'test'} pool which template subset to draw from
  * @returns {object} Doc (patches are filled later by generateSignals)
  */
-export function generateDocument(rng, params, id) {
+export function generateDocument(rng, params, id, pool = 'test') {
+  const data = requireData();
+  const templates = data.pools[pool];
+  if (!templates) throw new Error(`Unknown template pool ${pool}`);
+  const tpl = rng.pick(templates);
   const words = [];
   let wid = 0;
   const centred = (text) => Math.max(0, Math.floor((WORLD.width - text.length) / 2));
   const right = (text) => WORLD.width - 1 - text.length;
 
-  const vendor = rng.pick(VENDORS);
+  const vendor = tpl.vendor;
   words.push(makeWord(wid++, 'vendor', 0, centred(vendor), vendor, vendor));
 
-  const y = rng.int(2023, 2025);
-  const m = rng.int(1, 12);
-  const date = { d: rng.int(1, daysInMonth(m, y)), m, y };
+  let date = tpl.date ? { ...tpl.date } : null;
+  if (!date) {
+    const y = rng.int(2017, 2018);
+    const m = rng.int(1, 12);
+    date = { d: rng.int(1, daysInMonth(m, y)), m, y };
+  }
   const dateText = formatDate(date);
   words.push(makeWord(wid++, 'date', 1, centred(dateText), date, dateText));
 
-  const nItems = rng.int(3, 8);
   let line = 2;
   let subtotal = 0;
-  for (let i = 0; i < nItems; i++, line++) {
-    const label = rng.pick(ITEMS);
-    const price = rng.int(99, 2999);
-    subtotal += price;
-    words.push(makeWord(wid++, 'item-label', line, 1, label, label));
-    const t = formatAmount(price);
-    words.push(makeWord(wid++, 'item-price', line, right(t), price, t));
+  for (const item of tpl.items) {
+    subtotal += item.cents;
+    words.push(makeWord(wid++, 'item-label', line, 1, item.label, item.label));
+    const t = formatAmount(item.cents);
+    words.push(makeWord(wid++, 'item-price', line, right(t), item.cents, t));
+    line++;
   }
 
-  const tax = Math.round(subtotal * TAX_RATE);
+  const tax = tpl.tax ?? 0;
   const total = subtotal + tax;
-  const cash = cashFor(rng, total);
-  const totals = [['SUBTOTAL', 'subtotal', subtotal], ['GST 8%', 'tax', tax], ['TOTAL', 'total', total],
+  const ownCash = tpl.cash != null && tpl.total === total && tpl.cash >= total;
+  const cash = ownCash ? tpl.cash : cashFor(rng, total);
+  const taxRate = tax > 0 ? Math.round((100 * tax) / subtotal) / 100 : 0;
+  const taxLabel = taxRate > 0 ? `GST ${Math.round(taxRate * 100)}%` : 'TAX';
+  const totals = [['SUBTOTAL', 'subtotal', subtotal], [taxLabel, 'tax', tax], ['TOTAL', 'total', total],
     ['CASH', 'cash', cash], ['CHANGE', 'change', cash - total]];
   for (const [label, kind, value] of totals) {
     words.push(makeWord(wid++, 'label', line, 1, label, label));
@@ -158,15 +216,20 @@ export function generateDocument(rng, params, id) {
 
   for (const w of words) w.artifact = rng.chance(params.artifactRate);
 
-  return { id, words, lines: line, forged: false, forgeryTypes: [], patches: null };
+  // templateId/templateSplit name the source receipt (the app shows its scan); they use no rng.
+  return { id, words, lines: line, forged: false, forgeryTypes: [], patches: null, templateId: tpl.id, templateSplit: tpl.split, taxRate };
 }
 
 // ---------------------------------------------------------------- forgery injection (SPEC §5.1)
 
-/** Chooses an edit type; the SPEC's 50/20/15 % weights are renormalised to sum to 1. */
+/**
+ * Chooses an edit type from the dataset's empirical mix (amount / date / vendor); an amount edit
+ * becomes a consistent edit with probability consistentEditRate (default: the dataset's share).
+ */
 function chooseEditType(rng, params) {
-  const r = rng.random() * 85;
-  let type = r < 50 ? 'amount-edit' : r < 70 ? 'date-edit' : 'vendor-edit';
+  const { mix } = requireData();
+  const r = rng.random() * (mix.amount + mix.date + mix.vendor);
+  let type = r < mix.amount ? 'amount-edit' : r < mix.amount + mix.date ? 'date-edit' : 'vendor-edit';
   if (type === 'amount-edit' && rng.chance(params.consistentEditRate)) type = 'consistent-edit';
   return type;
 }
@@ -235,7 +298,7 @@ function consistentEdit(rng, doc) {
 
   const before = { sub: sub.shownValue, tax: tax.shownValue, total: total.shownValue, cash: cash.shownValue, change: change.shownValue };
   sub.shownValue += delta;
-  tax.shownValue = Math.round(sub.shownValue * TAX_RATE);
+  tax.shownValue = Math.round(sub.shownValue * (doc.taxRate ?? 0));
   total.shownValue = before.total + delta + (tax.shownValue - before.tax);
   change.shownValue = cash.shownValue - total.shownValue;
   if (change.shownValue < 0) {
@@ -269,7 +332,7 @@ function dateEdit(rng, doc) {
 
 function vendorEdit(rng, doc) {
   const [word] = byKind(doc, 'vendor');
-  word.shownValue = rng.pick(VENDORS.filter((v) => v !== word.shownValue));
+  word.shownValue = rng.pick(requireData().vendors.filter((v) => v !== word.shownValue));
   markTampered(rng, word, 'vendor-edit', true);
   word.x = Math.max(0, Math.floor((WORLD.width - word.w) / 2));
 }

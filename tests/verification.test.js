@@ -1,6 +1,7 @@
 // Stage-4 (Tester) verification checks: gaps left by the earlier test files
 // (ARCHITECTURE §13 and SPEC: reproducibility of whole experiments, partial agent failure,
 // document-level effect of the misread guard).
+import '../scripts/load-receipts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRng } from '../src/sim/rng.js';
@@ -64,13 +65,18 @@ test('one failed OCR agent: rules touching its line are skipped, the pipeline st
 test('one failed vision agent: its check produces no evidence, the others still run', () => {
   const params = { ...DEFAULT_PARAMS, forgeryRate: 1, pixelTraceStrength: 1 };
   const m = createModel({ ...params, seed: 5 });
-  // Run phase 1, disable the ELA agent, finish the document.
-  m.step();
-  m.agents.vision.find((a) => a.check === 'ela').failed = true;
-  do m.step(); while (m.phase !== 5);
-  const vis = m.evidence.byModality('vision');
-  assert.ok(vis.every((e) => e.source !== 'vision-ela'));
-  assert.ok(vis.length > 0, 'the other four checks still see the strong trace');
+  // On each of 20 documents: run phase 1, disable the ELA agent, finish the document. A single
+  // document can miss by chance (a trace drawn just under the z threshold), so count documents.
+  let seen = 0;
+  for (let i = 0; i < 20; i++) {
+    m.step();
+    m.agents.vision.find((a) => a.check === 'ela').failed = true;
+    do m.step(); while (m.phase !== 5);
+    const vis = m.evidence.byModality('vision');
+    assert.ok(vis.every((e) => e.source !== 'vision-ela'));
+    if (vis.length > 0) seen++;
+  }
+  assert.ok(seen >= 18, `the other four checks still see the strong trace (${seen}/20 documents)`);
 });
 
 test('random agent failures (rate 0.3) never crash and keep all scores finite in [0, 1]', () => {

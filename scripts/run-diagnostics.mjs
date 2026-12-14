@@ -2,6 +2,7 @@
 // parameter used by E1–E6; it only re-runs sweeps/benchmarks with one switch changed to
 // explain a mechanism.  node scripts/run-diagnostics.mjs  → results/diagnostics.json,
 // results/E3-noguard.csv
+import './load-receipts.mjs'; // receipt templates for the simulation core
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';

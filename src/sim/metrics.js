@@ -59,16 +59,17 @@ export function rocAuc(scores, labels) {
   const nPos = labels.filter(pos).length;
   const nNeg = labels.length - nPos;
   if (nPos === 0 || nNeg === 0) return 0.5;
-  let auc = 0;
+  // Trapezoids between consecutive ROC points (ties count ½), summed in integer counts and
+  // divided once: summing fractions could overshoot 1 by rounding (1.0000000000000004).
+  let area = 0;
   let prevTp = 0;
   let prevFp = 0;
   for (const { tp, fp } of cumulativeByThreshold(scores, labels)) {
-    // Trapezoid between consecutive ROC points (handles ties as ½).
-    auc += ((fp - prevFp) / nNeg) * ((tp + prevTp) / 2 / nPos);
+    area += (fp - prevFp) * (tp + prevTp);
     prevTp = tp;
     prevFp = fp;
   }
-  return auc;
+  return area / (2 * nPos * nNeg);
 }
 
 /** Expected calibration error with equal-width bins on [0,1]. */

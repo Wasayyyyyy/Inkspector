@@ -1,0 +1,10124 @@
+{
+ "source": "Find it again! receipt forgery dataset (ICDAR 2023, L3i, La Rochelle University), built on SROIE",
+ "generatedBy": "scripts/import-findit.mjs",
+ "currency": "RM",
+ "counts": {
+  "receipts": 988,
+  "forged": 163,
+  "genuine": 825,
+  "templates": 275,
+  "templatesBySplit": {
+   "train": 154,
+   "val": 52,
+   "test": 69
+  }
+ },
+ "forgeryMix": {
+  "amount-edit": 0.3622,
+  "consistent-edit": 0.2126,
+  "date-edit": 0.3543,
+  "vendor-edit": 0.0709
+ },
+ "forgeryMixCounts": {
+  "train": {
+   "forged": 94,
+   "amount-edit": 33,
+   "consistent-edit": 21,
+   "date-edit": 33,
+   "vendor-edit": 6
+  },
+  "val": {
+   "forged": 34,
+   "amount-edit": 13,
+   "consistent-edit": 6,
+   "date-edit": 12,
+   "vendor-edit": 3
+  },
+  "test": {
+   "forged": 35,
+   "amount-edit": 7,
+   "consistent-edit": 11,
+   "date-edit": 15,
+   "vendor-edit": 5
+  }
+ },
+ "forgedShare": 0.165,
+ "receipts": [
+  {
+   "id": "X00016469622",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X00016469671",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "OJC MARKETING SDN BHD",
+   "date": {
+    "d": 2,
+    "m": 1,
+    "y": 2019
+   },
+   "items": [
+    {
+     "label": "KINGS SAFETY",
+     "cents": 17000
+    }
+   ],
+   "subtotal": 17000,
+   "tax": 0,
+   "total": 17000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005200938",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PERNIAGAAN ZHENG HUI",
+   "date": {
+    "d": 12,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR PVC WIRE TAPE 1PC",
+     "cents": 10610
+    }
+   ],
+   "subtotal": 10610,
+   "tax": 0,
+   "total": 10610,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005230617",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51005268200",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 15,
+    "m": 6,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "TAL QUANTITY",
+     "cents": 1500
+    }
+   ],
+   "subtotal": 1500,
+   "tax": 0,
+   "total": 1500,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005301661",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "LIGHTROOM GALLERY SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "T5 JOINT 2PIN 2PCS",
+     "cents": 283
+    },
+    {
+     "label": "YE30 BK 7W WW LED",
+     "cents": 6604
+    }
+   ],
+   "subtotal": 6887,
+   "tax": 413,
+   "total": 7300,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005301666",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "LIGHTROOM GALLERY SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "YE36 BK 12W WW LED",
+     "cents": 26302
+    }
+   ],
+   "subtotal": 26302,
+   "tax": 1578,
+   "total": 27880,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005337867",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "OLD TOWN KOPITIAM SDN BHD",
+   "date": {
+    "d": 22,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TF7 C LEMON T",
+     "cents": 1387
+    },
+    {
+     "label": "SN5 CURRY MEE",
+     "cents": 1207
+    }
+   ],
+   "subtotal": 2594,
+   "tax": 0,
+   "total": 2594,
+   "cash": 2853,
+   "change": 259
+  },
+  {
+   "id": "X51005361897",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 17,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "LION FILE 220 307",
+     "cents": 2600
+    }
+   ],
+   "subtotal": 2600,
+   "tax": 0,
+   "total": 2600,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361900",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 23,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "DOUBLE SIDED TISSUE",
+     "cents": 660
+    },
+    {
+     "label": "G SOFT 6ML QUICK DRY",
+     "cents": 1038
+    }
+   ],
+   "subtotal": 1698,
+   "tax": 102,
+   "total": 1800,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361906",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005361907",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 12,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "IK YELLOW 70GRAMS",
+     "cents": 10566
+    },
+    {
+     "label": "PAPYRUS DARK COLOUR",
+     "cents": 1745
+    },
+    {
+     "label": "ARTLINE 70",
+     "cents": 270
+    },
+    {
+     "label": "FASTER CX5N BALL PEN",
+     "cents": 85
+    },
+    {
+     "label": "CBE HANDYCUTTER",
+     "cents": 170
+    },
+    {
+     "label": "CLEAR HOLDER",
+     "cents": 840
+    },
+    {
+     "label": "EAGLE F4 120",
+     "cents": 792
+    }
+   ],
+   "subtotal": 14468,
+   "tax": 0,
+   "total": 14468,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361908",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 15,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "ARTLINE 70",
+     "cents": 12000
+    }
+   ],
+   "subtotal": 12000,
+   "tax": 720,
+   "total": 12720,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361912",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 29,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CARBON PAPER",
+     "cents": 100
+    }
+   ],
+   "subtotal": 100,
+   "tax": 0,
+   "total": 100,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361946",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005365179",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005433494",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 6,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "AMBROSIAL GREEK",
+     "cents": 7500
+    }
+   ],
+   "subtotal": 7500,
+   "tax": 0,
+   "total": 7500,
+   "cash": 10000,
+   "change": 2500
+  },
+  {
+   "id": "X51005433522",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005433553",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005442327",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005442346",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PERNIAGAAN ZHENG HUI",
+   "date": {
+    "d": 15,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR CAR PARKING COUPON",
+     "cents": 755
+    }
+   ],
+   "subtotal": 755,
+   "tax": 45,
+   "total": 800,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005442379",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005447833",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "paint"
+  },
+  {
+   "id": "X51005447840",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005447850",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005447861",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "paint"
+  },
+  {
+   "id": "X51005453801",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "GL HANDICRAFT & TAIL ORING",
+   "date": {
+    "d": 20,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SAFETY PINS BUTTERFLY",
+     "cents": 10200
+    }
+   ],
+   "subtotal": 10200,
+   "tax": 0,
+   "total": 10200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005453804",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "LIAN HING STATIONERY SDN BHD",
+   "date": {
+    "d": 27,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "F/CASTELL 187057-75",
+     "cents": 1200
+    }
+   ],
+   "subtotal": 1200,
+   "tax": 0,
+   "total": 1200,
+   "cash": 2000,
+   "change": 800
+  },
+  {
+   "id": "X51005568855",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005568881",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51005568885",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005568889",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005568892",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "EVERGREEN LIGHT SDN BHD",
+   "date": {
+    "d": 18,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PROBMK 10W LED STICK",
+     "cents": 2452
+    }
+   ],
+   "subtotal": 2452,
+   "tax": 0,
+   "total": 2452,
+   "cash": 2599,
+   "change": 147
+  },
+  {
+   "id": "X51005587254",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005605285",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005605287",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 14,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TOPVALU FLOOR C",
+     "cents": 665
+    },
+    {
+     "label": "CIF REGULAR 50",
+     "cents": 560
+    }
+   ],
+   "subtotal": 1225,
+   "tax": 0,
+   "total": 1225,
+   "cash": 5000,
+   "change": 3775
+  },
+  {
+   "id": "X51005605332",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "POPULAR BOOK",
+   "date": {
+    "d": 14,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CBE RUBBER BAND200GM",
+     "cents": 795
+    }
+   ],
+   "subtotal": 795,
+   "tax": 0,
+   "total": 795,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005605334",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "POPULAR BOOK",
+   "date": {
+    "d": 29,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PB SHT/P 11H A4 10'S",
+     "cents": 700
+    },
+    {
+     "label": "R RING 500'S",
+     "cents": 265
+    }
+   ],
+   "subtotal": 965,
+   "tax": 0,
+   "total": 965,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663274",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005663276",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 2,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SPRAY PAINT",
+     "cents": 742
+    }
+   ],
+   "subtotal": 742,
+   "tax": 0,
+   "total": 742,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663279",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 28,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PASIR HALUS 1 LOAD",
+     "cents": 14840
+    }
+   ],
+   "subtotal": 14840,
+   "tax": 0,
+   "total": 14840,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663280",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "T.A.S LEISURE SDN BHD",
+   "date": {
+    "d": 30,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PINEAPPLE JUICE",
+     "cents": 1295
+    },
+    {
+     "label": "TOSTADA CHIPS",
+     "cents": 1695
+    },
+    {
+     "label": "CHP BWL CK",
+     "cents": 2995
+    },
+    {
+     "label": "MARG CK",
+     "cents": 2795
+    }
+   ],
+   "subtotal": 8780,
+   "tax": 0,
+   "total": 8780,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663293",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005663297",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "BEYOND BROTHERS HARDWARE",
+   "date": {
+    "d": 14,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "KAPUR A1",
+     "cents": 300
+    },
+    {
+     "label": "PASIR HALUS",
+     "cents": 318
+    },
+    {
+     "label": "SALUNG TANGAN GETAH",
+     "cents": 200
+    },
+    {
+     "label": "BATU CEMENT A 600PCS",
+     "cents": 212
+    },
+    {
+     "label": "PAPAN SIMEN HITAM",
+     "cents": 2109
+    },
+    {
+     "label": "KERRTA TOLAK H/D OREN",
+     "cents": 127
+    },
+    {
+     "label": "M'MAN RULE TIMBANG 18",
+     "cents": 127
+    }
+   ],
+   "subtotal": 3393,
+   "tax": 0,
+   "total": 3393,
+   "cash": 59943,
+   "change": 56550
+  },
+  {
+   "id": "X51005663300",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LIM SENG THO HARDWARE TRADING",
+   "date": {
+    "d": 2,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BEG GUNI",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663309",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "KOH SENG HARDWARE",
+   "date": {
+    "d": 1,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR SUGA BAG",
+     "cents": 530
+    }
+   ],
+   "subtotal": 530,
+   "tax": 0,
+   "total": 530,
+   "cash": 2050,
+   "change": 1520
+  },
+  {
+   "id": "X51005663310",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LIM SENG THO HARDWARE TRADING",
+   "date": {
+    "d": 9,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BEG GUNI",
+     "cents": 840
+    }
+   ],
+   "subtotal": 840,
+   "tax": 0,
+   "total": 840,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663311",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LIM SENG THO HARDWARE TRADING",
+   "date": {
+    "d": 9,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BEG GUNI",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005663317",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005663323",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "KOH SENG HARDWARE",
+   "date": {
+    "d": 4,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR EXTENSION LADDER",
+     "cents": 84800
+    }
+   ],
+   "subtotal": 84800,
+   "tax": 0,
+   "total": 84800,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005675914",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51005676535",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005676540",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005676542",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 29,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "G.I WIRE RM10",
+     "cents": 1060
+    }
+   ],
+   "subtotal": 1060,
+   "tax": 0,
+   "total": 1060,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005676547",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 13,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GLOVE 1200 PER PAIR",
+     "cents": 1272
+    }
+   ],
+   "subtotal": 1272,
+   "tax": 0,
+   "total": 1272,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005677328",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 12,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NAIL PER/PACK - RM5",
+     "cents": 530
+    }
+   ],
+   "subtotal": 530,
+   "tax": 0,
+   "total": 530,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005677333",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51005677336",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 27,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GUNI BAG",
+     "cents": 2226
+    }
+   ],
+   "subtotal": 2226,
+   "tax": 0,
+   "total": 2226,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005677339",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005710963",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005711401",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "RESTORAN WAN SHENG",
+   "date": {
+    "d": 19,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MILO B",
+     "cents": 560
+    },
+    {
+     "label": "TAKE AWAY",
+     "cents": 40
+    }
+   ],
+   "subtotal": 600,
+   "tax": 0,
+   "total": 600,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005711443",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005712039",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51005715451",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "POPULAR BOOL CO. SDN BHD",
+   "date": {
+    "d": 6,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CORR. PEN ZLI-W",
+     "cents": 765
+    },
+    {
+     "label": "PB F/ RING FILE W/CLI",
+     "cents": 699
+    }
+   ],
+   "subtotal": 1464,
+   "tax": 0,
+   "total": 1464,
+   "cash": 1465,
+   "change": 1
+  },
+  {
+   "id": "X51005719814",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KIKU JAPANESE RESTAURANT",
+   "date": {
+    "d": 17,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BEN02",
+     "cents": 1290
+    },
+    {
+     "label": "SET10",
+     "cents": 690
+    },
+    {
+     "label": "TS02 KAT",
+     "cents": 990
+    }
+   ],
+   "subtotal": 2970,
+   "tax": 0,
+   "total": 2970,
+   "cash": 3000,
+   "change": 30
+  },
+  {
+   "id": "X51005719823",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005719855",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "CPI ROCKU SDN. BHD.",
+   "date": {
+    "d": 19,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BUFFET DINNER ADULT",
+     "cents": 15570
+    },
+    {
+     "label": "GREEN TEA",
+     "cents": 1557
+    }
+   ],
+   "subtotal": 17127,
+   "tax": 1028,
+   "total": 18155,
+   "cash": 20155,
+   "change": 2000
+  },
+  {
+   "id": "X51005719886",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SUNFISH",
+   "date": {
+    "d": 5,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "LARGE / ICE TEA",
+     "cents": 850
+    },
+    {
+     "label": "SOYA CINCAU",
+     "cents": 180
+    },
+    {
+     "label": "NASI LEMAK DRUMSTICK",
+     "cents": 980
+    },
+    {
+     "label": "EFRIED EGG",
+     "cents": 430
+    },
+    {
+     "label": "SALTED F . RICE",
+     "cents": 430
+    }
+   ],
+   "subtotal": 2870,
+   "tax": 0,
+   "total": 2870,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005719888",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005719889",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "HENG KEE DELIGHTS BAK KUT TEH.",
+   "date": {
+    "d": 4,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CHINESE TEA/ WATER",
+     "cents": 3400
+    },
+    {
+     "label": "TOFU B",
+     "cents": 300
+    },
+    {
+     "label": "WHITE RICE B",
+     "cents": 400
+    },
+    {
+     "label": "BAK KUT TEH SOUP",
+     "cents": 100
+    }
+   ],
+   "subtotal": 4200,
+   "tax": 0,
+   "total": 4200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005719899",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "LITTLE CRAVINGS SDN BHD",
+   "date": {
+    "d": 18,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CHEE CHEONG FUN SOS",
+     "cents": 270
+    },
+    {
+     "label": "CENDOL",
+     "cents": 295
+    },
+    {
+     "label": "AIR SEJUK",
+     "cents": 1160
+    },
+    {
+     "label": "YELLOW LAKSA",
+     "cents": 1160
+    },
+    {
+     "label": "YELLOW LAKSA",
+     "cents": 1160
+    },
+    {
+     "label": "YELLOW LAKSA",
+     "cents": 65
+    },
+    {
+     "label": "ONDEH ONDEH",
+     "cents": 530
+    },
+    {
+     "label": "KUIH KETAYAP",
+     "cents": 720
+    }
+   ],
+   "subtotal": 5360,
+   "tax": 0,
+   "total": 5360,
+   "cash": 10000,
+   "change": 4640
+  },
+  {
+   "id": "X51005722699",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005724552",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 21,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR HALUS D",
+     "cents": 6500
+    }
+   ],
+   "subtotal": 6500,
+   "tax": 390,
+   "total": 6890,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005724609",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005724611",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 21,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BESI Y 10 CQ",
+     "cents": 14416
+    }
+   ],
+   "subtotal": 14416,
+   "tax": 0,
+   "total": 14416,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005724621",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 6,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR KASAR D",
+     "cents": 12720
+    }
+   ],
+   "subtotal": 12720,
+   "tax": 0,
+   "total": 12720,
+   "cash": 15000,
+   "change": 2280
+  },
+  {
+   "id": "X51005724622",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 7,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR HALUS D",
+     "cents": 6890
+    },
+    {
+     "label": "KAPUR AIR A1",
+     "cents": 2226
+    }
+   ],
+   "subtotal": 9116,
+   "tax": 0,
+   "total": 9116,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005724623",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDA PAPAN YEW CHUAN",
+   "date": {
+    "d": 8,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SIMEN",
+     "cents": 17490
+    },
+    {
+     "label": "PASIR HALUS D",
+     "cents": 13780
+    }
+   ],
+   "subtotal": 31270,
+   "tax": 0,
+   "total": 31270,
+   "cash": 35000,
+   "change": 3730
+  },
+  {
+   "id": "X51005724625",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 12,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR KASAR D",
+     "cents": 12720
+    },
+    {
+     "label": "BATU 3/4 D",
+     "cents": 6890
+    },
+    {
+     "label": "SIMEN",
+     "cents": 8745
+    }
+   ],
+   "subtotal": 28355,
+   "tax": 0,
+   "total": 28355,
+   "cash": 30000,
+   "change": 1645
+  },
+  {
+   "id": "X51005724628",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 10,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BESI R 5.5 CQ",
+     "cents": 8480
+    }
+   ],
+   "subtotal": 8480,
+   "tax": 0,
+   "total": 8480,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005742110",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG CEN ENTERPRISE",
+   "date": {
+    "d": 6,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR CHAMPIGNONS",
+     "cents": 6199
+    }
+   ],
+   "subtotal": 6199,
+   "tax": 0,
+   "total": 6199,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005745183",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005745249",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "URBAN IDEA SDN BHD",
+   "date": {
+    "d": 27,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "1 COOKIES",
+     "cents": 20
+    },
+    {
+     "label": "16OZ FOUNTAIN DRINK",
+     "cents": 1190
+    },
+    {
+     "label": "MY EDV MEAL",
+     "cents": 1190
+    }
+   ],
+   "subtotal": 2400,
+   "tax": 0,
+   "total": 2400,
+   "cash": 3000,
+   "change": 600
+  },
+  {
+   "id": "X51005746140",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG CEN ENTERPRISE",
+   "date": {
+    "d": 2,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR FEI YAN BRAND",
+     "cents": 5599
+    },
+    {
+     "label": "ZRL ASAM BOI 65G",
+     "cents": 400
+    }
+   ],
+   "subtotal": 5999,
+   "tax": 0,
+   "total": 5999,
+   "cash": 6335,
+   "change": 336
+  },
+  {
+   "id": "X51005749904",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SWC ENTERPRISE SDN BHD",
+   "date": {
+    "d": 6,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "OPP TAPE 1.5",
+     "cents": 200
+    },
+    {
+     "label": "OPP TAPE 1.5",
+     "cents": 200
+    }
+   ],
+   "subtotal": 400,
+   "tax": 0,
+   "total": 400,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005757199",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005757235",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 9,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BIO ZIP POWDER",
+     "cents": 1550
+    },
+    {
+     "label": "BIO ZIP POWDER",
+     "cents": 1550
+    }
+   ],
+   "subtotal": 3100,
+   "tax": 0,
+   "total": 3100,
+   "cash": 5000,
+   "change": 1900
+  },
+  {
+   "id": "X51005757286",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TSH POWER HARDWARE",
+   "date": {
+    "d": 10,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "JOBBER DRILLS",
+     "cents": 800
+    }
+   ],
+   "subtotal": 800,
+   "tax": 0,
+   "total": 800,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005757353",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005806692",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005806695",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SAYANG YOU STATION SDN BHD",
+   "date": {
+    "d": 28,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MEASUREMENTTAPE",
+     "cents": 410
+    }
+   ],
+   "subtotal": 410,
+   "tax": 0,
+   "total": 410,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005806703",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SINNATHAMBY HOLDINGS SDN. BHD.",
+   "date": {
+    "d": 6,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "POLY CHOPPING BOARD -",
+     "cents": 1440
+    },
+    {
+     "label": "PLASTIC BOWL - 2.80",
+     "cents": 2240
+    },
+    {
+     "label": "PLASTIC CONTAINER W",
+     "cents": 900
+    },
+    {
+     "label": "BENXON PP HYGIENIC",
+     "cents": 1000
+    },
+    {
+     "label": "STAEDTLER LUNA COLOUR",
+     "cents": 5390
+    }
+   ],
+   "subtotal": 10970,
+   "tax": 0,
+   "total": 10970,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005806719",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SATU KAMPUNG ENTERPRISE SDN BHD",
+   "date": {
+    "d": 13,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "KITCHENWARE",
+     "cents": 6300
+    }
+   ],
+   "subtotal": 6300,
+   "tax": 0,
+   "total": 6300,
+   "cash": 7000,
+   "change": 700
+  },
+  {
+   "id": "X51006008083",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PRINT EXPERT SDN BHD",
+   "date": {
+    "d": 25,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MIRRORKOTE DIECUT",
+     "cents": 3265
+    },
+    {
+     "label": "FLYERS IVORY A5",
+     "cents": 8692
+    }
+   ],
+   "subtotal": 11957,
+   "tax": 0,
+   "total": 11957,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006311778",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "ANZEL ADVERTISING SDN BHD",
+   "date": {
+    "d": 21,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "A4 BW SIMILI 80GSM @",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": 742,
+   "change": 42
+  },
+  {
+   "id": "X51006327976",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PREMIO STATIONERY SDN BHD",
+   "date": {
+    "d": 8,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SQUARE THUMB",
+     "cents": 2544
+    }
+   ],
+   "subtotal": 2544,
+   "tax": 0,
+   "total": 2544,
+   "cash": 2545,
+   "change": 1
+  },
+  {
+   "id": "X51006328920",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "B & BEST RESTAURANT",
+   "date": {
+    "d": 20,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "FISHBALL NOODLE @7.00",
+     "cents": 1400
+    }
+   ],
+   "subtotal": 1400,
+   "tax": 0,
+   "total": 1400,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006328937",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "OLIVE9 PHARMACY SDN BHD",
+   "date": {
+    "d": 31,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "HURIXS",
+     "cents": 490
+    },
+    {
+     "label": "HURIXS",
+     "cents": 660
+    }
+   ],
+   "subtotal": 1150,
+   "tax": 69,
+   "total": 1219,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006329399",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "OLIVE9 PHARMACY SDN BHD",
+   "date": {
+    "d": 31,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "HURIXS",
+     "cents": 490
+    },
+    {
+     "label": "HURIXS",
+     "cents": 660
+    }
+   ],
+   "subtotal": 1150,
+   "tax": 69,
+   "total": 1219,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006335314",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "MEI LET RESTAURANT",
+   "date": {
+    "d": 22,
+    "m": 1,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "TALAPIA - DEEP FRIED",
+     "cents": 4000
+    },
+    {
+     "label": "BRAISED PORK BELLY",
+     "cents": 1800
+    },
+    {
+     "label": "WATER / TEA @0.50",
+     "cents": 150
+    },
+    {
+     "label": "RICE L @1.50",
+     "cents": 450
+    }
+   ],
+   "subtotal": 6400,
+   "tax": 0,
+   "total": 6400,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006349083",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "CHA FOR TEA",
+   "date": {
+    "d": 19,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "B01 - MUSHROOM BR",
+     "cents": 1290
+    },
+    {
+     "label": "D01 - SIZZLING PO",
+     "cents": 1390
+    },
+    {
+     "label": "Q03 - BLACK SUGAR",
+     "cents": 1190
+    },
+    {
+     "label": "P05 - BROWN SUGAR",
+     "cents": 495
+    }
+   ],
+   "subtotal": 4365,
+   "tax": 0,
+   "total": 4365,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006349085",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006350750",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GL HANDICRAFT & TAII ORING",
+   "date": {
+    "d": 27,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NONA M ACRYIC YARN",
+     "cents": 13000
+    }
+   ],
+   "subtotal": 13000,
+   "tax": 0,
+   "total": 13000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006350763",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GL HANDICRAFT & TAII ORING",
+   "date": {
+    "d": 9,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NONA M ACRYIC YARN",
+     "cents": 10400
+    }
+   ],
+   "subtotal": 10400,
+   "tax": 0,
+   "total": 10400,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006387660",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TANJONGMAS BOOKCENTRE SDN BHD",
+   "date": {
+    "d": 2,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "INK CHINESE KIN'S",
+     "cents": 230
+    },
+    {
+     "label": "DOLPHIN PURE GOAT",
+     "cents": 200
+    }
+   ],
+   "subtotal": 430,
+   "tax": 0,
+   "total": 430,
+   "cash": 500,
+   "change": 70
+  },
+  {
+   "id": "X51006387850",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG CEN ENTERPRISE",
+   "date": {
+    "d": 25,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "ZRL IKAN BILIS KOPEK",
+     "cents": 2500
+    },
+    {
+     "label": "SR TEPUNG JAGUNG CAP",
+     "cents": 2500
+    },
+    {
+     "label": "ZRL VITAMAS CARTON",
+     "cents": 4250
+    }
+   ],
+   "subtotal": 9250,
+   "tax": 0,
+   "total": 9250,
+   "cash": 9400,
+   "change": 150
+  },
+  {
+   "id": "X51006387931",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AMANO MALAYSIA SDN BHD",
+   "date": {
+    "d": 30,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PARKING FEE",
+     "cents": 283
+    },
+    {
+     "label": "RATE A",
+     "cents": 17
+    }
+   ],
+   "subtotal": 300,
+   "tax": 0,
+   "total": 300,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006388082",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "BROADVIEW MARKETING SDN BHD",
+   "date": {
+    "d": 15,
+    "m": 5,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR HM BAG 10 X",
+     "cents": 470
+    }
+   ],
+   "subtotal": 470,
+   "tax": 0,
+   "total": 470,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006388089",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG CEN ENTERPRISE",
+   "date": {
+    "d": 21,
+    "m": 5,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "ZRL IKAN BILIS PEK",
+     "cents": 5500
+    },
+    {
+     "label": "SR FEI YAN BRAND",
+     "cents": 5000
+    }
+   ],
+   "subtotal": 10500,
+   "tax": 0,
+   "total": 10500,
+   "cash": 10800,
+   "change": 300
+  },
+  {
+   "id": "X51006389893",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "IN-SPARKLE TRADING SDN BHD",
+   "date": {
+    "d": 21,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "CHAN ZHI BEW",
+     "cents": 25000
+    }
+   ],
+   "subtotal": 25000,
+   "tax": 0,
+   "total": 25000,
+   "cash": 30000,
+   "change": 5000
+  },
+  {
+   "id": "X51006392273",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "BROADVIEW MARKETING SDN BHD",
+   "date": {
+    "d": 3,
+    "m": 6,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR HM BAG 0 0",
+     "cents": 1800
+    }
+   ],
+   "subtotal": 1800,
+   "tax": 0,
+   "total": 1800,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006392299",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006401845",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "BUY SELL TRADE SDN. BHD.",
+   "date": {
+    "d": 4,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "TNL149/V070F/COOKING",
+     "cents": 2690
+    }
+   ],
+   "subtotal": 2690,
+   "tax": 0,
+   "total": 2690,
+   "cash": 2700,
+   "change": 10
+  },
+  {
+   "id": "X51006401978",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "B & BEST RESTAURANT",
+   "date": {
+    "d": 22,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "FISHBALL NOODLE @7.00",
+     "cents": 2100
+    }
+   ],
+   "subtotal": 2100,
+   "tax": 0,
+   "total": 2100,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414394",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006414433",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51006414677",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "THE COFFEE BEAN & TEA LEAF SDN. BHD.",
+   "date": {
+    "d": 8,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "STTL",
+     "cents": 1132
+    }
+   ],
+   "subtotal": 1132,
+   "tax": 68,
+   "total": 1200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414700",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 22,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GREEN PEA CHEES",
+     "cents": 400
+    },
+    {
+     "label": "BIG NUT BREAD",
+     "cents": 390
+    },
+    {
+     "label": "ONION CHEESE",
+     "cents": 230
+    }
+   ],
+   "subtotal": 1020,
+   "tax": 0,
+   "total": 1020,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414702",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006414711",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "DOMINO'S PIZZA",
+   "date": {
+    "d": 28,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "AOA1-ADI",
+     "cents": 4570
+    }
+   ],
+   "subtotal": 4570,
+   "tax": 0,
+   "total": 4570,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414713",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YHM AEON TEBRAU CITY",
+   "date": {
+    "d": 17,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GREEN TEA",
+     "cents": 300
+    },
+    {
+     "label": "CHIKUWA TEMPURA",
+     "cents": 380
+    },
+    {
+     "label": "KARAAGE",
+     "cents": 380
+    },
+    {
+     "label": "OTM SPICY YAKINIKU",
+     "cents": 1680
+    },
+    {
+     "label": "OTM SPICY TERI",
+     "cents": 1680
+    },
+    {
+     "label": "MISO SOUP",
+     "cents": 1880
+    },
+    {
+     "label": "KATSU SAUCE",
+     "cents": 1880
+    }
+   ],
+   "subtotal": 8180,
+   "tax": 0,
+   "total": 8180,
+   "cash": 8500,
+   "change": 320
+  },
+  {
+   "id": "X51006414714",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "THE TOAST F&B SDN BHD",
+   "date": {
+    "d": 8,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TEH ICE",
+     "cents": 350
+    },
+    {
+     "label": "KAMPUNG",
+     "cents": 1000
+    },
+    {
+     "label": "BUTTER KAYA",
+     "cents": 250
+    },
+    {
+     "label": "SUGARCA",
+     "cents": 290
+    }
+   ],
+   "subtotal": 1890,
+   "tax": 0,
+   "total": 1890,
+   "cash": 5000,
+   "change": 3110
+  },
+  {
+   "id": "X51006414717",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 12,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "QL CLASSIC EGGS",
+     "cents": 460
+    },
+    {
+     "label": "WHITE GARLIC",
+     "cents": 88
+    },
+    {
+     "label": "OLD GINGER",
+     "cents": 48
+    },
+    {
+     "label": "CHIC DRUMSTICK",
+     "cents": 550
+    },
+    {
+     "label": "CHIC DRUMSTICK",
+     "cents": 355
+    },
+    {
+     "label": "DEER SESAME OI",
+     "cents": 910
+    }
+   ],
+   "subtotal": 2411,
+   "tax": 0,
+   "total": 2411,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414718",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 20,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CISSY CRACKER",
+     "cents": 774
+    },
+    {
+     "label": "NIVEA SUN LOTI",
+     "cents": 3880
+    }
+   ],
+   "subtotal": 4654,
+   "tax": 0,
+   "total": 4654,
+   "cash": 4655,
+   "change": 1
+  },
+  {
+   "id": "X51006414721",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "DOMINO'S PIZZA",
+   "date": {
+    "d": 27,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "P50C-PSI",
+     "cents": 1560
+    }
+   ],
+   "subtotal": 1560,
+   "tax": 0,
+   "total": 1560,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414733",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 1,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TOMATO AMOROS",
+     "cents": 700
+    },
+    {
+     "label": "FRANCE GREEN KI",
+     "cents": 1650
+    },
+    {
+     "label": "T. CHERRY HONEY",
+     "cents": 1250
+    },
+    {
+     "label": "SUSHI SET-PTC",
+     "cents": 1590
+    },
+    {
+     "label": "CAVANDISH BANAN",
+     "cents": 1090
+    },
+    {
+     "label": "BLUEBERRY",
+     "cents": 390
+    },
+    {
+     "label": "EGG KANI MAYO S",
+     "cents": 300
+    },
+    {
+     "label": "COLESLAW SANDWI",
+     "cents": 750
+    }
+   ],
+   "subtotal": 7720,
+   "tax": 0,
+   "total": 7720,
+   "cash": 20000,
+   "change": 12280
+  },
+  {
+   "id": "X51006466065",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "GH DISTRIBUTOR & MARKETING SDN BHD",
+   "date": {
+    "d": 13,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TAU SAR PNEAH S 24PCS",
+     "cents": 2500
+    }
+   ],
+   "subtotal": 2500,
+   "tax": 0,
+   "total": 2500,
+   "cash": 5000,
+   "change": 2500
+  },
+  {
+   "id": "X51006502529",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "HAXINCONE RESOURCES SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SPRITZER M/WATER 1.51",
+     "cents": 370
+    }
+   ],
+   "subtotal": 370,
+   "tax": 0,
+   "total": 370,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006502534",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MAXINCOME RESOURCES SDN BHD",
+   "date": {
+    "d": 10,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "F/FRIEND S/F ORIGINAL",
+     "cents": 580
+    }
+   ],
+   "subtotal": 580,
+   "tax": 0,
+   "total": 580,
+   "cash": 600,
+   "change": 20
+  },
+  {
+   "id": "X51006502535",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MAXINCOME RESOURCES SDN BHD",
+   "date": {
+    "d": 16,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "THREE LEG",
+     "cents": 240
+    }
+   ],
+   "subtotal": 240,
+   "tax": 0,
+   "total": 240,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006554841",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006555806",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51006555814",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 27,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 594
+    }
+   ],
+   "subtotal": 2067,
+   "tax": 0,
+   "total": 2067,
+   "cash": 9419,
+   "change": 7352
+  },
+  {
+   "id": "X51006556646",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 21,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1390
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1485
+    }
+   ],
+   "subtotal": 3514,
+   "tax": 0,
+   "total": 3514,
+   "cash": 7355,
+   "change": 3841
+  },
+  {
+   "id": "X51006556654",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 18,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 213
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 426
+    },
+    {
+     "label": "BONZ SAVER",
+     "cents": 297
+    }
+   ],
+   "subtotal": 936,
+   "tax": 0,
+   "total": 936,
+   "cash": 992,
+   "change": 56
+  },
+  {
+   "id": "X51006556656",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 17,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 936,
+   "tax": 0,
+   "total": 936,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006556657",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006556728",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006556730",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "MAKASSAR FRESH MARKET S/B.",
+   "date": {
+    "d": 5,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "FRUITS",
+     "cents": 2400
+    },
+    {
+     "label": "FRUITS",
+     "cents": 1600
+    }
+   ],
+   "subtotal": 4000,
+   "tax": 0,
+   "total": 4000,
+   "cash": 5000,
+   "change": 1000
+  },
+  {
+   "id": "X51006556738",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 3,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 852
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 1983,
+   "tax": 0,
+   "total": 1983,
+   "cash": 5188,
+   "change": 3205
+  },
+  {
+   "id": "X51006556740",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 1,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 852
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 1705,
+   "tax": 0,
+   "total": 1705,
+   "cash": 2335,
+   "change": 630
+  },
+  {
+   "id": "X51006556809",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 21,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1782
+    }
+   ],
+   "subtotal": 2338,
+   "tax": 0,
+   "total": 2338,
+   "cash": 4336,
+   "change": 1998
+  },
+  {
+   "id": "X51006556818",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006556824",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 29,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 278
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 594
+    }
+   ],
+   "subtotal": 1298,
+   "tax": 0,
+   "total": 1298,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006556825",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 28,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1112
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1485
+    }
+   ],
+   "subtotal": 3023,
+   "tax": 0,
+   "total": 3023,
+   "cash": 4804,
+   "change": 1781
+  },
+  {
+   "id": "X51006556826",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 27,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 2364,
+   "tax": 0,
+   "total": 2364,
+   "cash": 2898,
+   "change": 534
+  },
+  {
+   "id": "X51006556831",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PINGHWAI TRADING SDN BHD",
+   "date": {
+    "d": 30,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "UDANG KERING",
+     "cents": 61659
+    }
+   ],
+   "subtotal": 61659,
+   "tax": 0,
+   "total": 61659,
+   "cash": 61660,
+   "change": 1
+  },
+  {
+   "id": "X51006556852",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 11,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 213
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1485
+    }
+   ],
+   "subtotal": 2532,
+   "tax": 0,
+   "total": 2532,
+   "cash": 6550,
+   "change": 4018
+  },
+  {
+   "id": "X51006556861",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 8,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 1557,
+   "tax": 0,
+   "total": 1557,
+   "cash": 2320,
+   "change": 763
+  },
+  {
+   "id": "X51006557161",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 24,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 2661,
+   "tax": 0,
+   "total": 2661,
+   "cash": 4187,
+   "change": 1526
+  },
+  {
+   "id": "X51006557164",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 18,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 278
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 1808,
+   "tax": 0,
+   "total": 1808,
+   "cash": 3105,
+   "change": 1297
+  },
+  {
+   "id": "X51006557168",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 23,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 213
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "BONZ SAVER",
+     "cents": 891
+    }
+   ],
+   "subtotal": 1660,
+   "tax": 0,
+   "total": 1660,
+   "cash": 3987,
+   "change": 2327
+  },
+  {
+   "id": "X51006557170",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 29,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1917
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1668
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 4476,
+   "tax": 0,
+   "total": 4476,
+   "cash": 5886,
+   "change": 1410
+  },
+  {
+   "id": "X51006557178",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 25,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 2661,
+   "tax": 0,
+   "total": 2661,
+   "cash": 3501,
+   "change": 840
+  },
+  {
+   "id": "X51006557187",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006557193",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "kolourpaint"
+  },
+  {
+   "id": "X51006557199",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 9,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 594
+    }
+   ],
+   "subtotal": 1789,
+   "tax": 0,
+   "total": 1789,
+   "cash": 6024,
+   "change": 4235
+  },
+  {
+   "id": "X51006557202",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 8,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1491
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1112
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 2079
+    }
+   ],
+   "subtotal": 4682,
+   "tax": 0,
+   "total": 4682,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006619343",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006619509",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GUDANG HASIL RESTAURANT SDN BHD",
+   "date": {
+    "d": 2,
+    "m": 12,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "PEANUT C.CRC200G",
+     "cents": 790
+    },
+    {
+     "label": "TARO C.CRAC 200G",
+     "cents": 790
+    }
+   ],
+   "subtotal": 1580,
+   "tax": 0,
+   "total": 1580,
+   "cash": 2000,
+   "change": 420
+  },
+  {
+   "id": "X51006619550",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006619697",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006619766",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006619777",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006619779",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "YAM FRESH",
+   "date": {
+    "d": 31,
+    "m": 7,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "Q02 OYSTER MEE SUA",
+     "cents": 750
+    }
+   ],
+   "subtotal": 750,
+   "tax": 45,
+   "total": 795,
+   "cash": 1005,
+   "change": 210
+  },
+  {
+   "id": "X51006619782",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006619854",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006620181",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006647932",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006647984",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "KECHARA VEGETARIAN RESTAURANT S/B",
+   "date": {
+    "d": 15,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BUTTER MUSHROOMS S",
+     "cents": 1680
+    },
+    {
+     "label": "BROWN RICE",
+     "cents": 1580
+    },
+    {
+     "label": "PLAIN WATER HOT",
+     "cents": 300
+    },
+    {
+     "label": "LONGAN SEA COCONUT S",
+     "cents": 100
+    },
+    {
+     "label": "SPECIAL DAY SET LUNCH",
+     "cents": 680
+    },
+    {
+     "label": "BAK KUT TEH",
+     "cents": 1190
+    }
+   ],
+   "subtotal": 5530,
+   "tax": 0,
+   "total": 5530,
+   "cash": 6083,
+   "change": 553
+  },
+  {
+   "id": "X51006733494",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006857071",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006857265",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MPH BOOKSTORES SDN BHD",
+   "date": {
+    "d": 11,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "STICKERS & OTHER GIFT",
+     "cents": 3147
+    }
+   ],
+   "subtotal": 3147,
+   "tax": 0,
+   "total": 3147,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006913018",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006913024",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006913028",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007103668",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007103691",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 28,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MUNCHY S CREAM",
+     "cents": 751
+    },
+    {
+     "label": "TOPVALU BESTPRI @6.20",
+     "cents": 1860
+    }
+   ],
+   "subtotal": 2611,
+   "tax": 0,
+   "total": 2611,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007103692",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007231276",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007231331",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007231338",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007231365",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007262315",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007262328",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FARMASI LIGAMAS",
+   "date": {
+    "d": 20,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NON WOWEN 3 PLY FACE",
+     "cents": 2500
+    }
+   ],
+   "subtotal": 2500,
+   "tax": 0,
+   "total": 2500,
+   "cash": 5000,
+   "change": 2500
+  },
+  {
+   "id": "X51007339094",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 22,
+    "m": 5,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "10ROLL/PKT",
+     "cents": 3500
+    }
+   ],
+   "subtotal": 3500,
+   "tax": 0,
+   "total": 3500,
+   "cash": 4000,
+   "change": 500
+  },
+  {
+   "id": "X51007339100",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 18,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "LAMINATING FILM A4",
+     "cents": 300
+    }
+   ],
+   "subtotal": 300,
+   "tax": 0,
+   "total": 300,
+   "cash": 2000,
+   "change": 1700
+  },
+  {
+   "id": "X51007339105",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 5,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "JOURNAL BOOK 80PGS A4",
+     "cents": 330
+    }
+   ],
+   "subtotal": 330,
+   "tax": 0,
+   "total": 330,
+   "cash": 500,
+   "change": 170
+  },
+  {
+   "id": "X51007339106",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 7,
+    "m": 5,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "10ROLL/PKT",
+     "cents": 3500
+    },
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 4370,
+   "tax": 0,
+   "total": 4370,
+   "cash": 5000,
+   "change": 630
+  },
+  {
+   "id": "X51007339109",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 27,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339111",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 12,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "MAX STAPLE 10-1M",
+     "cents": 300
+    }
+   ],
+   "subtotal": 300,
+   "tax": 0,
+   "total": 300,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339112",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007339113",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 24,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 580
+    }
+   ],
+   "subtotal": 580,
+   "tax": 0,
+   "total": 580,
+   "cash": 600,
+   "change": 20
+  },
+  {
+   "id": "X51007339115",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007339119",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 17,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "WHITE MEMO PAD 3.5 X5",
+     "cents": 200
+    }
+   ],
+   "subtotal": 200,
+   "tax": 0,
+   "total": 200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339122",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 14,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 2000,
+   "change": 1130
+  },
+  {
+   "id": "X51007339126",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007339130",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 20,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339134",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 6,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339146",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 28,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "IK YELLOW SIMILI",
+     "cents": 560
+    },
+    {
+     "label": "ARTLINE EG-40 GLUE",
+     "cents": 1090
+    }
+   ],
+   "subtotal": 1650,
+   "tax": 0,
+   "total": 1650,
+   "cash": 5000,
+   "change": 3350
+  },
+  {
+   "id": "X51007339150",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007339151",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51007339152",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 6,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "S-69 MULTI PURPOSE",
+     "cents": 450
+    }
+   ],
+   "subtotal": 450,
+   "tax": 0,
+   "total": 450,
+   "cash": 5000,
+   "change": 4550
+  },
+  {
+   "id": "X51007339156",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 8,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339158",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007339159",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 16,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339160",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 21,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "CAMPAP CR 36364 A4 10S",
+     "cents": 390
+    }
+   ],
+   "subtotal": 390,
+   "tax": 0,
+   "total": 390,
+   "cash": 1000,
+   "change": 610
+  },
+  {
+   "id": "X51007339162",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 2,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339163",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 23,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "DOUBLE SIDE",
+     "cents": 30
+    },
+    {
+     "label": "SIZE",
+     "cents": 859
+    },
+    {
+     "label": "CUTTING CHARGES",
+     "cents": 200
+    }
+   ],
+   "subtotal": 1089,
+   "tax": 0,
+   "total": 1089,
+   "cash": 1090,
+   "change": 1
+  },
+  {
+   "id": "X51007339166",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007339643",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007339647",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 15,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SCHNEIDER VIVACE 15A",
+     "cents": 1600
+    }
+   ],
+   "subtotal": 1600,
+   "tax": 0,
+   "total": 1600,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339656",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 10,
+    "m": 5,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SCHNEIDER VIVACE 15A",
+     "cents": 1600
+    }
+   ],
+   "subtotal": 1600,
+   "tax": 0,
+   "total": 1600,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339658",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 4,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "MILUX M268 GAS",
+     "cents": 2800
+    }
+   ],
+   "subtotal": 2800,
+   "tax": 0,
+   "total": 2800,
+   "cash": 4000,
+   "change": 1200
+  },
+  {
+   "id": "X51007391372",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FY EAGLE ENTERPRISE",
+   "date": {
+    "d": 24,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR 8PCS AA ENERGIZER",
+     "cents": 2200
+    },
+    {
+     "label": "SR 8PCS AAA ENERGIZER",
+     "cents": 2200
+    },
+    {
+     "label": "SR EVEREADY SHD AA",
+     "cents": 800
+    }
+   ],
+   "subtotal": 5200,
+   "tax": 0,
+   "total": 5200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007391390",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "SUPER NINETY NINE SDN.BHD.",
+   "date": {
+    "d": 31,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "RED POLE",
+     "cents": 299
+    }
+   ],
+   "subtotal": 299,
+   "tax": 0,
+   "total": 299,
+   "cash": 300,
+   "change": 1
+  },
+  {
+   "id": "X51007433809",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007846303",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007846321",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007846350",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PASARAYA CINWA SDN BHD",
+   "date": {
+    "d": 15,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "ROYAL UMBRELLA BERAS",
+     "cents": 250
+    },
+    {
+     "label": "GREEN BEAN",
+     "cents": 280
+    },
+    {
+     "label": "YELLOW ROCK SUGAR 250G",
+     "cents": 890
+    }
+   ],
+   "subtotal": 1420,
+   "tax": 0,
+   "total": 1420,
+   "cash": 2020,
+   "change": 600
+  },
+  {
+   "id": "X51007846353",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007846355",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 17,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GRAIN & SEEDS B",
+     "cents": 283
+    },
+    {
+     "label": "SAKURA WALNUT B",
+     "cents": 613
+    }
+   ],
+   "subtotal": 896,
+   "tax": 0,
+   "total": 896,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007846358",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "EXQUISITE GARDEN SDN BHD",
+   "date": {
+    "d": 3,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "VA9 FRENCH FRIES BKT",
+     "cents": 1090
+    },
+    {
+     "label": "SN8 SP NOD SPECIAL",
+     "cents": 1297
+    },
+    {
+     "label": "SN2 SOUP PAN MEE",
+     "cents": 415
+    }
+   ],
+   "subtotal": 2802,
+   "tax": 0,
+   "total": 2802,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007846368",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007846379",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 3,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TOPVALU TOILET",
+     "cents": 320
+    },
+    {
+     "label": "TOPVALU",
+     "cents": 1792
+    },
+    {
+     "label": "CF TWIN PACK RA",
+     "cents": 1030
+    },
+    {
+     "label": "HOLLAND POTATO",
+     "cents": 650
+    },
+    {
+     "label": "LE ORGANIC SOYB",
+     "cents": 650
+    },
+    {
+     "label": "LE ORGANIC SOYB",
+     "cents": 60
+    },
+    {
+     "label": "US RED GLOBE",
+     "cents": 1650
+    },
+    {
+     "label": "DRIED FIGS",
+     "cents": 896
+    },
+    {
+     "label": "I/BERG LETTUCE",
+     "cents": 896
+    }
+   ],
+   "subtotal": 7944,
+   "tax": 0,
+   "total": 7944,
+   "cash": 7945,
+   "change": 1
+  },
+  {
+   "id": "X51007846396",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007846400",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "KOREAN DINE SDN BHD",
+   "date": {
+    "d": 19,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "STEAMEDRICE",
+     "cents": 7000
+    },
+    {
+     "label": "PORKCUTLET",
+     "cents": 1600
+    },
+    {
+     "label": "SEAFOOD PANCAKE",
+     "cents": 2500
+    },
+    {
+     "label": "KIMBAB",
+     "cents": 2000
+    },
+    {
+     "label": "M BUDAE JJIGAE",
+     "cents": 800
+    }
+   ],
+   "subtotal": 13900,
+   "tax": 0,
+   "total": 13900,
+   "cash": 15290,
+   "change": 1390
+  },
+  {
+   "id": "X51007846412",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LAVENDER CONFECTIONERY & BAKERY S/B",
+   "date": {
+    "d": 17,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "HONEY SOFT TOAST",
+     "cents": 330
+    },
+    {
+     "label": "XIAO GE GE",
+     "cents": 540
+    },
+    {
+     "label": "PARMESAN CHEDDAR CHEES",
+     "cents": 415
+    },
+    {
+     "label": "TOFFEE DANISH",
+     "cents": 545
+    },
+    {
+     "label": "EGG TART",
+     "cents": 510
+    },
+    {
+     "label": "OTAK CHEESE BUN",
+     "cents": 310
+    }
+   ],
+   "subtotal": 2650,
+   "tax": 0,
+   "total": 2650,
+   "cash": 5000,
+   "change": 2350
+  },
+  {
+   "id": "X51008030560",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "RESTORAN DE COFFEE O",
+   "date": {
+    "d": 3,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR COFFEE O T.AWAY",
+     "cents": 230
+    },
+    {
+     "label": "SR COFFEE T.AWAY",
+     "cents": 240
+    },
+    {
+     "label": "SR TEA T.AWAY",
+     "cents": 480
+    },
+    {
+     "label": "SR SOYA BEAN T AWAY",
+     "cents": 210
+    }
+   ],
+   "subtotal": 1160,
+   "tax": 0,
+   "total": 1160,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008030565",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51008042780",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008042793",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANG KEE CHERAS RESTAURANT",
+   "date": {
+    "d": 3,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "ALL SOFT DRINK CAN",
+     "cents": 250
+    }
+   ],
+   "subtotal": 250,
+   "tax": 0,
+   "total": 250,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008099071",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008114260",
+   "split": "train",
+   "forged": true,
+   "entities": [],
+   "edits": [],
+   "software": null
+  },
+  {
+   "id": "X51008114321",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008123586",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "OASIS VILLAGE",
+   "date": {
+    "d": 29,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "HE-333-3S UNICORN",
+     "cents": 190
+    },
+    {
+     "label": "HE-3S 70 UNICORN",
+     "cents": 450
+    },
+    {
+     "label": "MR.BANANA 140G",
+     "cents": 130
+    }
+   ],
+   "subtotal": 770,
+   "tax": 0,
+   "total": 770,
+   "cash": 800,
+   "change": 30
+  },
+  {
+   "id": "X51008123599",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "OGN GROUP SDN BHD",
+   "date": {
+    "d": 17,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "KITCHEN LIGHTER 2015",
+     "cents": 1840
+    },
+    {
+     "label": "COTTON WHITE MOP 450",
+     "cents": 991
+    }
+   ],
+   "subtotal": 2831,
+   "tax": 0,
+   "total": 2831,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008123604",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "OGN GROUP SDN BHD",
+   "date": {
+    "d": 24,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "RHOMB SCISSORS 4 2040",
+     "cents": 745
+    },
+    {
+     "label": "SHARPENING STONE 108 8",
+     "cents": 745
+    },
+    {
+     "label": "LAVA WATER JUG 2.25L",
+     "cents": 462
+    },
+    {
+     "label": "GLASS W/FLOWER LG10001",
+     "cents": 3288
+    }
+   ],
+   "subtotal": 5240,
+   "tax": 0,
+   "total": 5240,
+   "cash": 5300,
+   "change": 60
+  },
+  {
+   "id": "X51008128052",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PANDAH INDAH PULAU KETAM RESTAURANT",
+   "date": {
+    "d": 30,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SERVER",
+     "cents": 600
+    },
+    {
+     "label": "TONG HOU",
+     "cents": 200
+    },
+    {
+     "label": "MUTTAN SLICE",
+     "cents": 1000
+    },
+    {
+     "label": "SOUP",
+     "cents": 1500
+    },
+    {
+     "label": "TOM YUM",
+     "cents": 6000
+    }
+   ],
+   "subtotal": 9300,
+   "tax": 0,
+   "total": 9300,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008142031",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51008142063",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008142068",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 11,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR HALUS D",
+     "cents": 6500
+    }
+   ],
+   "subtotal": 6500,
+   "tax": 390,
+   "total": 6890,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008145450",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GH DISTRIBUTOR & MARKETING SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TAU SAR PNEAH S 16PCS",
+     "cents": 3600
+    },
+    {
+     "label": "DB TAU SAR PNEAH S",
+     "cents": 1520
+    },
+    {
+     "label": "BEH TEH SAW 8PCS @8.00",
+     "cents": 1600
+    },
+    {
+     "label": "PHONG PNEAH 6PCS @9.00",
+     "cents": 1800
+    }
+   ],
+   "subtotal": 8520,
+   "tax": 0,
+   "total": 8520,
+   "cash": 10020,
+   "change": 1500
+  },
+  {
+   "id": "X51008164420",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "POPULAR BOOK",
+   "date": {
+    "d": 3,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MAX HD-10K STAPLER",
+     "cents": 730
+    }
+   ],
+   "subtotal": 730,
+   "tax": 0,
+   "total": 730,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008164998",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51009447842",
+   "split": "train",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51009453801",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "GL HANDICRAFT & TAIL ORING",
+   "date": {
+    "d": 20,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SAFETY PINS BUTTERFLY",
+     "cents": 10200
+    }
+   ],
+   "subtotal": 10200,
+   "tax": 0,
+   "total": 10200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51009453804",
+   "split": "train",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "LIAN HING STATIONERY SDN BHD",
+   "date": {
+    "d": 27,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "F/CASTELL 187057- 75",
+     "cents": 1200
+    }
+   ],
+   "subtotal": 1200,
+   "tax": 0,
+   "total": 1200,
+   "cash": 2000,
+   "change": 800
+  },
+  {
+   "id": "X00016469612",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51005200931",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PERNIAGAAN ZHENG HUI",
+   "date": {
+    "d": 9,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR 13.5 WELDING GLOVE",
+     "cents": 41150
+    }
+   ],
+   "subtotal": 41150,
+   "tax": 0,
+   "total": 41150,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005230605",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "ALSERKAM ENTERPRISE",
+   "date": {
+    "d": 1,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "DOUBLE MINT TE",
+     "cents": 300
+    },
+    {
+     "label": "SANDWICH VANILL",
+     "cents": 190
+    }
+   ],
+   "subtotal": 490,
+   "tax": 0,
+   "total": 490,
+   "cash": 500,
+   "change": 10
+  },
+  {
+   "id": "X51005441401",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005444037",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "NANDO'S CHICKENLAND MALAYSIA SDN BHD",
+   "date": {
+    "d": 28,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "DELIVERY CHG",
+     "cents": 400
+    },
+    {
+     "label": "GUEST0",
+     "cents": 7160
+    },
+    {
+     "label": "GRILLVEG-H",
+     "cents": 5370
+    }
+   ],
+   "subtotal": 12930,
+   "tax": 0,
+   "total": 12930,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005447841",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PASARAYA BORONG PINTAR SDN BHD",
+   "date": {
+    "d": 9,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "A&M SARSAP 330ML",
+     "cents": 120
+    },
+    {
+     "label": "FISHERMANS.F S/FREE",
+     "cents": 460
+    },
+    {
+     "label": "LOACKER WAFER MILK 45G",
+     "cents": 460
+    }
+   ],
+   "subtotal": 1040,
+   "tax": 0,
+   "total": 1040,
+   "cash": 1050,
+   "change": 10
+  },
+  {
+   "id": "X51005568890",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005582745",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MODERN DEPOT SDN BHD",
+   "date": {
+    "d": 4,
+    "m": 12,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "CLSTEL670",
+     "cents": 14151
+    }
+   ],
+   "subtotal": 14151,
+   "tax": 849,
+   "total": 15000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005605333",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005605335",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51005663278",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005676539",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 10,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "HOES SET",
+     "cents": 2332
+    }
+   ],
+   "subtotal": 2332,
+   "tax": 0,
+   "total": 2332,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005677327",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 1,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CEMENT 50KG",
+     "cents": 3604
+    }
+   ],
+   "subtotal": 3604,
+   "tax": 0,
+   "total": 3604,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005677335",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 24,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CEMENT 50KG",
+     "cents": 3816
+    },
+    {
+     "label": "PASIR HALUS BAG",
+     "cents": 3604
+    }
+   ],
+   "subtotal": 7420,
+   "tax": 0,
+   "total": 7420,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005711404",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005711454",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005719874",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "NADEJE PRESTIGE SDN BHD",
+   "date": {
+    "d": 22,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "DOUBLECHOC SLICE",
+     "cents": 2600
+    },
+    {
+     "label": "ORIGINAL SLICE",
+     "cents": 1300
+    }
+   ],
+   "subtotal": 3900,
+   "tax": 0,
+   "total": 3900,
+   "cash": 5000,
+   "change": 1100
+  },
+  {
+   "id": "X51005719898",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005719904",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005722668",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MY HAPPY PHARMACY PLT",
+   "date": {
+    "d": 1,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "FLANIL ANAL GESIC CR",
+     "cents": 2050
+    }
+   ],
+   "subtotal": 2050,
+   "tax": 0,
+   "total": 2050,
+   "cash": 2100,
+   "change": 50
+  },
+  {
+   "id": "X51005724624",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 16,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BESI Y 12 CQ",
+     "cents": 10176
+    },
+    {
+     "label": "BESI R 5.5 CQ",
+     "cents": 3392
+    }
+   ],
+   "subtotal": 13568,
+   "tax": 0,
+   "total": 13568,
+   "cash": 15000,
+   "change": 1432
+  },
+  {
+   "id": "X51005724626",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 2,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PYE 921 PLASTER",
+     "cents": 24804
+    },
+    {
+     "label": "KAPUR AIR A1",
+     "cents": 1590
+    },
+    {
+     "label": "SPAN HANDLE",
+     "cents": 636
+    }
+   ],
+   "subtotal": 27030,
+   "tax": 0,
+   "total": 27030,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005741944",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "BHPETROL SUBANG AIRPORT",
+   "date": {
+    "d": 18,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "INFINITI 97 E4MP3",
+     "cents": 4195
+    }
+   ],
+   "subtotal": 4195,
+   "tax": 0,
+   "total": 4195,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005757282",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TSH POWER HARDWARE",
+   "date": {
+    "d": 12,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "OCK C 2 - HL500 /",
+     "cents": 600
+    },
+    {
+     "label": "TAP 1/2 X 3/4 FX-",
+     "cents": 1800
+    },
+    {
+     "label": "LOCAL SEAL WHITE",
+     "cents": 50
+    }
+   ],
+   "subtotal": 2450,
+   "tax": 0,
+   "total": 2450,
+   "cash": 5000,
+   "change": 2550
+  },
+  {
+   "id": "X51005757304",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51005763964",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG CEN ENTERPRISE",
+   "date": {
+    "d": 6,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR CHAMPIGNONS",
+     "cents": 6199
+    }
+   ],
+   "subtotal": 6199,
+   "tax": 0,
+   "total": 6199,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005806702",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51006008086",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006008095",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "BOON SENG PAPER SDN BHD",
+   "date": {
+    "d": 19,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "TAPE @ 2.50",
+     "cents": 3000
+    }
+   ],
+   "subtotal": 3000,
+   "tax": 180,
+   "total": 3180,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006008166",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FLORISM DE ART",
+   "date": {
+    "d": 14,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "OPEN",
+     "cents": 75000
+    }
+   ],
+   "subtotal": 75000,
+   "tax": 0,
+   "total": 75000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006248253",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51006311764",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006329395",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "B & BEST RESTAURANT",
+   "date": {
+    "d": 10,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "FISHBALL NOODLE",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006387950",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AMANO MALAYSIA SDN BHD",
+   "date": {
+    "d": 30,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PARKING FEE",
+     "cents": 94
+    },
+    {
+     "label": "RATE A",
+     "cents": 6
+    }
+   ],
+   "subtotal": 100,
+   "tax": 0,
+   "total": 100,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006393377",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "kolourpaint"
+  },
+  {
+   "id": "X51006414636",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006414719",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 12,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "ASSORTED PREMIU",
+     "cents": 200
+    },
+    {
+     "label": "INDIVIDUAL SUS",
+     "cents": 240
+    }
+   ],
+   "subtotal": 440,
+   "tax": 0,
+   "total": 440,
+   "cash": 5050,
+   "change": 4610
+  },
+  {
+   "id": "X51006414728",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006466778",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "BAKERY",
+   "date": {
+    "d": 4,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BACON",
+     "cents": 490
+    },
+    {
+     "label": "WALNUT RAISIN",
+     "cents": 860
+    },
+    {
+     "label": "DARK RYE BUN",
+     "cents": 690
+    }
+   ],
+   "subtotal": 2040,
+   "tax": 0,
+   "total": 2040,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006554833",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AA PHARMACY",
+   "date": {
+    "d": 29,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "BOX 100S SUPER SAFE",
+     "cents": 1490
+    },
+    {
+     "label": "S SIZE SUPER SAFE",
+     "cents": 1400
+    }
+   ],
+   "subtotal": 2890,
+   "tax": 0,
+   "total": 2890,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006555125",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Other",
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51006556658",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 15,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1390
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 1687,
+   "tax": 0,
+   "total": 1687,
+   "cash": 3213,
+   "change": 1526
+  },
+  {
+   "id": "X51006556815",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 5,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1491
+    },
+    {
+     "label": "WHOLEHEAL",
+     "cents": 278
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 594
+    }
+   ],
+   "subtotal": 2363,
+   "tax": 0,
+   "total": 2363,
+   "cash": 5415,
+   "change": 3052
+  },
+  {
+   "id": "X51006556821",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 2,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 3195
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 594
+    }
+   ],
+   "subtotal": 3789,
+   "tax": 0,
+   "total": 3789,
+   "cash": 4857,
+   "change": 1068
+  },
+  {
+   "id": "X51006556851",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006557119",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    }
+   ],
+   "subtotal": 639,
+   "tax": 0,
+   "total": 639,
+   "cash": 1479,
+   "change": 840
+  },
+  {
+   "id": "X51006557169",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006557173",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 28,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1065
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 278
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 2234,
+   "tax": 0,
+   "total": 2234,
+   "cash": 3226,
+   "change": 992
+  },
+  {
+   "id": "X51006557194",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 13,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 213
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    }
+   ],
+   "subtotal": 1047,
+   "tax": 0,
+   "total": 1047,
+   "cash": 3977,
+   "change": 2930
+  },
+  {
+   "id": "X51006619709",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006619783",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FOUR QUARTERS SDN BHD",
+   "date": {
+    "d": 6,
+    "m": 7,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "SET LEMON LIME SODA",
+     "cents": 1050
+    },
+    {
+     "label": "SET CHICKEN+MUSHROOM P",
+     "cents": 1250
+    },
+    {
+     "label": "THE MASHACRE + SODA",
+     "cents": 2090
+    }
+   ],
+   "subtotal": 4390,
+   "tax": 0,
+   "total": 4390,
+   "cash": 10000,
+   "change": 5610
+  },
+  {
+   "id": "X51006620161",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SIN THYE & COMPANY",
+   "date": {
+    "d": 28,
+    "m": 2,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "KR600 KING'S SAFETY",
+     "cents": 10377
+    }
+   ],
+   "subtotal": 10377,
+   "tax": 623,
+   "total": 11000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006828199",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PU TIEN SDN BHD",
+   "date": {
+    "d": 12,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "STIR FRIED YAM XS",
+     "cents": 1290
+    },
+    {
+     "label": "LOR MEE XS",
+     "cents": 1390
+    },
+    {
+     "label": "CHRYSANTHEMUM TEA ICED",
+     "cents": 490
+    }
+   ],
+   "subtotal": 3170,
+   "tax": 0,
+   "total": 3170,
+   "cash": 3487,
+   "change": 317
+  },
+  {
+   "id": "X51006828201",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Company",
+    "Other",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006857132",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 9,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "COLD WATER BOTT @5.90",
+     "cents": 2360
+    },
+    {
+     "label": "PLASTICS BAG",
+     "cents": 20
+    }
+   ],
+   "subtotal": 2380,
+   "tax": 0,
+   "total": 2380,
+   "cash": 5080,
+   "change": 2700
+  },
+  {
+   "id": "X51006857660",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006913051",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "THE TOAST F&B SDN BHD",
+   "date": {
+    "d": 11,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "WM TUNA",
+     "cents": 500
+    },
+    {
+     "label": "CANTONESE",
+     "cents": 1000
+    },
+    {
+     "label": "T/A KAMPUNG",
+     "cents": 1040
+    },
+    {
+     "label": "KOPI - HOT",
+     "cents": 560
+    }
+   ],
+   "subtotal": 3100,
+   "tax": 0,
+   "total": 3100,
+   "cash": 5100,
+   "change": 2000
+  },
+  {
+   "id": "X51007135247",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007225417",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "paint"
+  },
+  {
+   "id": "X51007231275",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007339097",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 10,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339110",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 5,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "MAX STAPLE 10-1M",
+     "cents": 200
+    }
+   ],
+   "subtotal": 200,
+   "tax": 0,
+   "total": 200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339114",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 14,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "10ROLL/PKT",
+     "cents": 3600
+    }
+   ],
+   "subtotal": 3600,
+   "tax": 0,
+   "total": 3600,
+   "cash": 5000,
+   "change": 1400
+  },
+  {
+   "id": "X51007339117",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007339121",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 12,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339131",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 18,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 370
+    },
+    {
+     "label": "MARKER - BLACK",
+     "cents": 870
+    }
+   ],
+   "subtotal": 1240,
+   "tax": 0,
+   "total": 1240,
+   "cash": 1500,
+   "change": 260
+  },
+  {
+   "id": "X51007339133",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Company",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007339135",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 6,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339136",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 28,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "10ROLL/PKT",
+     "cents": 220
+    },
+    {
+     "label": "BLUE - 57MMX60MMX12MM",
+     "cents": 870
+    },
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 3600
+    }
+   ],
+   "subtotal": 4690,
+   "tax": 0,
+   "total": 4690,
+   "cash": 10000,
+   "change": 5310
+  },
+  {
+   "id": "X51007339139",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 21,
+    "m": 3,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "POM POM M-2314",
+     "cents": 1000
+    }
+   ],
+   "subtotal": 1000,
+   "tax": 0,
+   "total": 1000,
+   "cash": 2000,
+   "change": 1000
+  },
+  {
+   "id": "X51007339157",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 19,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SIZE",
+     "cents": 500
+    }
+   ],
+   "subtotal": 500,
+   "tax": 0,
+   "total": 500,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339650",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 13,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PHILIPS 18W/E27/827",
+     "cents": 2400
+    }
+   ],
+   "subtotal": 2400,
+   "tax": 0,
+   "total": 2400,
+   "cash": 10000,
+   "change": 7600
+  },
+  {
+   "id": "X51007339651",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 29,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "UMS 13A SWITCH SOCKET",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": 5000,
+   "change": 4300
+  },
+  {
+   "id": "X51007419197",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007579725",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "kolourpaint"
+  },
+  {
+   "id": "X51007846283",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 3,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "E-1150 POWERFUL",
+     "cents": 1273
+    },
+    {
+     "label": "PAPAYA",
+     "cents": 800
+    },
+    {
+     "label": "US RED GLOBE",
+     "cents": 1485
+    },
+    {
+     "label": "CAVANDISH BANAN",
+     "cents": 575
+    },
+    {
+     "label": "GUAVA KING",
+     "cents": 1122
+    }
+   ],
+   "subtotal": 5255,
+   "tax": 0,
+   "total": 5255,
+   "cash": 20000,
+   "change": 14745
+  },
+  {
+   "id": "X51008099049",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PAPPARICH BMC",
+   "date": {
+    "d": 15,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "D19 CHAM I E",
+     "cents": 2000
+    }
+   ],
+   "subtotal": 2000,
+   "tax": 0,
+   "total": 2000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008099100",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PAPPARICH BMC",
+   "date": {
+    "d": 29,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "D31 MOCHA I E",
+     "cents": 5690
+    }
+   ],
+   "subtotal": 5690,
+   "tax": 0,
+   "total": 5690,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008114283",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Other"
+   ],
+   "edits": [],
+   "software": "gimp"
+  },
+  {
+   "id": "X51008142032",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51008142060",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 26,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SILING PRIMP 1X9 B",
+     "cents": 12190
+    }
+   ],
+   "subtotal": 12190,
+   "tax": 0,
+   "total": 12190,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008142061",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 3,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BESI R 5.5 CQ",
+     "cents": 3392
+    },
+    {
+     "label": "BESI Y 10 CQ",
+     "cents": 14416
+    }
+   ],
+   "subtotal": 17808,
+   "tax": 0,
+   "total": 17808,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008142062",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 2,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BATU SIMEN",
+     "cents": 29256
+    },
+    {
+     "label": "PASIR HALUS D",
+     "cents": 6890
+    }
+   ],
+   "subtotal": 36146,
+   "tax": 0,
+   "total": 36146,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008142065",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 23,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "PASIR HALUS D",
+     "cents": 6890
+    },
+    {
+     "label": "SIMEN",
+     "cents": 8745
+    },
+    {
+     "label": "KAPUR AIR A1",
+     "cents": 636
+    }
+   ],
+   "subtotal": 16271,
+   "tax": 0,
+   "total": 16271,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008164510",
+   "split": "val",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "OCEAN LC PACKAGING ENTERPRISE",
+   "date": {
+    "d": 27,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "OTHERS",
+     "cents": 15200
+    }
+   ],
+   "subtotal": 15200,
+   "tax": 0,
+   "total": 15200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51009008095",
+   "split": "val",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X00016469669",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "ABC HO TRADING",
+   "date": {
+    "d": 9,
+    "m": 1,
+    "y": 2019
+   },
+   "items": [
+    {
+     "label": "PLASTIC",
+     "cents": 3100
+    }
+   ],
+   "subtotal": 3100,
+   "tax": 0,
+   "total": 3100,
+   "cash": 10100,
+   "change": 7000
+  },
+  {
+   "id": "X51005230616",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005337872",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYL ROASTED DELIGHTS SDN. BHD.",
+   "date": {
+    "d": 6,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "T02 BRAISED PORK",
+     "cents": 1400
+    },
+    {
+     "label": "V02 SOUR & SPICY",
+     "cents": 1200
+    },
+    {
+     "label": "SMALL",
+     "cents": 1200
+    },
+    {
+     "label": "B03 JASMINE GREEN",
+     "cents": 460
+    },
+    {
+     "label": "R05 ROAST PORK +",
+     "cents": 1190
+    }
+   ],
+   "subtotal": 5450,
+   "tax": 0,
+   "total": 5450,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361883",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 18,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "JIANYU STELL RULER",
+     "cents": 330
+    },
+    {
+     "label": "LAMINATE FILM",
+     "cents": 130
+    }
+   ],
+   "subtotal": 460,
+   "tax": 0,
+   "total": 460,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005361898",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "TEO HENG STATIONERY & BOOKS",
+   "date": {
+    "d": 15,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "CBE BADGE CLIP 100PCS",
+     "cents": 2400
+    },
+    {
+     "label": "NISO A4 LAMINATING",
+     "cents": 2800
+    }
+   ],
+   "subtotal": 5200,
+   "tax": 0,
+   "total": 5200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005433533",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "PERNIAGAAN ZHENG HUI",
+   "date": {
+    "d": 9,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SR CS 2 750 PAINT",
+     "cents": 350
+    },
+    {
+     "label": "SR 10 WELDING GLASS",
+     "cents": 30
+    },
+    {
+     "label": "SR DIAMOND COTTON",
+     "cents": 300
+    },
+    {
+     "label": "SR WELDING GLASS",
+     "cents": 1200
+    },
+    {
+     "label": "SR S/STEEL DUST PANL",
+     "cents": 31350
+    }
+   ],
+   "subtotal": 33230,
+   "tax": 0,
+   "total": 33230,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005433556",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005442361",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005447839",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "RESTAURANT JIAWEI",
+   "date": {
+    "d": 9,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "F. HONG KONG SAUTEED S",
+     "cents": 6520
+    }
+   ],
+   "subtotal": 6520,
+   "tax": 0,
+   "total": 6520,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005447842",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PASARAYA BORONG PINTAR SDN BHD",
+   "date": {
+    "d": 14,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GB CR-CORN",
+     "cents": 90
+    }
+   ],
+   "subtotal": 90,
+   "tax": 0,
+   "total": 90,
+   "cash": 500,
+   "change": 410
+  },
+  {
+   "id": "X51005447851",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51005447853",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005568829",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "THAI DELICIOUS RESTAURANT",
+   "date": {
+    "d": 2,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PORK LEG SMALL",
+     "cents": 2800
+    },
+    {
+     "label": "SALTED EGG",
+     "cents": 2800
+    },
+    {
+     "label": "KAILAN",
+     "cents": 1500
+    },
+    {
+     "label": "SQUID",
+     "cents": 1500
+    },
+    {
+     "label": "KERABUTOFU",
+     "cents": 180
+    },
+    {
+     "label": "WATER",
+     "cents": 250
+    },
+    {
+     "label": "THAI",
+     "cents": 250
+    }
+   ],
+   "subtotal": 9280,
+   "tax": 0,
+   "total": 9280,
+   "cash": 10000,
+   "change": 720
+  },
+  {
+   "id": "X51005568866",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005577191",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FY EAGLE ENTERPRISE",
+   "date": {
+    "d": 7,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR 500ML PAINT",
+     "cents": 1000
+    }
+   ],
+   "subtotal": 1000,
+   "tax": 0,
+   "total": 1000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005577192",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "FY EAGLE ENTERPRISE",
+   "date": {
+    "d": 4,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR TAPE OPP 48MMX80Y",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005605286",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 9,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "STERILE FILTRAT",
+     "cents": 590
+    }
+   ],
+   "subtotal": 590,
+   "tax": 0,
+   "total": 590,
+   "cash": 1000,
+   "change": 410
+  },
+  {
+   "id": "X51005605295",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005621482",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PREMIO STATIONERY SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "ENERGIZER",
+     "cents": 1340
+    }
+   ],
+   "subtotal": 1340,
+   "tax": 0,
+   "total": 1340,
+   "cash": 2000,
+   "change": 660
+  },
+  {
+   "id": "X51005676541",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005676544",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 2,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GLOVE 1200 PER PAIR",
+     "cents": 212
+    }
+   ],
+   "subtotal": 212,
+   "tax": 0,
+   "total": 212,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005676545",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SYARIKAT PERNIAGAAN GIN KEE",
+   "date": {
+    "d": 13,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "GLOVE 1200 PER PAIR",
+     "cents": 636
+    }
+   ],
+   "subtotal": 636,
+   "tax": 0,
+   "total": 636,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005676546",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005685355",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "RESTORAN IBRAHIM MAJU SB",
+   "date": {
+    "d": 19,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MAKANAN",
+     "cents": 230
+    },
+    {
+     "label": "MAKANAN",
+     "cents": 140
+    },
+    {
+     "label": "MAKANAN",
+     "cents": 160
+    }
+   ],
+   "subtotal": 530,
+   "tax": 0,
+   "total": 530,
+   "cash": 1000,
+   "change": 470
+  },
+  {
+   "id": "X51005705727",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI BUKU NEW ACHEIVERS",
+   "date": {
+    "d": 28,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "SR CRE ASTAR",
+     "cents": 4000
+    }
+   ],
+   "subtotal": 4000,
+   "tax": 0,
+   "total": 4000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005705729",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51005711402",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005724554",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 28,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BESI Y 12 CQ",
+     "cents": 10176
+    }
+   ],
+   "subtotal": 10176,
+   "tax": 0,
+   "total": 10176,
+   "cash": 15000,
+   "change": 4824
+  },
+  {
+   "id": "X51005724627",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": true,
+   "handwrittenAnnotation": true,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 31,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SIMEN",
+     "cents": 17490
+    }
+   ],
+   "subtotal": 17490,
+   "tax": 0,
+   "total": 17490,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005745213",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "HARDWARE SUPPLY",
+   "date": {
+    "d": 1,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "Z VVHITE SPRAY",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51005757243",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51005757349",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006008089",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "POPULAR BOOK",
+   "date": {
+    "d": 27,
+    "m": 2,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NASI'APR16/SEASHORE",
+     "cents": 500
+    }
+   ],
+   "subtotal": 500,
+   "tax": 0,
+   "total": 500,
+   "cash": 1000,
+   "change": 500
+  },
+  {
+   "id": "X51006008105",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AEON CO. BHD",
+   "date": {
+    "d": 21,
+    "m": 3,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "DECORATIVE WOOD",
+     "cents": 590
+    },
+    {
+     "label": "APRON-93 @5.90",
+     "cents": 5900
+    },
+    {
+     "label": "PLASTICS BAG",
+     "cents": 20
+    }
+   ],
+   "subtotal": 6510,
+   "tax": 0,
+   "total": 6510,
+   "cash": 7010,
+   "change": 500
+  },
+  {
+   "id": "X51006008206",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006328919",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "B & BEST RESTAURANT",
+   "date": {
+    "d": 10,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "FISHBALL NOODLE",
+     "cents": 700
+    }
+   ],
+   "subtotal": 700,
+   "tax": 0,
+   "total": 700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006329183",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006335552",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "YONG SOON FATT S/B",
+   "date": {
+    "d": 6,
+    "m": 2,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "LIMA GAJAH TEPUNG",
+     "cents": 2680
+    },
+    {
+     "label": "ALISHAN YOUNG CORN",
+     "cents": 5200
+    },
+    {
+     "label": "NEW SUN BUTTON",
+     "cents": 29730
+    },
+    {
+     "label": "DAIRY CHAMP EVAP 390GM",
+     "cents": 11390
+    },
+    {
+     "label": "LIFE SOS CILI 340GM",
+     "cents": 6360
+    },
+    {
+     "label": "RAMBUTAN BERAS SST 5%",
+     "cents": 6360
+    },
+    {
+     "label": "MAGGI SOS TOMATO 325GM",
+     "cents": 6220
+    },
+    {
+     "label": "MAGGI SOS TOMATO 475GM",
+     "cents": 3900
+    },
+    {
+     "label": "LIFE SOS CILI 500GM",
+     "cents": 3900
+    },
+    {
+     "label": "ZRL 0 %",
+     "cents": 130
+    }
+   ],
+   "subtotal": 75870,
+   "tax": 0,
+   "total": 75870,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006388044",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006401977",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint3d"
+  },
+  {
+   "id": "X51006414599",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LAVENDER CONFECTIONERY & BAKERY S/B",
+   "date": {
+    "d": 14,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "EUROPEAN WALNUT",
+     "cents": 650
+    },
+    {
+     "label": "ORANGE PEEL CHOCOLATE",
+     "cents": 580
+    }
+   ],
+   "subtotal": 1230,
+   "tax": 0,
+   "total": 1230,
+   "cash": 2000,
+   "change": 770
+  },
+  {
+   "id": "X51006414712",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "DOMINO'S PIZZA",
+   "date": {
+    "d": 28,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "LVDR-RG-1",
+     "cents": 5700
+    }
+   ],
+   "subtotal": 5700,
+   "tax": 0,
+   "total": 5700,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006414715",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006502531",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MAXINCOME RESOURCES SDN BHD",
+   "date": {
+    "d": 16,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "MARLBOROMEGAICEBLSTBOX",
+     "cents": 1700
+    },
+    {
+     "label": "ALLADDIN SILK LOGO",
+     "cents": 180
+    }
+   ],
+   "subtotal": 1880,
+   "tax": 0,
+   "total": 1880,
+   "cash": 5000,
+   "change": 3120
+  },
+  {
+   "id": "X51006555784",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 30,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1065
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1390
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1485
+    }
+   ],
+   "subtotal": 3940,
+   "tax": 0,
+   "total": 3940,
+   "cash": 5314,
+   "change": 1374
+  },
+  {
+   "id": "X51006555818",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 24,
+    "m": 7,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    }
+   ],
+   "subtotal": 1260,
+   "tax": 0,
+   "total": 1260,
+   "cash": 2710,
+   "change": 1450
+  },
+  {
+   "id": "X51006556591",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 25,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 2364,
+   "tax": 0,
+   "total": 2364,
+   "cash": 3636,
+   "change": 1272
+  },
+  {
+   "id": "X51006556603",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006556604",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 24,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 852
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 891
+    }
+   ],
+   "subtotal": 2299,
+   "tax": 0,
+   "total": 2299,
+   "cash": 3978,
+   "change": 1679
+  },
+  {
+   "id": "X51006556610",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PINGHWAI TRADING SDN BHD",
+   "date": {
+    "d": 22,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "UDANG KERING",
+     "cents": 32000
+    },
+    {
+     "label": "FISH MAW SWIMMING",
+     "cents": 7300
+    }
+   ],
+   "subtotal": 39300,
+   "tax": 0,
+   "total": 39300,
+   "cash": 40000,
+   "change": 700
+  },
+  {
+   "id": "X51006556648",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 852
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1112
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 3152,
+   "tax": 0,
+   "total": 3152,
+   "cash": 5514,
+   "change": 2362
+  },
+  {
+   "id": "X51006556650",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 19,
+    "m": 8,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1485
+    }
+   ],
+   "subtotal": 2745,
+   "tax": 0,
+   "total": 2745,
+   "cash": 5060,
+   "change": 2315
+  },
+  {
+   "id": "X51006556726",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006556806",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 23,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1065
+    }
+   ],
+   "subtotal": 1065,
+   "tax": 0,
+   "total": 1065,
+   "cash": 1447,
+   "change": 382
+  },
+  {
+   "id": "X51006556808",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 22,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 426
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 278
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 1892,
+   "tax": 0,
+   "total": 1892,
+   "cash": 7926,
+   "change": 6034
+  },
+  {
+   "id": "X51006556810",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 20,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1065
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1390
+    }
+   ],
+   "subtotal": 2455,
+   "tax": 0,
+   "total": 2455,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006556812",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 14,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 1770,
+   "tax": 0,
+   "total": 1770,
+   "cash": 2584,
+   "change": 814
+  },
+  {
+   "id": "X51006556827",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 26,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1278
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    }
+   ],
+   "subtotal": 1834,
+   "tax": 0,
+   "total": 1834,
+   "cash": 5396,
+   "change": 3562
+  },
+  {
+   "id": "X51006556828",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 25,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 556
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 2383,
+   "tax": 0,
+   "total": 2383,
+   "cash": 3655,
+   "change": 1272
+  },
+  {
+   "id": "X51006556829",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 24,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1065
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 1390
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1782
+    }
+   ],
+   "subtotal": 4237,
+   "tax": 0,
+   "total": 4237,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006556830",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "PINGHWAI TRADING SDN BHD",
+   "date": {
+    "d": 23,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "UDANG KERING",
+     "cents": 100750
+    }
+   ],
+   "subtotal": 100750,
+   "tax": 0,
+   "total": 100750,
+   "cash": 110000,
+   "change": 9250
+  },
+  {
+   "id": "X51006556840",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 17,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C WHITE",
+     "cents": 1491
+    },
+    {
+     "label": "WHOLEMEAI",
+     "cents": 1390
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 297
+    }
+   ],
+   "subtotal": 3178,
+   "tax": 0,
+   "total": 3178,
+   "cash": 4018,
+   "change": 840
+  },
+  {
+   "id": "X51006556865",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006557117",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006557184",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 19,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 1278
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 2970
+    }
+   ],
+   "subtotal": 5082,
+   "tax": 0,
+   "total": 5082,
+   "cash": 6863,
+   "change": 1781
+  },
+  {
+   "id": "X51006557188",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "GARDENIA BAKERIES SDN BHD",
+   "date": {
+    "d": 15,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "O.C. WHITE",
+     "cents": 639
+    },
+    {
+     "label": "WHOLEMEAL",
+     "cents": 834
+    },
+    {
+     "label": "O.C JUMBO",
+     "cents": 1188
+    }
+   ],
+   "subtotal": 2661,
+   "tax": 0,
+   "total": 2661,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006557195",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006619345",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "THE STORE SDN. BHD.",
+   "date": {
+    "d": 6,
+    "m": 2,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "PLASTICWARE-NORMAL MCH",
+     "cents": 980
+    }
+   ],
+   "subtotal": 980,
+   "tax": 0,
+   "total": 980,
+   "cash": 1000,
+   "change": 20
+  },
+  {
+   "id": "X51006619780",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "YAM FRESH",
+   "date": {
+    "d": 31,
+    "m": 7,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "DINE IN",
+     "cents": 790
+    }
+   ],
+   "subtotal": 790,
+   "tax": 0,
+   "total": 790,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006619784",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SECURITY & OA TRADING",
+   "date": {
+    "d": 7,
+    "m": 6,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "WRITER @ 399.00",
+     "cents": 39900
+    }
+   ],
+   "subtotal": 39900,
+   "tax": 0,
+   "total": 39900,
+   "cash": 40000,
+   "change": 100
+  },
+  {
+   "id": "X51006619869",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "MONSIEUR SDN. BHD.",
+   "date": {
+    "d": 12,
+    "m": 6,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "HH MILTON NYLON",
+     "cents": 2320
+    }
+   ],
+   "subtotal": 2320,
+   "tax": 0,
+   "total": 2320,
+   "cash": 5020,
+   "change": 2700
+  },
+  {
+   "id": "X51006620182",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51006620191",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "BEST DENKI MALAYSIA",
+   "date": {
+    "d": 1,
+    "m": 5,
+    "y": 2016
+   },
+   "items": [
+    {
+     "label": "COMPUTER ACCESSORIES",
+     "cents": 8900
+    }
+   ],
+   "subtotal": 8900,
+   "tax": 0,
+   "total": 8900,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51006828200",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "YHM MID VALLEY",
+   "date": {
+    "d": 15,
+    "m": 12,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "KARAAGE",
+     "cents": 380
+    },
+    {
+     "label": "OTM BEEF BUKKAKE L",
+     "cents": 1780
+    }
+   ],
+   "subtotal": 2160,
+   "tax": 0,
+   "total": 2160,
+   "cash": 2200,
+   "change": 40
+  },
+  {
+   "id": "X51006913023",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51006913074",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "DONINO'S PIZZA",
+   "date": {
+    "d": 8,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "WTUE1A-I",
+     "cents": 1560
+    }
+   ],
+   "subtotal": 1560,
+   "tax": 0,
+   "total": 1560,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007103597",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "GOLDEN KEY MAKER",
+   "date": {
+    "d": 11,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "NORMAL KEY LONG",
+     "cents": 1000
+    }
+   ],
+   "subtotal": 1000,
+   "tax": 0,
+   "total": 1000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007103639",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007103688",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51007231361",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007231370",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "THE MARCO POLO KITCH",
+   "date": {
+    "d": 6,
+    "m": 5,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "RUBY",
+     "cents": 1299
+    }
+   ],
+   "subtotal": 1299,
+   "tax": 0,
+   "total": 1299,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339098",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 18,
+    "m": 4,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339107",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007339116",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 28,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "LS-88HI III BLACK",
+     "cents": 2190
+    }
+   ],
+   "subtotal": 2190,
+   "tax": 0,
+   "total": 2190,
+   "cash": 4000,
+   "change": 1810
+  },
+  {
+   "id": "X51007339118",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 7,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "MAX STAPLE 10-1M",
+     "cents": 200
+    }
+   ],
+   "subtotal": 200,
+   "tax": 0,
+   "total": 200,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007339125",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 24,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339127",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 24,
+    "m": 10,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "PACK OF 25'S",
+     "cents": 300
+    }
+   ],
+   "subtotal": 300,
+   "tax": 0,
+   "total": 300,
+   "cash": 500,
+   "change": 200
+  },
+  {
+   "id": "X51007339132",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 6,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "RESTAURANT ORDER CHIT",
+     "cents": 870
+    }
+   ],
+   "subtotal": 870,
+   "tax": 0,
+   "total": 870,
+   "cash": 1000,
+   "change": 130
+  },
+  {
+   "id": "X51007339161",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 29,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "CASCTUS NUMBERING",
+     "cents": 230
+    }
+   ],
+   "subtotal": 230,
+   "tax": 0,
+   "total": 230,
+   "cash": 540,
+   "change": 310
+  },
+  {
+   "id": "X51007339165",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "SANYU STATIONERY SHOP",
+   "date": {
+    "d": 29,
+    "m": 11,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "WIRE O 3 1 DOUBLE",
+     "cents": 2400
+    },
+    {
+     "label": "PVC- RIGID SHEET",
+     "cents": 960
+    }
+   ],
+   "subtotal": 3360,
+   "tax": 0,
+   "total": 3360,
+   "cash": 5000,
+   "change": 1640
+  },
+  {
+   "id": "X51007339638",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "AIK HUAT HARDWARE",
+   "date": {
+    "d": 22,
+    "m": 9,
+    "y": 2017
+   },
+   "items": [
+    {
+     "label": "MILUX M268 GAS",
+     "cents": 2800
+    }
+   ],
+   "subtotal": 2800,
+   "tax": 0,
+   "total": 2800,
+   "cash": 4000,
+   "change": 1200
+  },
+  {
+   "id": "X51007579714",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata"
+   ],
+   "edits": [
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51007843145",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "ESJAY FUEL ENTERPRISE",
+   "date": {
+    "d": 30,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "INF RON95",
+     "cents": 5000
+    }
+   ],
+   "subtotal": 5000,
+   "tax": 0,
+   "total": 5000,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51007846326",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "LEMON TREE RESTAURANT",
+   "date": {
+    "d": 6,
+    "m": 1,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "X 205 - MEE MAMAK",
+     "cents": 980
+    },
+    {
+     "label": "X X1 - SKY JUICE @0.50",
+     "cents": 50
+    }
+   ],
+   "subtotal": 1030,
+   "tax": 0,
+   "total": 1030,
+   "cash": 1100,
+   "change": 70
+  },
+  {
+   "id": "X51007846357",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51007846403",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "ROYALTEA",
+   "date": {
+    "d": 2,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "COLD",
+     "cents": 1310
+    }
+   ],
+   "subtotal": 1310,
+   "tax": 0,
+   "total": 1310,
+   "cash": 1510,
+   "change": 200
+  },
+  {
+   "id": "X51007846410",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": true,
+   "vendor": "IDEAL MENU GROUP SDN BHD",
+   "date": {
+    "d": 10,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "A1 LO BAK RICE - SET",
+     "cents": 1200
+    }
+   ],
+   "subtotal": 1200,
+   "tax": 0,
+   "total": 1200,
+   "cash": 2000,
+   "change": 800
+  },
+  {
+   "id": "X51008099081",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008123447",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Metadata",
+    "Product",
+    "Total/payment"
+   ],
+   "edits": [
+    {
+     "type": "consistent-edit"
+    },
+    {
+     "type": "date-edit"
+    }
+   ],
+   "software": "aperçu"
+  },
+  {
+   "id": "X51008123451",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Product"
+   ],
+   "edits": [
+    {
+     "type": "amount-edit"
+    }
+   ],
+   "software": "gimp"
+  },
+  {
+   "id": "X51008142038",
+   "split": "test",
+   "forged": true,
+   "entities": [
+    "Company"
+   ],
+   "edits": [
+    {
+     "type": "vendor-edit"
+    }
+   ],
+   "software": "paint"
+  },
+  {
+   "id": "X51008142058",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 20,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SIMEN",
+     "cents": 8745
+    }
+   ],
+   "subtotal": 8745,
+   "tax": 0,
+   "total": 8745,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008142059",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KEDAI PAPAN YEW CHUAN",
+   "date": {
+    "d": 17,
+    "m": 4,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "SIMEN",
+     "cents": 17490
+    },
+    {
+     "label": "KAPUR AIR A1",
+     "cents": 1590
+    }
+   ],
+   "subtotal": 19080,
+   "tax": 0,
+   "total": 19080,
+   "cash": null,
+   "change": null
+  },
+  {
+   "id": "X51008145505",
+   "split": "test",
+   "forged": false,
+   "digitalAnnotation": false,
+   "handwrittenAnnotation": false,
+   "vendor": "KT WONG TRADING",
+   "date": {
+    "d": 9,
+    "m": 6,
+    "y": 2018
+   },
+   "items": [
+    {
+     "label": "BERAS ASAS 10KG",
+     "cents": 37350
+    },
+    {
+     "label": "SUN SOS TIRAM 6KG",
+     "cents": 6380
+    },
+    {
+     "label": "COKE 24 X 325ML",
+     "cents": 5200
+    }
+   ],
+   "subtotal": 48930,
+   "tax": 0,
+   "total": 48930,
+   "cash": null,
+   "change": null
+  }
+ ]
+}

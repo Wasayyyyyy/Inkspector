@@ -18,15 +18,16 @@ export class DocRun {
    * @param {number} docId
    * @param {object} agents from createAgents()
    * @param {object|null} doc optional pre-built document (phase 1 then skips generation)
+   * @param {'calibration'|'test'} pool receipt templates to draw from (train+val vs test split)
    */
-  constructor(params, rng, docId, agents, doc = null) {
+  constructor(params, rng, docId, agents, doc = null, pool = 'test') {
     this.params = params;
     this.rng = rng;
     this.agents = agents;
     this.phase = 0;
     this.ticks = 0;
     this.presetDoc = doc;
-    this.ctx = { doc: null, params, rng: rng.fork('agents'), evidence: new EvidenceStore(), tick: 0, docId };
+    this.ctx = { doc: null, params, rng: rng.fork('agents'), evidence: new EvidenceStore(), tick: 0, docId, pool };
     this.adjudication = null;
     this.systemScores = null;
   }
@@ -183,7 +184,8 @@ class Model {
 
   /**
    * Calibrates every system's threshold to targetRecall on a separate validation batch
-   * (RNG fork "validation"), and sets params.tReview from inkspection. Does not touch history.
+   * (RNG fork "validation", receipts from the dataset's train + val templates), and sets
+   * params.tReview from inkspection. Does not touch history.
    */
   calibrate() {
     const valRng = this.rng.fork('validation');
@@ -191,7 +193,7 @@ class Model {
     const scores = Object.fromEntries(SYSTEMS.map((s) => [s, []]));
     const labels = [];
     for (let i = 0; i < this.params.validationDocs; i++) {
-      const run = new DocRun(this.params, valRng.fork(`doc-${i}`), i, agents).runToEnd();
+      const run = new DocRun(this.params, valRng.fork(`doc-${i}`), i, agents, null, 'calibration').runToEnd();
       labels.push(run.doc.forged);
       for (const s of SYSTEMS) scores[s].push(run.systemScores[s].docScore);
     }

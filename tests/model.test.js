@@ -1,3 +1,4 @@
+import '../scripts/load-receipts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createModel } from '../src/sim/model.js';

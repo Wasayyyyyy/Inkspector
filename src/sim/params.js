@@ -5,9 +5,9 @@ export const DEFAULT_PARAMS = Object.freeze({
   seed: 42,
   nDocuments: 200,
   validationDocs: 150,
-  forgeryRate: 0.3,
+  forgeryRate: 0.165, // share of forged receipts in Find it again! (163 of 988)
   nEdits: 1,
-  consistentEditRate: 0.3,
+  consistentEditRate: 0.37, // Find it again! train+val: 27 of 73 amount edits changed linked totals too
   pixelTraceStrength: 0.7,
   typoTraceStrength: 0.6,
   artifactRate: 0.1,
@@ -36,7 +36,7 @@ export const PARAM_META = Object.freeze([
   { key: 'nDocuments', label: 'Documents per run', min: 50, max: 1000, step: 10, group: 'Run', help: 'Documents in the test batch of a benchmark run.' },
   { key: 'validationDocs', label: 'Validation documents', min: 50, max: 500, step: 10, group: 'Run', help: 'Separate batch used only to calibrate thresholds.' },
 
-  { key: 'forgeryRate', label: 'Forgery rate', min: 0, max: 0.5, step: 0.01, group: 'Forgery', help: 'Share of documents that are forged.' },
+  { key: 'forgeryRate', label: 'Forgery rate', min: 0, max: 0.5, step: 0.005, group: 'Forgery', help: 'Share of documents that are forged.' },
   { key: 'nEdits', label: 'Edits per forgery', min: 1, max: 3, step: 1, group: 'Forgery', help: 'Edit operations applied to each forged document.' },
   { key: 'consistentEditRate', label: 'Consistent-edit rate', min: 0, max: 1, step: 0.05, group: 'Forgery', help: 'Chance the forger keeps the arithmetic valid.' },
   { key: 'pixelTraceStrength', label: 'Pixel trace strength', min: 0, max: 1, step: 0.05, group: 'Forgery', help: 'Forensic pixel trace left by an edit (0 = none, e.g. after re-scan).' },

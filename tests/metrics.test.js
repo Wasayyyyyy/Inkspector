@@ -1,3 +1,4 @@
+import '../scripts/load-receipts.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { confusion, prf, prAuc, rocAuc, ece, thresholdForRecall, meanCI } from '../src/sim/metrics.js';

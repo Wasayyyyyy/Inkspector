@@ -48,7 +48,7 @@
     <section class="row" id="answer" aria-labelledby="ans-h">
       <div class="row-key"><span class="row-num">ANSWER</span><h2 id="ans-h">The short answer</h2></div>
       <div class="row-body">
-        <p class="big-stat"><b>~2×</b><span>better than any single detector at ranking fake receipts, in this model.</span></p>
+        <p class="big-stat"><b>~2.6×</b><span>better than any single detector at ranking fake receipts, in this model, on real receipt contents.</span></p>
         <div class="wins">
           <div class="yes">
             <h3><i>✓</i>Agreement wins when…</h3>
@@ -62,15 +62,16 @@
             <ul>
               <li>only one kind of clue can see the edit, like a changed shop name</li>
               <li>many agents drop out, so fewer clues meet on a word</li>
+              <li>one edit changes many words on a short receipt, so the receipt itself looks odd</li>
             </ul>
           </div>
         </div>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
-            <p>Under these conditions Inkspection ranks forgeries about twice as well as any single detector (PR-AUC 0.90 vs ≤ 0.40). It loses less when a single modality is degraded: no pixel trace (E1), a consistent forger (E2), or noisy OCR (E3).</p>
-            <p>Corroboration gives no advantage on vendor edits or valid date edits without a typography hit. To corroboration these look like an artifact. At a strict 95 % recall target they set the threshold and the review workload stays high (65 %). At a 90 % target it falls to 42 %, at 80 % to 27 %.</p>
-            <p>The advantage also shrinks when agents fail (E6). Overall: corroboration is the better detector when edits are multi-modal and false alarms are single-modal. It is not a substitute for a modality that is the only one able to see a given kind of edit. (RESULTS.md §9)</p>
+            <p>On real receipt contents and the real mix of forgery types (<i>Find it again!</i>; the clues stay simulated), Inkspection ranks forgeries about 2.6 times as well as any single detector (PR-AUC 0.83 vs ≤ 0.32). It keeps a clear lead when a single modality is degraded: no pixel trace (E1), noisy OCR (E3), a consistent forger (E2).</p>
+            <p>Corroboration gives no advantage on vendor edits or valid date edits without a typography hit. To corroboration these look like an artifact. Date edits are a third of real forgeries, so at a strict 95 % recall target they set the threshold and the review workload stays at 47 %. At a 90 % target it falls to 32 %, at 80 % to 16 %.</p>
+            <p>The advantage also shrinks when agents fail (E6), and when an edit is spread over a large share of a short receipt (E2). Overall: corroboration is the better detector when edits are multi-modal and false alarms are single-modal. It is not a substitute for a modality that is the only one able to see a given kind of edit. (RESULTS.md §9)</p>
           </div>
         </details>
       </div>
@@ -82,19 +83,19 @@
         <p class="takeaway">With no pixel clues at all, it still ranks fakes <em>about twice as well</em> as the best rival.</p>
         <p class="plain">Re-scanning a receipt can wipe out pixel clues. Vision-only drops to guessing. Inkspection still has the font and the maths.</p>
         <figure class="chart-box"><canvas data-exp="E1" role="img" aria-label="E1 chart: ranking quality against pixel-trace strength for five detectors"></canvas></figure>
-        <p class="catch"><b>The catch:</b> with no pixel trace it sends most receipts (83 %) to a human to hit its 95 % catch target.</p>
+        <p class="catch"><b>The catch:</b> with no pixel trace it sends most receipts (80 %) to a human to hit its 95 % catch target.</p>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
             <table class="tbl">
               <thead><tr><th class="num">strength</th><th class="num">Inkspection F1</th><th class="num">Inkspection PR-AUC</th><th class="num">workload</th><th class="num">Vision-only PR-AUC</th><th class="num">best baseline PR-AUC</th></tr></thead>
               <tbody>
-                <tr><td class="num">0.0</td><td class="num">0.496 ± 0.026</td><td class="num">0.718 ± 0.026</td><td class="num">0.825 ± 0.039</td><td class="num">0.303 ± 0.018</td><td class="num">0.378 (naive fusion)</td></tr>
-                <tr><td class="num">0.5</td><td class="num">0.548 ± 0.039</td><td class="num">0.855 ± 0.015</td><td class="num">0.729 ± 0.060</td><td class="num">0.303 ± 0.017</td><td class="num">0.383 (naive fusion)</td></tr>
-                <tr><td class="num">1.0</td><td class="num">0.684 ± 0.046</td><td class="num">0.923 ± 0.013</td><td class="num">0.525 ± 0.068</td><td class="num">0.386 ± 0.019</td><td class="num">0.452 (naive fusion)</td></tr>
+                <tr><td class="num">0.0</td><td class="num">0.325 ± 0.051</td><td class="num">0.579 ± 0.066</td><td class="num">0.795 ± 0.081</td><td class="num">0.176 ± 0.030</td><td class="num">0.273 (naive fusion)</td></tr>
+                <tr><td class="num">0.5</td><td class="num">0.439 ± 0.069</td><td class="num">0.766 ± 0.046</td><td class="num">0.534 ± 0.129</td><td class="num">0.183 ± 0.027</td><td class="num">0.292 (naive fusion)</td></tr>
+                <tr><td class="num">1.0</td><td class="num">0.590 ± 0.106</td><td class="num">0.877 ± 0.030</td><td class="num">0.394 ± 0.137</td><td class="num">0.244 ± 0.041</td><td class="num">0.355 (naive fusion)</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: confirmed, with a caveat.</b> At strength 0 Inkspection's F1 (0.50) is only slightly above the no-skill 0.46. An amount edit is still seen by typography and by the rules on the same word, which earns the corroboration bonus. What gets lost are edits only pixels can see (vendor edits, valid date edits without a typography hit). Vision-only is weak even at strength 1 (PR-AUC 0.39): that is the artifact effect, not a lack of pixel signal.</p>
+            <p><b>Verdict: confirmed, with a caveat.</b> With no pixel trace Inkspection keeps a PR-AUC of 0.58, about twice the best baseline (0.27), but its F1 (0.33) is only slightly above the no-skill 0.28. An amount edit is still seen by typography and by the rules on the same word, which earns the corroboration bonus. What gets lost are edits only pixels can see (vendor edits, valid date edits without a typography hit). Date edits are 35 % of real forgeries, so this costs more than on synthetic receipts. Vision-only is weak even at strength 1 (PR-AUC 0.24): that is the artifact effect, not a lack of pixel signal.</p>
           </div>
         </details>
       </div>
@@ -103,21 +104,22 @@
     <section class="row" id="e2" aria-labelledby="e2-h">
       <div class="row-key"><span class="row-num">E2</span><h2 id="e2-h">The careful forger</h2></div>
       <div class="row-body">
-        <p class="takeaway">When the forger fixes the maths too, rules-only falls to guessing. <em>Inkspection doesn't move.</em></p>
-        <p class="plain">A careful forger updates the subtotal, tax and total so everything adds up. But every changed number still leaves pixel and font clues, so there's more to catch, not less.</p>
+        <p class="takeaway">When the forger fixes the maths too, rules-only falls to guessing. <em>Inkspection slips, but stays far ahead.</em></p>
+        <p class="plain">A careful forger updates the subtotal, tax and total so everything adds up. Every changed number still leaves pixel and font clues. But real receipts are short: when a third of the words are changed, the receipt's own "normal" shifts towards them, and each one stands out less.</p>
+        <p class="catch"><b>New with real receipts:</b> on the longer made-up receipts Inkspection didn't move here. On real ones it loses about a tenth of its ranking quality.</p>
         <figure class="chart-box"><canvas data-exp="E2" role="img" aria-label="E2 chart: ranking quality against the share of consistent forgers for five detectors"></canvas></figure>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
             <table class="tbl">
-              <thead><tr><th class="num">rate</th><th class="num">Rules-only PR-AUC</th><th class="num">Inkspection PR-AUC</th><th class="num">Inkspection F1</th><th class="num">workload</th></tr></thead>
+              <thead><tr><th class="num">rate</th><th class="num">Rules-only PR-AUC</th><th class="num">Inkspection PR-AUC</th><th class="num">Inkspection F1</th><th class="num">workload</th><th class="num">best baseline PR-AUC</th></tr></thead>
               <tbody>
-                <tr><td class="num">0.0</td><td class="num">0.406 ± 0.019</td><td class="num">0.905 ± 0.014</td><td class="num">0.609 ± 0.057</td><td class="num">0.644 ± 0.098</td></tr>
-                <tr><td class="num">0.5</td><td class="num">0.348 ± 0.021</td><td class="num">0.897 ± 0.012</td><td class="num">0.595 ± 0.052</td><td class="num">0.663 ± 0.080</td></tr>
-                <tr><td class="num">1.0</td><td class="num">0.308 ± 0.019</td><td class="num">0.897 ± 0.012</td><td class="num">0.605 ± 0.050</td><td class="num">0.640 ± 0.063</td></tr>
+                <tr><td class="num">0.0</td><td class="num">0.309 ± 0.043</td><td class="num">0.871 ± 0.035</td><td class="num">0.591 ± 0.121</td><td class="num">0.416 ± 0.158</td><td class="num">0.373 (naive fusion)</td></tr>
+                <tr><td class="num">0.5</td><td class="num">0.238 ± 0.043</td><td class="num">0.812 ± 0.043</td><td class="num">0.499 ± 0.087</td><td class="num">0.460 ± 0.115</td><td class="num">0.294 (naive fusion)</td></tr>
+                <tr><td class="num">1.0</td><td class="num">0.195 ± 0.034</td><td class="num">0.765 ± 0.049</td><td class="num">0.463 ± 0.076</td><td class="num">0.517 ± 0.122</td><td class="num">0.236 (naive fusion)</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: confirmed.</b> Inkspection's PR-AUC changes by −0.008, well inside the CIs. A consistent edit tampers 4–5 words, each with its own pixel and typography trace. Rules-only F1 stays at 0.459 throughout because it already flags every receipt at the 95 % recall target.</p>
+            <p><b>Verdict: partly confirmed.</b> Rules-only PR-AUC falls to near the no-skill 0.165; its F1 stays at 0.28–0.30 because it already flags every receipt at the 95 % recall target. Inkspection stays about 3× the best baseline but loses 0.11 PR-AUC from rate 0 to 1 (0.008 on synthetic receipts). A consistent edit tampers about 4 words: 30 % of a one-item receipt. The pixel and typography checks compare each word with its own receipt, so the reference shifts towards the tampered words: per tampered word the vision hit rate falls from 0.90 (4+ items) to 0.68 (1 item), typography from 0.54 to 0.34. The dataset's own rate (0.37) is the default.</p>
           </div>
         </details>
       </div>
@@ -129,19 +131,19 @@
         <p class="takeaway">Misreads fool the maths checker. <em>The misread guard holds.</em></p>
         <p class="plain">If OCR misreads a digit, an honest receipt suddenly doesn't add up. Rules-only can't tell the difference. Inkspection discounts rule failures on words the OCR wasn't sure about.</p>
         <figure class="chart-box"><canvas data-exp="E3" role="img" aria-label="E3 chart: ranking quality against OCR error rate for five detectors"></canvas></figure>
-        <p class="catch"><b>Proof it's the guard:</b> with the guard switched off, Inkspection loses over six times as much at the highest misread rate.</p>
+        <p class="catch"><b>Proof it's the guard:</b> with the guard switched off, Inkspection loses about eight times as much at the highest misread rate.</p>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
             <table class="tbl">
               <thead><tr><th class="num">error rate</th><th class="num">Rules-only PR-AUC</th><th class="num">Inkspection PR-AUC</th><th class="num">Inkspection F1</th><th class="num">workload</th><th class="num">PR-AUC, guard off</th></tr></thead>
               <tbody>
-                <tr><td class="num">0.00</td><td class="num">0.663 ± 0.038</td><td class="num">0.914 ± 0.012</td><td class="num">0.630 ± 0.049</td><td class="num">0.608 ± 0.062</td><td class="num">0.914 [0.903, 0.926]</td></tr>
-                <tr><td class="num">0.10</td><td class="num">0.327 ± 0.023</td><td class="num">0.889 ± 0.014</td><td class="num">0.580 ± 0.049</td><td class="num">0.695 ± 0.080</td><td class="num">0.636 [0.610, 0.661]</td></tr>
-                <tr><td class="num">0.20</td><td class="num">0.305 ± 0.022</td><td class="num">0.868 ± 0.016</td><td class="num">0.561 ± 0.049</td><td class="num">0.732 ± 0.088</td><td class="num">0.620 [0.590, 0.650]</td></tr>
+                <tr><td class="num">0.00</td><td class="num">0.612 ± 0.062</td><td class="num">0.834 ± 0.039</td><td class="num">0.527 ± 0.089</td><td class="num">0.437 ± 0.117</td><td class="num">0.834 [0.795, 0.874]</td></tr>
+                <tr><td class="num">0.10</td><td class="num">0.214 ± 0.037</td><td class="num">0.820 ± 0.038</td><td class="num">0.507 ± 0.096</td><td class="num">0.486 ± 0.140</td><td class="num">0.558 [0.484, 0.631]</td></tr>
+                <tr><td class="num">0.20</td><td class="num">0.182 ± 0.032</td><td class="num">0.794 ± 0.040</td><td class="num">0.479 ± 0.084</td><td class="num">0.501 ± 0.132</td><td class="num">0.513 [0.445, 0.582]</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: confirmed.</b> Inkspection loses 0.046 PR-AUC; with <code>misreadWeight = 1</code> (no guard) it loses 0.29. A misread word has OCR confidence below 0.6, so the guard multiplies the rule score by 0.3, giving 0.24, below the 0.5 signal threshold. Classic ELA and Vision-only don't read OCR output, so their lines are flat by design.</p>
+            <p><b>Verdict: confirmed.</b> Rules-only falls from 0.61 to 0.18. Inkspection loses 0.040 PR-AUC; with <code>misreadWeight = 1</code> (no guard) it loses 0.32. A misread word has OCR confidence below 0.6, so the guard multiplies the rule score by 0.3, giving 0.24, below the 0.5 signal threshold. Classic ELA and Vision-only don't read OCR output, so their lines are flat by design.</p>
           </div>
         </details>
       </div>
@@ -153,20 +155,20 @@
         <p class="takeaway">A few stamps break the pixel detectors. <em>Agreement filters them out.</em></p>
         <p class="plain">A stamp or a fold makes a word's pixels look odd, but its font and maths stay fine. That's one lonely clue, so Inkspection marks it down. The pixel-only detectors can't.</p>
         <figure class="chart-box"><canvas data-exp="E4" role="img" aria-label="E4 chart: ranking quality against artifact rate for five detectors"></canvas></figure>
-        <p class="catch"><b>The catch:</b> more stamps still means more receipts sent to a human (from about half to three quarters).</p>
+        <p class="catch"><b>The catch:</b> more stamps still means more receipts sent to a human (from a third to more than half).</p>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
             <table class="tbl">
               <thead><tr><th class="num">artifact rate</th><th class="num">Classic ELA PR-AUC / workload</th><th class="num">Vision-only PR-AUC</th><th class="num">Inkspection PR-AUC</th><th class="num">Inkspection F1</th><th class="num">workload</th></tr></thead>
               <tbody>
-                <tr><td class="num">0.00</td><td class="num">0.695 ± 0.022 / 0.822</td><td class="num">0.762 ± 0.026</td><td class="num">0.936 ± 0.012</td><td class="num">0.716 ± 0.049</td><td class="num">0.479 ± 0.062</td></tr>
-                <tr><td class="num">0.03</td><td class="num">0.381 ± 0.027 / 0.878</td><td class="num">0.407 ± 0.022</td><td class="num">0.921 ± 0.016</td><td class="num">0.673 ± 0.077</td><td class="num">0.547 ± 0.103</td></tr>
-                <tr><td class="num">0.15</td><td class="num">0.315 ± 0.019 / 0.958</td><td class="num">0.323 ± 0.016</td><td class="num">0.885 ± 0.020</td><td class="num">0.590 ± 0.047</td><td class="num">0.674 ± 0.091</td></tr>
-                <tr><td class="num">0.30</td><td class="num">0.308 ± 0.025 / 0.956</td><td class="num">0.362 ± 0.026</td><td class="num">0.827 ± 0.018</td><td class="num">0.548 ± 0.041</td><td class="num">0.750 ± 0.080</td></tr>
+                <tr><td class="num">0.00</td><td class="num">0.542 ± 0.067 / 0.780</td><td class="num">0.625 ± 0.059</td><td class="num">0.905 ± 0.032</td><td class="num">0.633 ± 0.126</td><td class="num">0.331 ± 0.116</td></tr>
+                <tr><td class="num">0.03</td><td class="num">0.279 ± 0.043 / 0.830</td><td class="num">0.306 ± 0.035</td><td class="num">0.883 ± 0.033</td><td class="num">0.541 ± 0.132</td><td class="num">0.452 ± 0.135</td></tr>
+                <tr><td class="num">0.15</td><td class="num">0.193 ± 0.036 / 0.955</td><td class="num">0.191 ± 0.031</td><td class="num">0.824 ± 0.044</td><td class="num">0.494 ± 0.088</td><td class="num">0.486 ± 0.139</td></tr>
+                <tr><td class="num">0.30</td><td class="num">0.180 ± 0.027 / 0.924</td><td class="num">0.223 ± 0.035</td><td class="num">0.773 ± 0.051</td><td class="num">0.415 ± 0.056</td><td class="num">0.557 ± 0.125</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: confirmed.</b> Classic ELA and Vision-only collapse to near chance at an artifact rate of 0.03 (about one artifact in every other receipt). Inkspection loses 0.11 PR-AUC over the whole range; with corroboration switched off (bonus and isolation penalty 0) the loss is about 1.7× larger (−0.181). Vision-only's small rise at high rates is noise in a saturated ranking, not a recovery.</p>
+            <p><b>Verdict: confirmed.</b> Classic ELA and Vision-only lose half their PR-AUC at an artifact rate of 0.03 (about one artifact in every other receipt) and are near chance from 0.15. Inkspection loses 0.13 PR-AUC over the whole range; with corroboration switched off (bonus and isolation penalty 0) the loss is about 1.8× larger (−0.235). Vision-only's small rise at high rates is noise in a saturated ranking, not a recovery.</p>
           </div>
         </details>
       </div>
@@ -176,7 +178,7 @@
       <div class="row-key"><span class="row-num">E5</span><h2 id="e5-h">Parts switched off</h2></div>
       <div class="row-body">
         <p class="takeaway">Every part matters, and <em>none does it alone</em>.</p>
-        <p class="plain">We switched off one ingredient at a time. Losing pixels, font or maths each costs about the same, and every cut-down version still beats every rival by more than double.</p>
+        <p class="plain">We switched off one ingredient at a time. Each loss hurts; the maths check hurts most on real receipts. Every cut-down version still beats every rival by about double or more.</p>
         <figure class="chart-box"><canvas data-exp="E5" role="img" aria-label="E5 chart: ranking quality with one part of Inkspection switched off"></canvas></figure>
         <details class="tech">
           <summary>Show the technical detail</summary>
@@ -184,14 +186,14 @@
             <table class="tbl">
               <thead><tr><th>variant</th><th class="num">Inkspection F1</th><th class="num">Inkspection PR-AUC</th><th class="num">workload</th></tr></thead>
               <tbody>
-                <tr><td>full</td><td class="num">0.606 ± 0.052</td><td class="num">0.898 ± 0.011</td><td class="num">0.648 ± 0.086</td></tr>
-                <tr><td>no-pix (<code>wPix = 0</code>)</td><td class="num">0.507 ± 0.044</td><td class="num">0.801 ± 0.031</td><td class="num">0.868 ± 0.132</td></tr>
-                <tr><td>no-typo (<code>wTypo = 0</code>)</td><td class="num">0.507 ± 0.024</td><td class="num">0.774 ± 0.032</td><td class="num">0.826 ± 0.043</td></tr>
-                <tr><td>no-sem (<code>wSem = 0</code>)</td><td class="num">0.525 ± 0.040</td><td class="num">0.786 ± 0.022</td><td class="num">0.782 ± 0.086</td></tr>
-                <tr><td>no-corroboration (bonus 0)</td><td class="num">0.589 ± 0.039</td><td class="num">0.846 ± 0.017</td><td class="num">0.662 ± 0.077</td></tr>
+                <tr><td>full</td><td class="num">0.511 ± 0.100</td><td class="num">0.827 ± 0.040</td><td class="num">0.472 ± 0.139</td></tr>
+                <tr><td>no-pix (<code>wPix = 0</code>)</td><td class="num">0.358 ± 0.087</td><td class="num">0.742 ± 0.050</td><td class="num">0.814 ± 0.187</td></tr>
+                <tr><td>no-typo (<code>wTypo = 0</code>)</td><td class="num">0.367 ± 0.056</td><td class="num">0.706 ± 0.053</td><td class="num">0.658 ± 0.110</td></tr>
+                <tr><td>no-sem (<code>wSem = 0</code>)</td><td class="num">0.377 ± 0.062</td><td class="num">0.615 ± 0.071</td><td class="num">0.632 ± 0.111</td></tr>
+                <tr><td>no-corroboration (bonus 0)</td><td class="num">0.476 ± 0.079</td><td class="num">0.764 ± 0.054</td><td class="num">0.501 ± 0.123</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: confirmed.</b> Removing one modality costs 0.10–0.12 PR-AUC; typography is the largest single loss. Removing the bonus costs 0.05 PR-AUC (the isolation penalty is still active, so corroboration is only partly removed). Every variant keeps more than twice the best baseline's PR-AUC (naive fusion, 0.403). Pixels cover vendor and date edits, typography covers edits without a pixel trace, rules cover amount edits.</p>
+            <p><b>Verdict: confirmed.</b> Removing one modality costs 0.09–0.21 PR-AUC; semantics is now the largest single loss (typography was, on synthetic receipts), because the within-receipt pixel and font references are weaker on short real receipts. Removing the bonus costs 0.06 PR-AUC (the isolation penalty is still active, so corroboration is only partly removed). Every variant keeps about twice the best baseline's PR-AUC (naive fusion, 0.315) or more. Pixels cover vendor and date edits, typography covers edits without a pixel trace, rules cover amount edits.</p>
           </div>
         </details>
       </div>
@@ -201,7 +203,7 @@
       <div class="row-key"><span class="row-num">E6</span><h2 id="e6-h">Agents failing</h2></div>
       <div class="row-body">
         <p class="takeaway">It slows down gracefully, but it's <em>the one that loses the most</em>.</p>
-        <p class="plain">Agreement needs several agents to report on the same word. Each one that drops out turns some agreeing clues into lonely ones. It never crashes, and with 30 % of agents gone it's still almost twice the best rival.</p>
+        <p class="plain">Agreement needs several agents to report on the same word. Each one that drops out turns some agreeing clues into lonely ones. It never crashes, and with 30 % of agents gone it's still about twice the best rival.</p>
         <figure class="chart-box"><canvas data-exp="E6" role="img" aria-label="E6 chart: ranking quality against agent failure rate for five detectors"></canvas></figure>
         <details class="tech">
           <summary>Show the technical detail</summary>
@@ -209,12 +211,12 @@
             <table class="tbl">
               <thead><tr><th class="num">failure rate</th><th class="num">Inkspection F1</th><th class="num">Inkspection PR-AUC</th><th class="num">workload</th><th class="num">best baseline F1</th><th class="num">best baseline PR-AUC</th></tr></thead>
               <tbody>
-                <tr><td class="num">0.00</td><td class="num">0.606 ± 0.052</td><td class="num">0.898 ± 0.011</td><td class="num">0.648 ± 0.086</td><td class="num">0.488 ± 0.019</td><td class="num">0.403 ± 0.019</td></tr>
-                <tr><td class="num">0.15</td><td class="num">0.518 ± 0.027</td><td class="num">0.807 ± 0.024</td><td class="num">0.761 ± 0.072</td><td class="num">0.488 ± 0.017</td><td class="num">0.385 ± 0.018</td></tr>
-                <tr><td class="num">0.30</td><td class="num">0.497 ± 0.019</td><td class="num">0.722 ± 0.027</td><td class="num">0.823 ± 0.037</td><td class="num">0.486 ± 0.020</td><td class="num">0.388 ± 0.016</td></tr>
+                <tr><td class="num">0.00</td><td class="num">0.511 ± 0.100</td><td class="num">0.827 ± 0.040</td><td class="num">0.472 ± 0.139</td><td class="num">0.332 ± 0.050</td><td class="num">0.315 ± 0.050</td></tr>
+                <tr><td class="num">0.15</td><td class="num">0.370 ± 0.060</td><td class="num">0.716 ± 0.040</td><td class="num">0.670 ± 0.085</td><td class="num">0.327 ± 0.043</td><td class="num">0.294 ± 0.048</td></tr>
+                <tr><td class="num">0.30</td><td class="num">0.333 ± 0.051</td><td class="num">0.637 ± 0.047</td><td class="num">0.775 ± 0.094</td><td class="num">0.310 ± 0.053</td><td class="num">0.301 ± 0.031</td></tr>
               </tbody>
             </table>
-            <p><b>Verdict: partly confirmed.</b> The pipeline never crashes (tests cover failure rates 0.3 and 1.0 and single failed agents) and PR-AUC falls smoothly. But Inkspection loses the most (−0.18 PR-AUC, −0.11 F1), and from a failure rate of about 0.15 its F1 lead shrinks to ≈ 0.01, inside the CIs. The baselines look robust only because they have little to lose. The best baseline is naive fusion in every row.</p>
+            <p><b>Verdict: partly confirmed.</b> The pipeline never crashes (tests cover failure rates 0.3 and 1.0 and single failed agents) and PR-AUC falls smoothly. But Inkspection loses the most (−0.19 PR-AUC, −0.18 F1), and its F1 lead shrinks from 0.18 to 0.04 at a failure rate of 0.15 and 0.02 at 0.3, inside the CIs. The baselines look robust only because they have little to lose. The best baseline is naive fusion in every row.</p>
           </div>
         </details>
       </div>
@@ -224,15 +226,16 @@
       <div class="row-key"><span class="row-num">?</span><h2 id="read-h">How to read this</h2></div>
       <div class="row-body">
         <p class="takeaway">Higher is better. The dotted line is <em>guessing</em>.</p>
-        <p class="plain">The charts score how well each detector puts fake receipts above honest ones: 1.0 is perfect, about 0.3 is what a coin flip gets when 3 in 10 receipts are fake. The shaded band around each line shows how much the result wobbles between runs.</p>
+        <p class="plain">The charts score how well each detector puts fake receipts above honest ones: 1.0 is perfect, about 0.17 is what a coin flip gets when 1 in 6 receipts is fake (the share in the real dataset). The shaded band around each line shows how much the result wobbles between runs.</p>
         <details class="tech">
           <summary>Show the technical detail</summary>
           <div class="tech-body">
             <ul>
               <li><b>Metric shown:</b> PR-AUC (area under the precision–recall curve), which doesn't depend on a threshold. RESULTS.md also reports F1 at the calibrated threshold (the primary metric in the brief) and review workload (the share of receipts flagged for a human).</li>
-              <li><b>No-skill level:</b> about 30 % of receipts are forged, so flagging everything gives F1 = 2·0.3/1.3 ≈ 0.46 and PR-AUC ≈ 0.30.</li>
-              <li><b>Why F1 alone misleads:</b> at a 95 % recall target, Rules-only calibrates to a threshold of 0 in every run (about 20 % of forgeries break no rule) and Vision-only gives clean and forged receipts the same median score. Their F1 sits at the 0.46 floor whatever the experiment does.</li>
-              <li><b>Setup:</b> 10 repetitions per point (seeds 42–51), 200 test receipts each, plus 150 validation receipts for calibration. Bands are 95 % confidence intervals (normal approximation, slightly too narrow; a t-interval would be about 15 % wider). All five systems are calibrated to 95 % recall.</li>
+              <li><b>Data:</b> receipt contents come from 275 genuine receipts of the <i>Find it again!</i> dataset (ICDAR 2023, built on SROIE); forgery types follow its real mix. The pixel, font and OCR clues are simulated. See <a href="explain.html#data">How it works · The data</a>.</li>
+              <li><b>No-skill level:</b> 16.5 % of receipts are forged, as in the dataset, so flagging everything gives F1 = 2·0.165/1.165 ≈ 0.28 and PR-AUC ≈ 0.165.</li>
+              <li><b>Why F1 alone misleads:</b> at a 95 % recall target, Rules-only calibrates to a threshold of 0 in every run (32 % of forgeries break no rule) and Vision-only gives clean and forged receipts the same median score. Their F1 sits near the 0.28 floor whatever the experiment does.</li>
+              <li><b>Setup:</b> 10 repetitions per point (seeds 42–51), 200 test receipts each (from the dataset's test templates), plus 150 validation receipts for calibration (from its train and validation templates). Bands are 95 % confidence intervals (normal approximation, slightly too narrow; a t-interval would be about 15 % wider). All five systems are calibrated to 95 % recall.</li>
               <li><b>Common random numbers:</b> at a given seed, receipt <i>i</i> is the same at every swept value, so lines are smoother than independent runs would give.</li>
               <li>Raw data: <a href="results/E1.csv">results/E1.csv</a> … <a href="results/E6.csv">E6.csv</a>. Full write-up: <code>docs/RESULTS.md</code>.</li>
             </ul>
