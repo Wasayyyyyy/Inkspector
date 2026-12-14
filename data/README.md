@@ -21,7 +21,7 @@ The dataset page states **no licence or terms of use** (checked 2026-12-14), and
 state one for SROIE. Until the team confirms the terms with the authors:
 
 - the raw dataset (`data/findit2/`, `findit2.zip`) is **not committed** (see `.gitignore`);
-- `data/receipts.json` is a derived file (shop names, dates, item names and amounts of 275
+- `data/receipts.json` is a derived file (shop names, dates, item names and amounts of 197
   receipts, plus counts of forgery types). Whether to commit or publish it is the team's call.
 - Cite the paper above wherever results from this model are shown.
 
@@ -32,7 +32,7 @@ state one for SROIE. Until the team confirms the terms with the authors:
    transcriptions are read; the `.png` images can be left out.
 2. `node scripts/import-findit.mjs` → writes `data/receipts.json` and prints the summary below.
 3. Optional, for the app's **Show scan** switch: `node scripts/copy-scans.mjs --from "<unzipped findit2 folder>"`
-   copies the 275 template scans (≈ 205 MB) into `data/findit2/<split>/` (git-ignored, stays local).
+   copies the 197 template scans (≈ 150 MB) into `data/findit2/<split>/` (git-ignored, stays local).
 
 ## What the import does
 
@@ -62,6 +62,10 @@ state one for SROIE. Until the team confirms the terms with the authors:
   item table, each paired with the nearest one above its amount. Cash and change are kept when
   printed and consistent with the total; otherwise the simulation draws cash (rounded up to
   RM 10/50/100).
+- **English only**: a receipt is dropped when its shop name or any item name contains Malay
+  words (`KEDAI`, `RESTORAN`, `PERNIAGAAN`, `MEE`, `NASI`, …), because the project is presented
+  to an English-speaking audience. The legal suffixes `SDN BHD`, `S/B`, `BHD` and `PLT` and the word
+  `MALAYSIA` are removed from shop names. Everything kept is still copied from the real receipt.
 - **Canvas limits**: the receipt canvas is 40 columns, so shop names are cut to 36 characters and
   item names to 22; receipts with more than 10 items are dropped.
 
@@ -70,17 +74,18 @@ state one for SROIE. Until the team confirms the terms with the authors:
 | | |
 |---|---|
 | Receipts read | 988 (163 forged = 16.5 %, 825 genuine) |
-| Templates kept | **275 of 825 genuine (33.3 %)**: train 154, val 52, test 69; 109 different shops |
-| Items per template | 1: 140 · 2: 55 · 3: 53 · 4–10: 27 (mean 2.04) |
-| With separate 6 % GST line | 15 (the rest are GST-inclusive or untaxed: shown as `TAX 0.00`) |
-| With printed cash / change | 147 |
+| Templates kept | **197 of 825 genuine (23.9 %)**: train 108, val 38, test 51; 74 different shops |
+| Items per template | 1: 101 · 2: 41 · 3: 43 · 4–9: 12 (mean 1.92) |
+| With separate 6 % GST line | 11 (the rest are GST-inclusive or untaxed: shown as `TAX 0.00`) |
+| With printed cash / change | 113 |
 
-Genuine receipts dropped (550), by reason:
+Genuine receipts dropped (628), by reason:
 
 | Reason | Receipts |
 |---|---|
 | No item amount before the totals block (column layouts print all amounts after the labels) | 227 |
-| Fewer item names than item amounts | 226 |
+| Fewer item names than item amounts | 227 |
+| Malay words in the shop or item names (English-only choice) | 77 |
 | Item amounts do not add up to any printed total (discounts, quantities, OCR gaps) | 61 |
 | No amounts after the totals block | 13 |
 | No totals block | 10 |
@@ -91,7 +96,7 @@ Genuine receipts dropped (550), by reason:
 receipts from the test templates, so thresholds are never tuned on the receipts they are scored on.
 
 **Known limits.** The parse is heuristic. Item names are printed as the shop printed them, often
-abbreviated (`TEH ICE`, `INF RON95`); 18 of 275 receipts (7 %) have an item name without a
-4-letter word, a few of them product codes (`BEN02`) rather than descriptions. Tax codes, opening-hours
+abbreviated (`O.C JUMBO`, `OPP TAPE 1.5`); 8 of 197 receipts (4 %) have no item name with a
+4-letter word, some of them product codes (`AOA1-ADI`) rather than descriptions. Tax codes, opening-hours
 lines and banners (`SHOPPING HOURS`, `POSTED`) are filtered out; a shop name split over two
-lines (`… TEA LEAF` / `SDN. BHD.`) is joined. A GST-inclusive receipt shows a `TAX 0.00` line. Every kept receipt's arithmetic matches the printed original.
+lines (`… TEA LEAF` / `SDN. BHD.`) is joined before the suffix is removed. A GST-inclusive receipt shows a `TAX 0.00` line. Every kept receipt's arithmetic matches the printed original.

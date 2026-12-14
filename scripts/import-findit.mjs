@@ -161,8 +161,17 @@ function findVendor(lines) {
   // A name broken over two lines ("TEA LEAF" / "& CO SDN BHD", "XYZ" / "SDN BHD"): join them.
   if ((LEGAL_ONLY.test(name) || /^&/.test(name)) && k > 0 && ok(top[k - 1])) name = `${top[k - 1]} ${name}`;
   if (LEGAL_ONLY.test(name)) return null;
-  return tidy(name, VENDOR_MAX);
+  // Drop the Malaysian legal form and country ("SDN BHD", "S/B", "PLT", "MALAYSIA"): the shop
+  // name itself is kept as printed.
+  name = tidy(name, 60).replace(/\bMALAYSIA\b/g, ' ').replace(/\s*\b(SDN\.?\s*BHD\.?|S\/B\.?|BHD\.?|PLT|SB)\s*$/, '').trim();
+  return name ? tidy(name, VENDOR_MAX) : null;
 }
+
+/**
+ * Malay (and Malaysian food-name) words. Receipts whose shop or item names contain one are
+ * dropped, so every receipt the app shows reads in English (team decision, 2026-12-14).
+ */
+const MALAY = /\b(KEDAI|KEDA|RESTORAN|PERNIAGAAN|SYARIKAT|PASARAYA|BORONG|FARMASI|MAKANAN|KOPITIAM|UDANG|KERING|PASIR|HALUS|KASAR|SIMEN|BESI|BATU|KAPUR|AIR|BEG|GUNI|TEH|AYAM|NASI|LEMAK|MEE|IKAN|BILIS|SUSU|GULA|ROTI|KOPI|BIHUN|KUEH|KUIH|SAYUR|DAGING|TELUR|MINYAK|SAPI|KAMPUNG|HASIL|INDAH|PULAU|KETAM|SATU|SAYANG|BUKU|LAKSA|ASAM|BOI|MAJU|PINTAR|GUDANG|CENDOL|ONDEH|KETAYAP|CINCAU|KAYA|BERAS|TEPUNG|JAGUNG|CAP|TOLAK|TANGAN|GETAH|HITAM|OREN|TIMBANG|PAPAN|SEJUK|PEK|KOPEK|SOS|SUA|BAK|KUT|LIGAMAS|CINWA|TONG|HOU|CHEONG|KERABU\w*|OTAK|KAILAN|PNEAH|CHERAS|SUBANG|TEBRAU)\b/i;
 
 function tidy(s, max) {
   let t = s.toUpperCase().replace(/[^A-Z0-9 &.'/@%+-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -170,7 +179,7 @@ function tidy(s, max) {
   return t;
 }
 
-const NOT_ITEM = /TOTAL|SUB|GST|TAX|CASH|CHANGE|ROUND|DISC|QTY|AMOUNT|PRICE|ITEM\b|ITEM\(S\)|INVOICE|RECEIPT|CASHIER|TEL\b|FAX|DATE|TIME|NO\b|NO\.|THANK|PAYMENT|TENDER|BALANCE|VISA|MASTER|CARD|CHEQUE|DESC|UNIT|U\/P|S\/PRICE|SALESPERSON|REF|COUNTER|TABLE|MEMBER|POINT|SAVING|EXCL|INCL|SUMMARY|RM\b|GOODS|RETURN|REFUND|EXCHANGE|JALAN|JLN|TAMAN|LOT\b|SELANGOR|JOHOR|KUALA|LUMPUR|DOC|BILL|SERVED|OPERATOR|POS\b|TRANS|PAX|CODE|SHOPPING HOURS|POSTED|^WALK\b/i;
+const NOT_ITEM = /TOTAL|SUB|GST|TAX|CASH|CHANGE|ROUND|DISC|QTY|AMOUNT|PRICE|ITEM\b|ITEM\(S\)|INVOICE|RECEIPT|CASHIER|TEL\b|FAX|DATE|TIME|NO\b|NO\.|THANK|PAYMENT|TENDER|BALANCE|VISA|MASTER|CARD|CHEQUE|DESC|UNIT|U\/P|S\/PRICE|SALESPERSON|REF|COUNTER|TABLE|MEMBER|POINT|SAVING|EXCL|INCL|SUMMARY|RM\b|GOODS|RETURN|REFUND|EXCHANGE|JALAN|JLN|TAMAN|LOT\b|SELANGOR|JOHOR|KUALA|LUMPUR|DOC|BILL|SERVED|OPERATOR|POS\b|TRANS|PAX|CODE|SHOPPING HOURS|POSTED|^WALK\b|QUANTITY/i;
 
 const ADDRESS = /BANDAR|SEKSYEN|SEKYSEN|KAWASAN|PERINDUSTRIAN|CO[.\s-]*REG|WWW\.|\.COM|GST\s*ID|ROC\b|MALAYSIA|DARUL|PETALING|SHAH ALAM|NEGERI|PUCHONG|KLANG|CHERAS|SETIA|SERI\b|PROMOTER|TERMINAL|STATION|CUSTOMER|ADDRESS|NAME\b|OWNED BY|SDN|BHD|ENTERPRISE|MARKETING|TRADING|PERNIAGAAN|SYARIKAT/i;
 const HEADER = /^(ITEM|ITEMS|DESCRIPTION|DESC\.?|QTY|QUANTITY|PRICE|AMOUNT|AMT|U\/P|S\/PRICE|UNIT PRICE|ITEM\/DESC\.?|QTY ITEM|ITEM QTY|RM|\(RM\)|TAX|DISC%?|PRODUCT|PARTICULARS?)\b.{0,24}$/i;
@@ -323,6 +332,10 @@ function main() {
       const res = parseReceipt(readFileSync(path, 'utf8'));
       if (res.reason) { dropped[res.reason] = (dropped[res.reason] ?? 0) + 1; continue; }
       if (!res.vendor) { dropped['no vendor line'] = (dropped['no vendor line'] ?? 0) + 1; continue; }
+      if (MALAY.test(res.vendor) || res.items.some((it) => MALAY.test(it.label))) {
+        dropped['Malay words in shop or item names'] = (dropped['Malay words in shop or item names'] ?? 0) + 1;
+        continue;
+      }
       receipts.push({
         id, split, forged: false,
         digitalAnnotation: r[col['digital annotation']] === '1',
