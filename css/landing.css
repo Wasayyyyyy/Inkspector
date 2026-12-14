@@ -8,7 +8,7 @@
 /* ── Hero copy ─────────────────────────────────────────────────── */
 .hero {
   text-align: center; padding: clamp(24px, 6vh, 88px) var(--s5) 0;
-  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.2vh, 24px);
+  display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3.2vh, 34px);
   position: relative; z-index: 2;
 }
 .hero-eyebrow { margin: 0; color: var(--muted); }
@@ -49,14 +49,14 @@
 .k-done .k-fault::after { clip-path: inset(0 0 0 0); }
 
 .hero-line {
-  margin: 0; max-width: 52ch; font-size: clamp(1.1rem, min(1.8vw, 2.9vh), 1.55rem); font-weight: 600; line-height: 1.55; color: var(--ink);
+  margin: 0; max-width: 52ch; font-size: clamp(1.1rem, min(1.8vw, 2.9vh), 1.55rem); font-weight: 600; line-height: 1.8; color: var(--ink);
 }
 .hero-line .mute { color: var(--muted); font-weight: 500; }
 .hero-line .fault-word { box-shadow: inset 0 -0.42em 0 var(--fault-soft); }
 .sticker {
   display: inline-flex; align-items: center; gap: 6px; vertical-align: 0.06em;
   padding: 1px 11px 2px 8px; border: 1.5px solid var(--ink); border-radius: var(--r-pill);
-  background: var(--sheet); font-size: 0.86em; line-height: 1.35; white-space: nowrap;
+  background: var(--sheet); font-size: 0.86em; line-height: 1.35; white-space: nowrap; margin: 0 0.18em;
 }
 .sticker svg { width: 0.8em; height: 0.8em; fill: var(--c); flex: none; }
 .sticker:nth-of-type(1) { rotate: -3deg; }
@@ -81,7 +81,7 @@
 
 /* ── Fan of receipts ───────────────────────────────────────────── */
 .fan-stage {
-  position: relative; flex: 1; min-height: 270px; margin-top: var(--s4);
+  position: relative; z-index: 1; flex: 1; min-height: 300px; margin-top: clamp(36px, 7vh, 80px);
   display: flex; justify-content: center; align-items: flex-end;
 }
 .fan { position: absolute; inset: 0; }
@@ -118,7 +118,7 @@
 }
 .rc-stamp.clear { color: var(--green-ink); background: var(--mint); }
 .rc-stamp.review { color: var(--amber-ink); background: var(--butter); bottom: auto; top: 214px; }
-.hero-rc { --lift: -20px; }
+.hero-rc { --lift: 0px; }
 .mk { display: inline-block; width: 12px; height: 12px; }
 .mk.px { background: var(--mod-vision, #1a63b8); border-radius: 50%; }
 .mk.ty { background: var(--mod-typography, #c2489a); }
@@ -128,7 +128,7 @@
 
 /* the fan opens wider when you reach for it */
 .fan-stage:hover .rc { --dx: calc((var(--i) - 2) * 178px); --rot: calc((var(--i) - 2) * 15deg); }
-.fan-stage:hover .hero-rc { transform: translate(0, -26px) rotate(0deg); }
+.fan-stage:hover .hero-rc { transform: translate(0, -8px) rotate(0deg); }
 
 /* deal the cards in */
 .js-ready .rc { animation: deal 820ms cubic-bezier(0.22, 1.2, 0.36, 1) calc(400ms + var(--i) * 90ms) both; }

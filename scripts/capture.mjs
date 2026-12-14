@@ -1,6 +1,6 @@
 // Dev tool: drive the running app in headless Chrome over the DevTools protocol and save screenshots.
 // No dependencies. Usage: node scripts/capture.mjs <outDir> <WxH> <steps.json> [url]
-// steps.json: [{"eval": "js"}, {"wait": ms}, {"waitFor": "js expr"}, {"shot": "name", "full": false}]
+// steps.json: [{"eval": "js"}, {"wait": ms}, {"waitFor": "js expr"}, {"shot": "name", "full": false}, {"reducedMotion": true}, {"onNewDocument": "js"}]
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,6 +33,8 @@ await send('Page.enable');
 await send('Page.navigate', { url });
 await sleep(1500);
 for (const s of steps) {
+  if (s.onNewDocument) await send('Page.addScriptToEvaluateOnNewDocument', { source: s.onNewDocument });
+  if (s.reducedMotion) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   if (s.eval) { const v = await ev(s.eval); if (v !== undefined) console.log('eval→', JSON.stringify(v).slice(0, 500)); }
   if (s.wait) await sleep(s.wait);
   if (s.waitFor) { for (let i = 0; i < 600; i++) { if (await ev(s.waitFor)) break; await sleep(250); } }

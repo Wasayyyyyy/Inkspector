@@ -26,6 +26,8 @@ const ruleOf = (a, i) => a.rule ?? a.ruleName ?? a.name ?? `R${i + 1}`;
 const isDone = (a) => a.done ?? a.finished ?? a.complete ?? null;
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const easeArrive = (t) => 1 - 2 ** (-10 * t); // exponential, no overshoot
+const LOCK_DUR = 420;     // one fault box closing onto its word
+const LOCK_STAGGER = 140; // gap between findings, in report order (capped at 4)
 
 export function modalityOf(ev) {
   if (ev.modality) return ev.modality;
@@ -101,6 +103,7 @@ export class ReceiptView {
     if (newDoc) {
       this._evSeen.clear();
       this._hadStamp = false;
+      this._lockAt = null;
     }
     const next = new Map();
     (m.agents?.vision || []).forEach((a, i) => next.set(i, { x: a.x, y: a.y }));
@@ -109,11 +112,19 @@ export class ReceiptView {
     this._tickAt = now;
   }
 
+  /** Milliseconds from the verdict until the stamp lands (the lock-on runs first). Side panels sync to it. */
+  verdictDelay(adj) {
+    if (!adj || prefersReducedMotion()) return 0;
+    const n = Math.min(flaggedWordIds(adj).length, 4);
+    return n ? LOCK_DUR + (n - 1) * LOCK_STAGGER : 0;
+  }
+
   /** True while a tween (agent move, evidence link, stamp) is still running. */
   animating(now = performance.now()) {
     if (prefersReducedMotion()) return false;
     if (now - this._tickAt < this.tweenMs) return true;
     for (const t of this._evSeen.values()) if (now - t < 500) return true;
+    if (this._lockAt != null && now - this._lockAt < this._lockMs + 40) return true;
     return this._hadStamp && now - this._stampAt < 460;
   }
 
@@ -153,7 +164,7 @@ export class ReceiptView {
       ctx.font = `500 ${Math.round(g.cell * 1.3)}px ${FONT_UI}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(m ? 'Press Step or Go to print a receipt' : 'Press Setup to start', g.paperX + g.paperW / 2, g.paperY + g.paperH / 2);
+      ctx.fillText(m ? 'Press Play to print a receipt' : 'Press New receipt to start', g.paperX + g.paperW / 2, g.paperY + g.paperH / 2);
       return;
     }
 
@@ -166,10 +177,17 @@ export class ReceiptView {
     }
     const adj = currentAdjudication(m);
     const flagged = adj ? flaggedWordIds(adj) : [];
+    // Convergence lock-on: once per verdict, the fault boxes close onto the flagged words in
+    // report order, then the stamp presses. Sequence length depends on the number of findings.
+    if (!adj) this._lockAt = null;
+    else if (this._lockAt == null) {
+      this._lockAt = reduced ? -1e9 : now;
+      this._lockMs = flagged.length ? LOCK_DUR + (Math.min(flagged.length, 4) - 1) * LOCK_STAGGER : 0;
+    }
 
     this._drawHeatmap(ctx, g, doc, evByWord);
     this._drawScanBand(ctx, g, now);
-    this._drawWords(ctx, g, doc, evByWord, flagged);
+    this._drawWords(ctx, g, doc, evByWord, flagged, now);
     this._drawEvidence(ctx, g, doc, evByWord, now, reduced, flagged);
     this._drawOcrAgents(ctx, g, doc);
     this._drawVisionAgents(ctx, g, now, reduced);
@@ -297,7 +315,7 @@ export class ReceiptView {
 
   _wordFont(c) { return `600 ${Math.max(8, c * 1.12).toFixed(1)}px ${FONT_MONO}`; }
 
-  _drawWords(ctx, g, doc, evByWord, flagged) {
+  _drawWords(ctx, g, doc, evByWord, flagged, now = performance.now()) {
     const c = g.cell;
     const flagNo = new Map(flagged.map((id, i) => [id, i + 1]));
     for (const wd of doc.words) {
@@ -312,10 +330,26 @@ export class ReceiptView {
         ctx.lineWidth = 2;
         ctx.strokeRect(bx, by, bw, bh);
       } else if (flagNo.has(wd.id)) {
-        // The adjudicator's fault box: square, 1.5px tangerine.
+        // The adjudicator's fault box: square, 1.5px tangerine. On arrival it closes in from a
+        // looser frame onto the word (exponential ease-out) while a tangerine wash fades behind it.
+        const k = Math.min(flagNo.get(wd.id), 4) - 1;
+        const t = this._lockAt == null || prefersReducedMotion() ? 1 : clamp((now - this._lockAt - k * LOCK_STAGGER) / LOCK_DUR, 0, 1);
+        const e = easeArrive(t);      // fade and weight
+        const travel = easeOut(t);    // the frame closing in: slower, so the movement reads
+        if (t > 0 && t < 1) {
+          ctx.save();
+          ctx.globalAlpha = 0.55 * (1 - e);
+          ctx.fillStyle = FAULT;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.restore();
+        }
+        const pad = (1 - travel) * c * 2.2;
+        ctx.save();
+        ctx.globalAlpha = t === 0 ? 0 : 0.25 + 0.75 * e;
         ctx.strokeStyle = FAULT;
-        ctx.lineWidth = Math.max(1.5, c * 0.13);
-        ctx.strokeRect(Math.round(bx) + 0.5, Math.round(by) + 0.5, Math.round(bw), Math.round(bh));
+        ctx.lineWidth = Math.max(1.5, c * 0.13) * (1 + (1 - travel));
+        ctx.strokeRect(Math.round(bx - pad) + 0.5, Math.round(by - pad) + 0.5, Math.round(bw + 2 * pad), Math.round(bh + 2 * pad));
+        ctx.restore();
       } else if (evByWord.has(wd.id)) {
         // Measured box: this word carries evidence.
         ctx.strokeStyle = RECEIPT.measure;
@@ -609,8 +643,9 @@ export class ReceiptView {
     if (!adj) { this._hadStamp = false; return; }
     if (!this._hadStamp) {
       this._hadStamp = true;
-      this._stampAt = reduced ? 0 : now;
+      this._stampAt = reduced ? 0 : now + (this._lockMs || 0);
     }
+    if (!reduced && now < this._stampAt) return; // the stamp waits for the lock-on to finish
     const st = tierStyle(adj.tier);
     if (!st) return;
     const t = reduced ? 1 : clamp((now - this._stampAt) / 420, 0, 1);

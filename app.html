@@ -7,16 +7,17 @@
   <meta name="description" content="Run the Inkspection-ABM model live: vision, OCR, logic and adjudicator agents cross-check evidence on the same word of a receipt, then compare five detectors in experiments.">
   <link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#main" blocking="render">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/inky.css">
   <script type="module" src="src/ui/main.js"></script>
 </head>
-<body class="app">
+<body class="app simple">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="Inkspection home"><svg class="brand-inky" viewBox="16 0 100 104" aria-hidden="true" focusable="false"><path d="M66 26V12" stroke="var(--fixed)" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="9" r="6" fill="var(--fault)" stroke="var(--fixed)" stroke-width="2.5"/><path d="M30 40C30 20 102 20 102 40Z" fill="var(--fixed)"/><path d="M22 41Q66 33 112 43Q66 47 22 41Z" fill="var(--fixed-deep)"/><rect x="33" y="34" width="66" height="5" rx="2" fill="var(--cream)"/><rect x="24" y="38" width="84" height="64" rx="28" fill="var(--fixed)"/><rect x="33" y="48" width="66" height="44" rx="19" fill="var(--cream)"/><circle cx="50" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle cx="82" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle class="bi-pupil" cx="51" cy="69" r="5.6" fill="var(--ink)"/><circle class="bi-pupil" cx="83" cy="69" r="5.6" fill="var(--ink)"/><path d="M61 83Q66 88 71 83" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg><span>Inkspection</span></a>
-    <nav class="site-nav" aria-label="Site">
+    <nav class="site-nav" aria-label="Site"><span class="nav-pill" aria-hidden="true"></span>
       <a href="index.html">Overview</a>
       <a href="explain.html">How it works</a>
       <a href="results.html">Results</a>
@@ -29,27 +30,27 @@
   <main id="main">
     <div class="app-tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live model</button>
-      <button role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1">Experiments</button>
+      <button role="tab" id="tab-exp" class="adv" aria-controls="panel-exp" aria-selected="false" tabindex="-1">Experiments</button>
     </div>
 
     <!-- ───────────── LIVE MODEL ───────────── -->
     <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" class="panel">
       <div class="toolbar" role="toolbar" aria-label="Simulation controls">
         <div class="btn-group">
-          <button id="btn-demo" class="btn demo" title="Set up a receipt that is guaranteed to carry a forged amount"><svg class="delta btn-icon" width="18" height="16" viewBox="0 0 28 25" aria-hidden="true"><polygon points="14,1 27,24 1,24"/></svg>Demo: forged amount</button>
+          <button id="btn-demo" class="btn demo" title="Set up a receipt that is guaranteed to carry a forged amount"><svg class="delta btn-icon" width="18" height="16" viewBox="0 0 28 25" aria-hidden="true"><polygon points="14,1 27,24 1,24"/></svg>Try a forged receipt</button>
         </div>
         <div class="btn-group">
-          <button id="btn-go" class="btn primary go" aria-pressed="false" title="Run ticks continuously (Space)">Go</button>
-          <button id="btn-step" class="btn" title="Advance one tick (.)">Step</button>
-          <button id="btn-stepdoc" class="btn" title="Finish the current document at once">Step document</button>
-          <button id="btn-setup" class="btn" title="Build a new model from the current parameters (S)">Setup</button>
+          <button id="btn-go" class="btn primary go" aria-pressed="false" title="Watch the agents check receipts (Space)">Play</button>
+          <button id="btn-step" class="btn adv" title="Advance one tick (.)">Step</button>
+          <button id="btn-stepdoc" class="btn adv" title="Finish the current document at once">Step document</button>
+          <button id="btn-setup" class="btn" title="Start over with a fresh receipt (S)">New receipt</button>
         </div>
-        <div class="speed">
+        <div class="speed adv">
           <label for="speed">Speed</label>
           <input id="speed" type="range" min="0" max="9" step="1" value="3" aria-describedby="speed-out">
           <output id="speed-out" for="speed">2 ticks/s</output>
         </div>
-        <label class="switch" for="pause-doc">
+        <label class="switch adv" for="pause-doc">
           <input id="pause-doc" type="checkbox" checked>
           <span class="switch-track" aria-hidden="true"></span>
           <span>Pause after each document</span>
@@ -58,7 +59,12 @@
           <progress id="bench-progress" max="1" value="0" aria-label="Benchmark progress"></progress>
           <span id="bench-status" aria-live="polite"></span>
         </div>
-        <div class="btn-group right">
+        <label class="switch expert-switch" for="expert-mode" title="Show settings, charts, step controls and the experiments">
+          <input id="expert-mode" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Expert mode</span>
+        </label>
+        <div class="btn-group right adv">
           <button id="btn-bench" class="btn" title="Calibrate thresholds, then process nDocuments documents">Run benchmark</button>
           <button id="btn-csv" class="btn" title="Download per-document history as CSV">Export CSV</button>
         </div>
@@ -71,20 +77,20 @@
             <h2 id="world-title" class="sr-only">Receipt</h2>
             <p class="label stage-meta" id="stage-meta">Receipt · not printed</p>
             <div class="stage-tools">
-              <div class="ctl-inline" id="layer-slot"></div>
+              <div class="ctl-inline adv" id="layer-slot"></div>
               <label class="switch" for="show-scan">
                 <input id="show-scan" type="checkbox">
                 <span class="switch-track" aria-hidden="true"></span>
-                <span>Show scan</span>
+                <span>Show original scan</span>
               </label>
               <label class="switch" for="show-truth">
                 <input id="show-truth" type="checkbox">
                 <span class="switch-track" aria-hidden="true"></span>
-                <span>Show ground truth</span>
+                <span>Reveal the answer</span>
               </label>
             </div>
           </div>
-          <p id="narration" class="narration" aria-live="polite">Press Setup, then Go.</p>
+          <p id="narration" class="narration" aria-live="polite">Press <b>Play</b> to watch the agents check a receipt.</p>
           <div class="well">
           <div class="well-row">
           <div class="canvas-wrap">
@@ -98,12 +104,12 @@
           </figure>
           </div>
           <ul class="world-legend" aria-label="Receipt legend">
-            <li><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" style="fill:var(--mod-vision)"/><text x="9" y="12.5" font-size="9.5" text-anchor="middle" style="fill:var(--on-fixed)" font-weight="700">E</text></svg>Vision agent: E ELA, N noise, G grid, C copy-move, W whiteout</li>
-            <li><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" style="fill:var(--mod-typography)"/></svg>OCR agent (filled = line read)</li>
-            <li class="lg-evidence"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" style="fill:var(--mod-vision)"/></svg>Pixel <svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" style="fill:var(--mod-typography)"/></svg>Type <svg width="14" height="14" aria-hidden="true"><polygon points="7,1.5 13,12.5 1,12.5" style="fill:var(--mod-semantic)"/></svg>Rule evidence</li>
-            <li><svg width="16" height="16" aria-hidden="true"><polygon points="8,2 14,13 2,13" stroke-width="1.8" style="fill:var(--paper);stroke:var(--mod-semantic)"/></svg>Hollow = likely OCR misread</li>
-            <li><svg width="30" height="16" aria-hidden="true"><polygon points="7,1 13.5,12.5 0.5,12.5" style="fill:var(--fault)"/><rect x="15.5" y="3" width="13" height="10" fill="none" stroke-width="1.6" style="stroke:var(--fault)"/></svg>Flagged</li>
-            <li><svg width="22" height="16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" fill="none" stroke-width="1.8" stroke-dasharray="4 2" style="stroke:var(--fault)"/></svg>Forged (ground truth)</li>
+            <li class="adv"><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" style="fill:var(--mod-vision)"/><text x="9" y="12.5" font-size="9.5" text-anchor="middle" style="fill:var(--on-fixed)" font-weight="700">E</text></svg>Vision agent: E ELA, N noise, G grid, C copy-move, W whiteout</li>
+            <li class="adv"><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" style="fill:var(--mod-typography)"/></svg>OCR agent (filled = line read)</li>
+            <li class="lg-evidence"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" style="fill:var(--mod-vision)"/></svg>Picture <svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" style="fill:var(--mod-typography)"/></svg>Font <svg width="14" height="14" aria-hidden="true"><polygon points="7,1.5 13,12.5 1,12.5" style="fill:var(--mod-semantic)"/></svg>Sums clue</li>
+            <li class="adv"><svg width="16" height="16" aria-hidden="true"><polygon points="8,2 14,13 2,13" stroke-width="1.8" style="fill:var(--paper);stroke:var(--mod-semantic)"/></svg>Hollow = likely OCR misread</li>
+            <li><svg width="30" height="16" aria-hidden="true"><polygon points="7,1 13.5,12.5 0.5,12.5" style="fill:var(--fault)"/><rect x="15.5" y="3" width="13" height="10" fill="none" stroke-width="1.6" style="stroke:var(--fault)"/></svg>Suspicious word</li>
+            <li><svg width="22" height="16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" fill="none" stroke-width="1.8" stroke-dasharray="4 2" style="stroke:var(--fault)"/></svg>Really forged (after reveal)</li>
           </ul>
           </div>
         </section>
@@ -111,26 +117,26 @@
         <div class="side">
           <section class="sheet-row pipeline-row" aria-labelledby="pipe-title">
             <div class="row-head">
-              <h2 id="pipe-title">Agent pipeline</h2>
-              <p class="label meta" id="m-meta">No receipt yet</p>
+              <h2 id="pipe-title">What the agents are doing</h2>
+              <p class="label meta adv" id="m-meta">No receipt yet</p>
             </div>
             <ol class="pipeline" id="phase-track" aria-label="Pipeline phases">
-              <li data-phase="1"><span class="step-n" aria-hidden="true"><span class="step-num">1</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Orchestrator</span><span class="step-note" id="ph-note-1">prints the receipt, dispatches agents</span></li>
-              <li data-phase="2"><span class="step-n" aria-hidden="true"><span class="step-num">2</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Vision + OCR</span><span class="step-note" id="ph-note-2">scan pixels, read text and type</span></li>
-              <li data-phase="3"><span class="step-n" aria-hidden="true"><span class="step-num">3</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Logic</span><span class="step-note" id="ph-note-3">check rules R1–R5 on OCR values</span></li>
-              <li data-phase="4"><span class="step-n" aria-hidden="true"><span class="step-num">4</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Adjudicator</span><span class="step-note" id="ph-note-4">fuse evidence word by word</span></li>
+              <li data-phase="1"><span class="step-n" aria-hidden="true"><span class="step-num">1</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Print</span><span class="step-note" id="ph-note-1">prints the receipt</span></li>
+              <li data-phase="2"><span class="step-n" aria-hidden="true"><span class="step-num">2</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Look &amp; read</span><span class="step-note" id="ph-note-2">look at the picture, read the text</span></li>
+              <li data-phase="3"><span class="step-n" aria-hidden="true"><span class="step-num">3</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Check sums</span><span class="step-note" id="ph-note-3">check the sums add up</span></li>
+              <li data-phase="4"><span class="step-n" aria-hidden="true"><span class="step-num">4</span><svg class="step-check" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="step-name">Decide</span><span class="step-note" id="ph-note-4">weigh the clues, decide</span></li>
             </ol>
             <!-- Title block: the adjudicator's verdict, a measured box in the sheet's corner. -->
             <dl class="title-block" aria-live="polite">
               <div class="tb-cell tb-score">
-                <dt class="label">Document score</dt>
+                <dt class="label">Suspicion</dt>
                 <dd class="v-score" id="m-score">–</dd>
               </div>
               <div class="tb-cell tb-tier">
-                <dt class="label">Tier</dt>
+                <dt class="label">Verdict</dt>
                 <dd class="v-tier" id="m-tier"></dd>
               </div>
-              <div class="tb-cell tb-thresh">
+              <div class="tb-cell tb-thresh adv">
                 <dt class="label">Thresholds</dt>
                 <dd class="v-threshold" id="m-treview"></dd>
               </div>
@@ -138,26 +144,26 @@
           </section>
           <section class="sheet-row report-row" aria-labelledby="report-title">
             <div class="row-head">
-              <h2 id="report-title">Audit report</h2>
-              <p class="hint">Select a finding to find its word</p>
+              <h2 id="report-title">Why</h2>
+              <p class="hint">Tap a word to see it on the receipt</p>
             </div>
             <div id="report" class="report" aria-live="polite">
-              <p class="muted">The adjudicator writes the report in phase 4. Every claim cites evidence ids.</p>
+              <p class="muted">Once the agents finish, this says which words look wrong and why.</p>
             </div>
           </section>
         </div>
       </div>
 
-      <section class="sheet-row params" aria-labelledby="params-title">
+      <section class="sheet-row params adv" aria-labelledby="params-title">
         <div class="row-head">
           <h2 id="params-title">Parameters</h2>
-          <p class="hint params-hint">Thresholds and weights apply at once. Seed and generation settings take effect on Setup.</p>
+          <p class="hint params-hint">Thresholds and weights apply at once. Seed and generation settings take effect on New receipt.</p>
           <button id="btn-reset" class="btn small" title="Restore every parameter to its default">Defaults</button>
         </div>
         <div id="param-panel" class="param-panel"></div>
       </section>
 
-      <section class="sheet-row plots" aria-labelledby="plots-title">
+      <section class="sheet-row plots adv" aria-labelledby="plots-title">
         <div class="row-head">
           <h2 id="plots-title">Results so far</h2>
           <ul class="sys-legend" id="live-legend" aria-label="System legend"></ul>
@@ -249,7 +255,7 @@
 
   <footer class="site-footer">
     <p>Synthetic signals: results show how the architecture behaves under the model's assumptions, not real-world accuracy.</p>
-    <p class="keys">Keys: <kbd>Space</kbd> Go/Pause · <kbd>.</kbd> Step · <kbd>S</kbd> Setup</p>
+    <p class="keys">Keys: <kbd>Space</kbd> Play/Pause · <kbd>S</kbd> New receipt</p>
   </footer>
 </body>
 </html>

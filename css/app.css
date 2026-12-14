@@ -347,3 +347,50 @@ body:has(#panel-live[hidden]) .site-footer .keys { display: none; }
   .tb-thresh { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--ink); }
 }
 
+
+/* ── Simple view (default): everyday users see the receipt, the verdict and why.
+   Expert mode shows the settings, charts, step controls and experiments. ── */
+.simple .adv { display: none !important; }
+.expert-switch { margin-left: auto; }
+.simple .finding .f-evs, .simple .finding .f-p, .simple .ev-list { display: none; }
+.f-plain { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); line-height: 1.4; }
+.app:not(.simple) .f-plain { display: none; }
+.app:not(.simple) .btn-group.right { margin-left: 0; }
+.simple .app-tabs { display: none; }
+/* plain "why" per flagged word, and the verdict's basis */
+.finding .f-plain { display: none; }
+.f-plain-list { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-small); line-height: 1.45; text-align: left; }
+.f-plain-list li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }
+.f-plain-list li svg { margin-top: 3px; }
+.app:not(.simple) .f-plain-list { display: none; }
+.decision-note { margin-top: var(--s4); padding: var(--s3) var(--s4); border: 1px dashed var(--ink); background: var(--sheet); font-size: var(--fs-small); line-height: 1.5; }
+.decision-note h3 { margin: 0 0 var(--s2); font-size: 0.95rem; }
+.decision-note ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+/* ── Motion: the verdict beat ─────────────────────────────────────
+   The canvas runs the focal moment (fault boxes lock onto the flagged words, then the stamp).
+   The side panel lands with the stamp: --land-delay / --enter-delay come from view.verdictDelay(). */
+.narration.beat { animation: beat-in 260ms var(--ease-arrive) both; }
+@keyframes beat-in { from { opacity: 0; transform: translateY(4px); } }
+
+.tier.land { animation: tier-press 380ms var(--ease-arrive) var(--land-delay, 0ms) both; }
+@keyframes tier-press { from { opacity: 0; transform: scale(1.18); } }
+
+.report.enter .findings > li { animation: finding-in 320ms var(--ease-arrive) calc(var(--enter-delay, 0ms) + var(--i, 0) * 70ms) both; }
+.report.enter .decision-note { animation: finding-in 320ms var(--ease-arrive) calc(var(--enter-delay, 0ms) + 260ms) both; }
+@keyframes finding-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* pipeline: the active disc fills, a finished step's tick draws itself */
+.step-n { transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+.pipeline li.done .step-check path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: tick-draw 280ms var(--ease-out) 60ms forwards; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+.pipeline li.active .step-n { animation: step-on 300ms var(--ease-arrive); }
+@keyframes step-on { from { transform: scale(0.82); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .narration.beat, .report.enter .findings > li, .report.enter .decision-note { animation: fade-only 160ms linear both; }
+  .tier.land { animation: fade-only 160ms linear both; }
+  .pipeline li.active .step-n { animation: none; }
+  .pipeline li.done .step-check path { animation: none; stroke-dashoffset: 0; }
+  @keyframes fade-only { from { opacity: 0; } }
+}
