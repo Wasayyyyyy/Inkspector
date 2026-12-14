@@ -185,6 +185,42 @@ kbd { padding: 0 6px; border: 1px solid var(--ink); border-radius: 4px; backgrou
 .site-nav a:hover { color: var(--ink); background: var(--sand); }
 .site-nav a[aria-current="page"] { background: var(--ink); color: var(--on-fixed); }
 
+/* ── Page-to-page flow ─────────────────────────────────────────────
+   One ink pill marks where you are. It is its own element, anchored to the current link, so on
+   navigation (cross-document view transition) it glides from the old page's link to the new one
+   while the page underneath cross-fades. Each link has its own transition name so its text sits
+   above the pill and its colour cross-fades. Without anchor positioning the link keeps its own fill. */
+.nav-pill { display: none; }
+@supports (anchor-name: --a) {
+  .site-nav { position: relative; }
+  .site-nav a { position: relative; z-index: 1; }
+  .site-nav a[aria-current="page"] { anchor-name: --nav-current; background: transparent; }
+  .site-nav a[aria-current="page"]:hover { background: transparent; }
+  .nav-pill {
+    display: block; position: absolute; z-index: 0; position-anchor: --nav-current;
+    top: anchor(top); left: anchor(left); right: anchor(right); bottom: anchor(bottom);
+    border-radius: var(--r-pill); background: var(--ink); pointer-events: none;
+    view-transition-name: nav-pill;
+  }
+  .site-nav:not(:has(a[aria-current="page"])) .nav-pill { display: none; }
+  .site-nav a:nth-of-type(1) { view-transition-name: nav-link-1; }
+  .site-nav a:nth-of-type(2) { view-transition-name: nav-link-2; }
+  .site-nav a:nth-of-type(3) { view-transition-name: nav-link-3; }
+  .site-nav a:nth-of-type(4) { view-transition-name: nav-link-4; }
+}
+@view-transition { navigation: auto; }
+::view-transition-group(nav-pill) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(nav-pill) { display: none; }
+::view-transition-new(nav-pill) { animation: none; }
+::view-transition-group(*) { animation-duration: 260ms; }
+::view-transition-old(root) { animation: 160ms ease-in both vt-fade-out; }
+::view-transition-new(root) { animation: 260ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* ── Buttons: ink pills ───────────────────────────────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);

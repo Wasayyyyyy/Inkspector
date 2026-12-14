@@ -59,7 +59,12 @@ async function load(canvas) {
 
 mountGuides();
 revealRows();
-document.querySelectorAll('canvas[data-exp]').forEach(load);
+// Draw the charts once the page has arrived: drawing them during the cross-page view transition
+// makes Chrome abort it. pagereveal may already have fired when this module runs, hence the fallback.
+let started = false;
+const start = () => { if (started) return; started = true; document.querySelectorAll('canvas[data-exp]').forEach(load); };
+addEventListener('pagereveal', (e) => { if (e.viewTransition) e.viewTransition.finished.finally(start); else start(); }, { once: true });
+setTimeout(start, 600);
 let t;
 window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => charts.forEach((d) => d()), 120); });
 document.fonts?.ready.then(() => charts.forEach((d) => d()));
