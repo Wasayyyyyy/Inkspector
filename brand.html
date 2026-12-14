@@ -46,12 +46,6 @@
           <div class="mark-tile"><span class="wordmark big"><svg class="brand-inky" viewBox="16 0 100 104" aria-hidden="true" focusable="false"><path d="M66 26V12" stroke="var(--fixed)" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="9" r="6" fill="var(--fault)" stroke="var(--fixed)" stroke-width="2.5"/><path d="M30 40C30 20 102 20 102 40Z" fill="var(--fixed)"/><path d="M22 41Q66 33 112 43Q66 47 22 41Z" fill="var(--fixed-deep)"/><rect x="33" y="34" width="66" height="5" rx="2" fill="var(--cream)"/><rect x="24" y="38" width="84" height="64" rx="28" fill="var(--fixed)"/><rect x="33" y="48" width="66" height="44" rx="19" fill="var(--cream)"/><circle cx="50" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle cx="82" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle class="bi-pupil" cx="51" cy="69" r="5.6" fill="var(--ink)"/><circle class="bi-pupil" cx="83" cy="69" r="5.6" fill="var(--ink)"/><path d="M61 83Q66 88 71 83" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg><span>Inkspection</span></span></div>
           <div class="mark-tile dark"><span class="wordmark big"><svg class="brand-inky" viewBox="16 0 100 104" aria-hidden="true" focusable="false"><path d="M66 26V12" stroke="var(--fixed)" stroke-width="3.5" stroke-linecap="round"/><circle cx="66" cy="9" r="6" fill="var(--fault)" stroke="var(--fixed)" stroke-width="2.5"/><path d="M30 40C30 20 102 20 102 40Z" fill="var(--fixed)"/><path d="M22 41Q66 33 112 43Q66 47 22 41Z" fill="var(--fixed-deep)"/><rect x="33" y="34" width="66" height="5" rx="2" fill="var(--cream)"/><rect x="24" y="38" width="84" height="64" rx="28" fill="var(--fixed)"/><rect x="33" y="48" width="66" height="44" rx="19" fill="var(--cream)"/><circle cx="50" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle cx="82" cy="68" r="10.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle class="bi-pupil" cx="51" cy="69" r="5.6" fill="var(--ink)"/><circle class="bi-pupil" cx="83" cy="69" r="5.6" fill="var(--ink)"/><path d="M61 83Q66 88 71 83" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg><span>Inkspection</span></span></div>
         </div>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>The mark is Inky's head (cap, antenna, face screen, googly eyes, smile) at about 1.5× the cap height, followed by the name in Mona Sans 800, width 122 %, letter-spacing −0.03em. The antenna bulb is the only tangerine. On the carbon panel the name turns white and the head keeps its cream face. Never recolour the name tangerine: tangerine means "fault". The eyes follow the pointer on hover.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -69,12 +63,6 @@
           <li><i style="background:#fff0b8"></i><b>Butter</b><code>#fff0b8</code><span>Review</span></li>
           <li><i style="background:#ddede4"></i><b>Mint</b><code>#ddede4</code><span>Clear</span></li>
         </ul>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>Full token set lives in <code>DESIGN.md</code> (frontmatter) and <code>css/site.css :root</code>; data colours live in <code>src/ui/theme.js</code> and are published to CSS at runtime so canvas and HTML read one source. Other neutrals: sheet <code>#ffffff</code>, sand <code>#efe6d6</code>, well <code>#efe8dc</code>, fixed-deep <code>#17152b</code>, muted <code>#5c586b</code>, rule <code>#d8d0c2</code>, grid <code>#ebe4d8</code>. Text on washes: fault-ink <code>#a6410e</code>, amber-ink <code>#7d4600</code>, green-ink <code>#1c6b43</code>. A status colour always comes with a word and an icon.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -86,12 +74,6 @@
           <div><p class="label">Mona Sans · titles and text</p><p class="spec-display">Spot the forged word.</p><p class="spec-body">Agents put evidence on the same word from different angles.</p></div>
           <div><p class="label">JetBrains Mono · keys and every model value</p><p class="spec-mono">TOTAL&nbsp;&nbsp;36.5<br>SCORE&nbsp;&nbsp;0.60</p></div>
         </div>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>Both fonts are self-hosted in <code>fonts/</code> (works offline). Display: Mona Sans 800, width 118 %, −0.03 to −0.045em tracking. Root size 15px (16.5px from 1700px wide). Scale: label 0.8rem (mono capitals, 12px floor), small 0.9rem, body 1rem, lead 1.125rem, title 1.3rem, figure 2.3rem. Numbers use tabular figures.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -108,12 +90,6 @@
           <li><span class="fault-box">36.5</span><b>Fault box</b><span>the flagged word</span></li>
         </ul>
         <div class="stamps" aria-hidden="true"><span class="st clear">CLEAR</span><span class="st review">REVIEW</span><span class="st high">HIGH RISK</span></div>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>Shape and colour always travel together (colour-blind safe). The same marker set is used on the receipt canvas, in the audit report chips and in the legend. The delta number on the receipt matches the finding number in the report. Ground truth is a dashed tangerine box labelled FORGED.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -128,12 +104,6 @@
           <li><svg width="44" height="12" aria-hidden="true"><line x1="1" y1="6" x2="43" y2="6" stroke="#a88bd0" stroke-width="2.6" stroke-dasharray="4 4"/></svg>Naive fusion</li>
           <li><svg width="44" height="12" aria-hidden="true"><line x1="1" y1="6" x2="43" y2="6" stroke="#25223d" stroke-width="3.6"/></svg><b>Inkspection</b></li>
         </ul>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>From <code>SYSTEM_STYLE</code> in <code>src/ui/theme.js</code>: classic-ela <code>#8f897c</code> dotted, diamond; vision-only <code>#1a63b8</code> dashed, triangle; rules-only <code>#00705a</code> dash-dot, square; naive-fusion <code>#a88bd0</code> dashed, cross; inkspection <code>#25223d</code> solid 3.5px, circle. Each has a darker shade for text labels. No series uses tangerine.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -150,12 +120,6 @@
           <li><div data-inky="high"></div><b>High risk</b></li>
         </ul>
         <p class="plain">Inky is a caption, not a detector: he never changes the model. Keep him small, in a corner, and let the receipt be the star.</p>
-        <details class="tech">
-          <summary>Show the technical detail</summary>
-          <div class="tech-body">
-            <p>SVG + CSS, no libraries: <code>src/ui/inspector.js</code>, <code>css/inky.css</code>. States: idle, print, scan, think, clear, review, high, busy (benchmark), hello (pages). The antenna light carries the phase or tier colour; tangerine only for High risk and hello. Loops: breathe 2.6s, blink every 4.6s, magnifier sweep 1.3s. Reactions: hop 560ms, tilt 420ms, shake 620ms. With reduced motion every pose stays and every loop stops. He is <code>aria-hidden</code> because the narration says the same thing.</p>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -166,6 +130,7 @@
           <div class="yes"><h3><i>✓</i>Do</h3><ul><li>Save tangerine for what's wrong</li><li>Pair every colour with a shape or a word</li><li>Keep things flat: hairlines, no shadows</li><li>Say "synthetic" next to any result</li></ul></div>
           <div class="no"><h3><i>✕</i>Don't</h3><ul><li>Make it look like real photo forensics</li><li>Use rounded cards everywhere</li><li>Add glows, gradients or a dark "cyber" look</li><li>Animate anything that hides what the model did</li></ul></div>
         </div>
+        <p class="plain mute-note">Exact values (hex codes, sizes, timings) live in <code>DESIGN.md</code>.</p>
       </div>
     </section>
   </main>

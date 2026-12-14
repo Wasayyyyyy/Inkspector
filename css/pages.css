@@ -199,3 +199,40 @@
 .flow .pair > div + div { border-top: 1px dashed var(--ink); }
 .phases.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 900px) { .phases.five { grid-template-columns: 1fr 1fr; } .flow { flex-direction: column; } .flow > li + li::before { content: "↓"; left: 50%; top: -18px; translate: -50% 0; } }
+
+/* ── Decluttered pages: one idea per section, details gathered at the end ── */
+.mute-note { margin-top: var(--s5); font-size: var(--fs-small); color: var(--muted); }
+/* "Why?" line under a chart: the mechanism in one plain sentence */
+.why { margin: var(--s3) 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.55; }
+.why b { display: inline-block; margin-right: 6px; padding: 1px 8px; border: 1px solid var(--ink); border-radius: var(--r-pill); font: 700 var(--fs-label)/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.why.catch-line b { background: var(--fault-soft); color: var(--fault-ink); border-color: currentColor; }
+/* three numbered steps, read left to right */
+.steps { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); background: var(--sheet); counter-reset: st; }
+.steps > li { padding: var(--s4) var(--s5); counter-increment: st; line-height: 1.5; }
+.steps > li + li { border-left: 1px solid var(--ink); }
+.steps > li::before { content: counter(st); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: var(--s2); border-radius: 50%; background: var(--ink); color: var(--on-fixed); font: 700 0.85rem/1 var(--mono); }
+.steps b { display: block; margin-bottom: 2px; }
+/* detector legend: the five lines in every chart */
+.line-legend { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.line-legend li { display: grid; grid-template-columns: 44px 9.5rem 1fr; align-items: center; gap: var(--s3); line-height: 1.4; }
+.line-legend li span { color: var(--muted); }
+.line-legend li.us b { font-weight: 800; }
+/* the single "technical notes" block at the end of a page */
+.notes .tech { margin-top: 0; }
+.notes .tech-body h3 { margin: var(--s5) 0 var(--s2); font-size: 1rem; }
+.notes .tech-body h3:first-child { margin-top: 0; }
+.notes .tech-body .tbl { margin: var(--s2) 0 var(--s3); }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps > li + li { border-left: 0; border-top: 1px solid var(--ink); }
+  .line-legend li { grid-template-columns: 44px 1fr; }
+  .line-legend li span { grid-column: 2; }
+}
+/* three key figures in a row */
+.facts { margin: var(--s4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ink); background: var(--sheet); }
+.facts > div { padding: var(--s4) var(--s5); }
+.facts > div + div { border-left: 1px solid var(--ink); }
+.facts dt { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.1; }
+.facts dd { margin: 4px 0 0; color: var(--muted); line-height: 1.4; }
+@media (max-width: 900px) { .facts { grid-template-columns: 1fr; } .facts > div + div { border-left: 0; border-top: 1px solid var(--ink); } }
+.limits + .plain { margin-top: var(--s3); }
